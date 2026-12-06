@@ -1,0 +1,64 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dbre"
+version = "1.2.1"
+description = "Database Reverse Engineering Assistant — inventário, documentação e análise de bancos de dados"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "flet>=1.0,<1.2",
+    "mssql-python>=1.19,<2",
+    "XlsxWriter>=3.2,<4",
+    "odfpy>=1.4,<2",
+    "PyMySQL>=1.1,<2",
+    "psycopg2-binary>=2.9,<3",
+    "fdb>=2,<3",
+    "firebird-driver>=1.10,<3",
+    "oracledb>=2,<4",
+    "ibm_db>=3.2,<4",
+    "pyodbc>=5.2,<7",
+    "platformdirs>=4,<5",
+    "requests>=2.32,<3",
+    "beautifulsoup4>=4.12,<5",
+    "packaging>=24,<27",
+    "pefile>=2023.2.7; sys_platform == \"win32\"",
+    "keyring>=25,<27",
+    "cryptography>=43",
+    "sqlcipher3>=0.6.2,<1",
+    "paramiko>=3.5,<5",
+    "PySocks>=1.7,<2",
+    "secretstorage>=3.3,<4; sys_platform == \"linux\"",
+]
+
+[project.gui-scripts]
+dbre = "dbre.startup:run_desktop"
+
+[tool.setuptools]
+packages = ["dbre", "dbre.assets"]
+py-modules = ["app"]
+
+[tool.setuptools.package-dir]
+"dbre.assets" = "assets"
+
+[tool.setuptools.package-data]
+"dbre.assets" = ["database.ico", "database.png", "icon.png", "icon.svg", "icon_windows.ico"]
+
+[tool.flet]
+org = "org.dbre"
+product = "Assistente de Engenharia Reversa"
+icon_background = "#163951"
+
+[tool.flet.app]
+# O staging auditado usa sua própria cópia com path = ".".
+path = "build/entrada-auditada"
+module = "app.py"
+exclude = [
+    ".git", ".venv", ".agents", ".codex", ".local", ".private", ".vscode", ".idea",
+    "build", "dist", "installer-output", "installer", "installer-assets", "scripts",
+    "tests", "examples", "docs", "homologacao_local", "exportacoes", "native_clients", "PosInstalacao",
+    "**/__pycache__", "**/.env*", "**/*.db*", "**/*.sqlite*", "**/*.keycheck", "**/*.log",
+    "**/*.pem", "**/*.key", "**/*.pfx", "**/*.p12", "**/*.sdrebackup", "**/*.dbrebackup",
+]

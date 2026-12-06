@@ -1,0 +1,31 @@
+# Dependências completas da aplicação e todos os drivers Python suportados.
+flet>=1.0,<1.2
+mssql-python>=1.19,<2
+XlsxWriter>=3.2,<4
+odfpy>=1.4,<2
+
+# Drivers suportados (instalados junto à aplicação; nenhum ODBC obrigatório)
+PyMySQL>=1.1,<2
+psycopg2-binary>=2.9,<3
+fdb>=2,<3
+firebird-driver>=1.10,<3
+oracledb>=2,<4
+ibm_db>=3.2,<4
+pyodbc>=5.2,<7
+
+# Cofre de configurações obrigatório para persistência
+platformdirs>=4,<5
+keyring>=25,<27
+cryptography>=43
+sqlcipher3>=0.6.2,<1
+
+# Roteamento TCP: SSH em múltiplos saltos e proxy SOCKS4/5/HTTP CONNECT
+paramiko>=3.5,<5
+PySocks>=1.7,<2
+secretstorage>=3.3,<4; sys_platform == "linux"
+
+# Atualização de clientes nativos
+requests>=2.32,<3
+beautifulsoup4>=4.12,<5
+packaging>=24,<27
+pefile>=2023.2.7; sys_platform == "win32"

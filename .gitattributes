@@ -1,0 +1,39 @@
+# Default multiplatform line endings
+* text=auto eol=lf
+
+# Windows batch scripts
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Source code
+*.py text eol=lf
+*.ps1 text eol=lf
+*.sh text eol=lf
+*.sql text eol=lf
+*.toml text eol=lf
+*.json text eol=lf
+*.xml text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+*.wxs text eol=lf
+*.wxl text eol=lf
+*.svg text eol=lf
+
+# Binary files
+*.ico binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.bmp binary
+*.gif binary
+*.webp binary
+*.zip binary
+*.msi binary
+*.exe binary
+*.dll binary
+*.pyd binary
+*.db binary
+*.sqlite binary
+*.sqlite3 binary
