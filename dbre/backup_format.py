@@ -23,6 +23,10 @@ MAX_DEPTH = 5
 # A introdução de uma opção na interface não a torna publicável automaticamente.
 PREFERENCES = {
     'theme': ('dark', 'light'),
+    'cache': (False, True),
+    'restore_last_connection': (False, True),
+    'host': (),  # Explicitly selected local setting; not a saved connection.
+    'output': (),
     'grid_page_size': (10, 25, 30, 50, 100, 200, 500),
     'engine': ('sqlite', 'sqlserver', 'oracle', 'firebird25', 'firebird3',
                'mysql', 'mariadb', 'postgresql', 'db2'),
@@ -79,8 +83,11 @@ class BackupData:
 
 
 def valid_preference(name, value) -> bool:
+    if name in ('host', 'output'):
+        return (type(value) is str and len(value) <= 32_767
+                and not any(unicodedata.category(ch) in ('Cc', 'Cs') for ch in value))
     allowed = PREFERENCES.get(name)
-    return allowed is not None and type(value) is type(allowed[0]) and value in allowed
+    return bool(allowed) and type(value) is type(allowed[0]) and value in allowed
 
 
 def prompt_key(title: str) -> str:
@@ -126,17 +133,25 @@ def validate_prompt(title, body, *, allow_review=False) -> PublicPrompt:
             raise BackupError('TEXTO')
     if not prompt_key(title):
         raise BackupError('TEXTO')
+    # Exact consent or literal import requires only structural validation.
+    if allow_review:
+        return PublicPrompt(title, body)
     needs_review = False
     for value in (title, body, title + '\n' + body):
         candidate = unicodedata.normalize('NFKC', unescape(value)).replace('\u200d', '')
-        needs_review = needs_review or bool(_SENSITIVE.search(candidate))
+        if _SENSITIVE.search(candidate):
+            needs_review = True
+            break
         for match in _IPV6.finditer(candidate):
             try:
                 ipaddress.IPv6Address(match.group())
             except ValueError:
                 continue
             needs_review = True
-    if needs_review and not allow_review:
+            break
+        if needs_review:
+            break
+    if needs_review:
         raise BackupError('REVISAO')
     return PublicPrompt(title, body)
 

@@ -2165,6 +2165,19 @@ def main(page: ft.Page, startup: MainStartupData | None = None):
                 if grid_default.value==str(default_page_size):
                     grid_default.value=str(changes['grid_page_size'])
                 default_page_size=changes['grid_page_size']
+            if 'host' in changes and default_host.value == prefs.get('host', 'localhost'):
+                default_host.value = changes['host']
+            if 'output' in changes:
+                previous_output = prefs.get('output', str(Path.cwd()/'exportacoes'))
+                if default_output.value == previous_output:
+                    default_output.value = changes['output']
+                if output_dir.value == previous_output:
+                    output_dir.value = changes['output']
+            if 'cache' in changes and cache.value == prefs.get('cache', False):
+                cache.value = changes['cache']
+            if ('restore_last_connection' in changes
+                    and restore_last.value == prefs.get('restore_last_connection', False)):
+                restore_last.value = changes['restore_last_connection']
             prefs.update(changes)
             if restored.stages is not None:
                 stages[:]=restored.stages

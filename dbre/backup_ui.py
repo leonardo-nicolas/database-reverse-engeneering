@@ -12,7 +12,13 @@ import flet as ft
 from .backup_format import EXTENSION, IMPORT_EXTENSIONS, MAX_BODY, MAX_PROMPTS, MAX_TITLE, VERSION, BackupData, BackupError, PublicPrompt, encode_backup, validate_prompt
 from .portable_backup import PortableBackup
 
-_PREFERENCES = {'engine': 'SGBD inicial', 'theme': 'Tema da interface', 'grid_page_size': 'Registros por página'}
+_PREFERENCES = {
+    'engine': 'SGBD inicial', 'theme': 'Tema da interface', 'grid_page_size': 'Registros por página',
+    'host': 'Host/IP inicial', 'output': 'Diretório padrão de exportação',
+    'cache': 'Guardar metadados no cofre',
+    'restore_last_connection': 'Preencher última conexão ao abrir (sem conectar)',
+}
+_LOCAL_PREFERENCES = frozenset({'host', 'output'})
 _STATES = {'new': 'Novo', 'duplicate': 'Duplicado', 'conflict': 'Conflito', 'rejected': 'Rejeitado'}
 
 
@@ -20,6 +26,8 @@ def _preference_text(name, value) -> str:
     label = _PREFERENCES[name]
     if name == 'theme':
         value = {'light': 'Claro', 'dark': 'Escuro'}[value]
+    if type(value) is bool:
+        value = 'Sim' if value else 'Não'
     return f'{label} · {value}'
 
 
@@ -34,7 +42,7 @@ class BackupPanel:
         self.status = ft.Text('Selecione apenas informações que podem ser compartilhadas.'
                               if self.enabled else 'Abra um cofre autenticado e gravável para usar o backup.',
                               size=13, color=ft.Colors.ON_SURFACE_VARIANT)
-        self.progress = ft.ProgressRing(width=20, height=20, stroke_width=2, visible=False,
+        self.progress = ft.ProgressBar(width=150, visible=False,
                                        semantics_label='Operação de backup')
         self.abort = ft.TextButton('Cancelar operação', visible=False, on_click=self._abort)
         self.generate = ft.Button('Gerar backup', icon=ft.Icons.DOWNLOAD, disabled=not self.enabled,
@@ -66,7 +74,13 @@ class BackupPanel:
             self.abort.disabled = True
             self._message('Cancelando operação...')
 
-    async def _perform(self, title, work):
+    def _notice(self, title, message):
+        self.page.show_dialog(ft.AlertDialog(
+            modal=True, title=ft.Text(title), content=ft.Text(message, selectable=True),
+            actions=[ft.TextButton('OK', on_click=lambda _: self.page.pop_dialog())],
+        ))
+
+    async def _perform(self, title, work, *, progress_dialog=False):
         if self.busy or not self.enabled:
             return None
         cancel = Event()
@@ -75,16 +89,28 @@ class BackupPanel:
         self.progress.visible = self.abort.visible = True
         self.review.disabled = True
         self._message(title)
+        opened = False
         try:
+            if progress_dialog:
+                self.page.show_dialog(ft.AlertDialog(
+                    modal=True, title=ft.Text(title),
+                    content=ft.Column([ft.ProgressBar(width=280),
+                                       ft.Text('Aguarde. O arquivo está sendo validado; não feche o DBRE.')],
+                                      tight=True),
+                    actions=[ft.TextButton('Cancelar', on_click=self._abort)],
+                ))
+                opened = True
             return await work(cancel)
         except BackupError as exc:
-            self.status.value = str(exc)
+            self.status.value = f'{exc} [{exc.code}]'
         except asyncio.CancelledError:
             cancel.set()
             raise
-        except Exception:
-            self.status.value = 'Não foi possível concluir a operação de backup.'
+        except Exception as exc:
+            self.status.value = f'Não foi possível concluir a operação de backup. ({type(exc).__name__})'
         finally:
+            if opened:
+                self.page.pop_dialog()
             self.cancel = None
             self.generate.disabled = self.analyze.disabled = not self.enabled
             self.progress.visible = self.abort.visible = False
@@ -103,7 +129,8 @@ class BackupPanel:
             self._show_export(review)
 
     def _show_export(self, review):
-        preferences = [ft.Checkbox(label=_preference_text(*item), value=True) for item in review.preferences]
+        preferences = [ft.Checkbox(label=_preference_text(*item), value=item[0] not in _LOCAL_PREFERENCES)
+                       for item in review.preferences]
         drivers = [ft.Checkbox(label=name, value=True) for name in review.odbc_drivers]
         prompts = {}
         selected_prompts = {}
@@ -190,6 +217,11 @@ class BackupPanel:
                 actions=[ft.TextButton('Cancelar autorização', on_click=cancel_challenge),
                          ft.Button('Confirmar autorização', on_click=confirm_challenge)],
             ))
+
+        def select_all_preferences(_):
+            for choice in preferences:
+                choice.value = True
+            summarize()
 
         for choice in (*preferences, *drivers):
             choice.on_change = summarize
@@ -328,8 +360,10 @@ class BackupPanel:
                     raise BackupError('CANCELADO')
                 return clean
 
-            clean = await self._perform('Conferindo a seleção e o formato do backup...', preflight)
+            clean = await self._perform('Conferindo a seleção e o formato do backup...', preflight,
+                                        progress_dialog=True)
             if clean is None:
+                self._notice('Backup não exportado', self.status.value)
                 return
             counts = (len(clean.preferences), len(clean.odbc_drivers), len(clean.prompts))
             omitted = (len(review.preferences) - counts[0],
@@ -339,20 +373,32 @@ class BackupPanel:
             async def publish(_=None):
                 if self.busy:
                     return
-                async def write(cancel):
+
+                async def choose_directory(cancel):
                     destination = await ft.FilePicker().get_directory_path(dialog_title='Pasta do backup portátil')
                     if not destination or cancel.is_set():
                         raise BackupError('CANCELADO')
-                    self._message('Validando e publicando o backup...')
+                    return destination
+
+                destination = await self._perform('Selecione a pasta de destino...', choose_directory)
+                if destination is None:
+                    self._notice('Backup não exportado', self.status.value)
+                    return
+
+                async def write(cancel):
                     return await asyncio.to_thread(self.service.export, Path(destination), filename, clean, cancel,
                                                    approved_reviews=authorized)
 
-                result = await self._perform('Selecione a pasta de destino...', write)
-                if result is not None:
-                    self._message(f'Backup salvo: {result.preferences} preferências, '
-                                  f'{result.odbc_drivers} sugestões ODBC, {result.prompts} prompts. '
-                                  f'Não incluídos: {omitted[0]} preferências, {omitted[1]} sugestões ODBC, '
-                                  f'{omitted[2]} prompts (inclusive duplicados, quando houver).')
+                result = await self._perform('Gerando backup...', write, progress_dialog=True)
+                if result is None:
+                    self._notice('Backup não exportado', self.status.value)
+                    return
+                message = (f'Backup salvo: {result.preferences} preferências, '
+                           f'{result.odbc_drivers} sugestões ODBC, {result.prompts} prompts. '
+                           f'Não incluídos: {omitted[0]} preferências, {omitted[1]} sugestões ODBC, '
+                           f'{omitted[2]} prompts (inclusive duplicados, quando houver).')
+                self._message(message)
+                self._notice('Backup exportado com sucesso', message)
 
             if any(omitted):
                 async def confirm_partial(_):
@@ -378,7 +424,9 @@ class BackupPanel:
             ft.Text('Seleção para exportação', weight=ft.FontWeight.W_600),
             ft.Text('Atenção: o arquivo de backup é texto legível, sem criptografia.', size=13),
             ft.Text(f'{review.omitted} valores fora da projeção portátil (dados locais, desconhecidos ou inválidos).', size=12),
-            ft.Text('Preferências elegíveis', weight=ft.FontWeight.W_600),
+            ft.Text('Preferências gerais', weight=ft.FontWeight.W_600),
+            ft.Text('Host/IP e diretório podem revelar informações locais. Selecione-os se desejar incluí-los.', size=12),
+            ft.TextButton('Selecionar todas as preferências', on_click=select_all_preferences),
             *preferences,
             ft.Text('Sugestões públicas de drivers ODBC', weight=ft.FontWeight.W_600),
             *drivers,
@@ -444,7 +492,8 @@ class BackupPanel:
                               if item.status == 'conflict' else 'Confirmo que este prompt é público')
                 else:
                     action = 'Substituir valor local' if item.status == 'conflict' else 'Restaurar'
-                choice = ft.Checkbox(label=action, value=prompt is None and item.status == 'new')
+                choice = ft.Checkbox(label=action, value=prompt is None and item.status == 'new' and not (
+                    item.section == 'preferences' and plan.data.preferences[item.source][0] in _LOCAL_PREFERENCES))
                 choices[index] = choice
                 if choice.value:
                     selected_indices.add(index)
