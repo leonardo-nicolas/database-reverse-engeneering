@@ -45,14 +45,16 @@ Repository = "https://github.com/leonardo-nicolas/database-reverse-engeneering"
 dbre = "dbre.startup:run_desktop"
 
 [tool.setuptools]
-packages = ["dbre", "dbre.assets"]
+packages = ["dbre", "dbre.assets", "dbre.sql"]
 py-modules = ["app"]
 
 [tool.setuptools.package-dir]
 "dbre.assets" = "assets"
+"dbre.sql" = "sql"
 
 [tool.setuptools.package-data]
 "dbre.assets" = ["database.ico", "database.png", "icon.png", "icon.svg", "icon_windows.ico", "AJUDA.md", "SQLCipher-LICENSE.txt", "LEGAL-CATALOG.json", "PROJECT-LICENSE.txt"]
+"dbre.sql" = ["*.sql"]
 
 [tool.flet]
 org = "org.dbre"
