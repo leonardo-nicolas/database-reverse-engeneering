@@ -17,7 +17,7 @@ IMPORT_EXTENSIONS = (EXTENSION, 'sdrebackup')  # Extensão de arquivos portátei
 MAX_BYTES = 4 * 1024 * 1024
 MAX_PROMPTS = 200
 MAX_TITLE = 200
-MAX_BODY = 16_000
+MAX_BODY = 1_000_000
 MAX_DEPTH = 5
 
 # A introdução de uma opção na interface não a torna publicável automaticamente.
@@ -37,8 +37,8 @@ MESSAGES = {
     'LIMITE': 'O arquivo ou a seleção excede os limites do backup.',
     'INTEGRIDADE': 'A verificação de integridade do arquivo falhou.',
     'TEXTO': 'O título ou o corpo não atende aos limites de texto portátil.',
-    'SENSIVEL': 'Há sinais de credenciais, endereços explícitos ou referências externas bloqueadas no texto.',
-    'REVISAO': 'Há padrões ambíguos no texto. Revise e autorize individualmente este prompt se for público.',
+    'SENSIVEL': 'Há padrões potencialmente sensíveis no texto.',
+    'REVISAO': 'O texto contém padrões potencialmente sensíveis. Podem ser SQL, comentários, caminhos ou credenciais. Revise e confirme conscientemente antes de continuar.',
     'AMBIGUO': 'Há mais de um prompt selecionado com o mesmo título e corpos diferentes.',
     'VAZIO': 'Selecione pelo menos um item público.',
     'SELECAO': 'A seleção contém uma opção inválida.',
@@ -91,7 +91,8 @@ def prompt_body(body: str) -> str:
     return unicodedata.normalize('NFC', body.replace('\r\n', '\n'))
 
 
-# Sinais ambíguos exigem revisão; credenciais e referências externas de maior confiança continuam bloqueadas.
+# Heurística de aviso, nunca um veto de conteúdo. A classificação é humana.
+# O backup continua limitado aos campos permitidos, sem acessar históricos ou credenciais.
 _SENSITIVE = re.compile(
     r'-----\s*(?:begin|end)\b|\b(?:openssh|putty-user-key-file-\d|known_hosts)\b'
     r'|(?:^|\s)(?:ssh-(?:rsa|dss|ed25519)|ecdsa-sha2-|sk-(?:ssh|ecdsa)-)'
@@ -114,28 +115,6 @@ _SENSITIVE = re.compile(
     r'|^[ \t]{0,3}\[[^\r\n\]]+\]:|<\s*[/!?a-z]',
     re.IGNORECASE | re.MULTILINE,
 )
-_HARD_SENSITIVE = re.compile(
-    r'-----\s*(?:begin|end)\b|\b(?:openssh|putty-user-key-file-\d|known_hosts)\b'
-    r'|(?:^|\s)(?:ssh-(?:rsa|dss|ed25519)|ecdsa-sha2-|sk-(?:ssh|ecdsa)-)'
-    r'|\|[12]\|[a-z0-9+/=]+\||\b(?:sha256|md5):[a-z0-9+/:=]{12,}'
-    r'|(?<!\w)enc(?:json)?:|\bgAAAAA|\beyj[a-z0-9_-]{8,}\.'
-    r'|\b(?:gh[pousr]_|github_pat_|xox[baprs]-|sk-(?:proj-)?[a-z0-9]{12,}|akia[a-z0-9]{16}\b)'
-
-    r'|\b(?:senha|password|passwd|passphrase|(?:(?:access|refresh|auth)[-_ ])?token'
-    r'|cookie|(?:client[-_ ])?secret|segredo|api[-_ ]?key'
-    r'|authorization|credencial|private[-_ ]?key|public[-_ ]?key|user(?:name)?|usuário|uid|pwd'
-    r'|host(?:name)?|server|service_name|dsn|connect[-_ ]?string)'
-    r'["\x27\x60*]*\s*[:=]'
-    r'|\b(?:identified\s+by|set\s+password|bearer\s+[a-z0-9._+/=-]+)\b'
-    r'|://|\b(?:mailto|file|data|javascript|vbscript|www)[:.]'
-    r'|\b(?:\d{1,3}\.){3}\d{1,3}\b'
-    r'|\b(?:localhost|[a-z0-9-]+\.(?:local|internal|lan|corp|intranet))\b'
-    r'|\b(?:[a-f0-9]{2}:){7,}[a-f0-9]{2}\b'
-    r'|[\w.~%+-]+@[\w.-]+|[a-z]:[\\/]|\\{2}|(?:^|[\s(\x22\x27\x60])[~/][\w.~]'
-    r'|(?:^|[/\\])\.ssh(?:[/\\]|$)|\[[^\]\r\n]+\]\('
-    r'|^[ \t]{0,3}\[[^\r\n\]]+\]:|<\s*(?:[!?]|/?(?:img|script|iframe|object|embed|link|style|svg|video|audio|source|form|input)\b)',
-    re.IGNORECASE | re.MULTILINE,
-)
 _IPV6 = re.compile(r'(?<![\w:])[a-f0-9:]*:[a-f0-9:]+(?![\w:])', re.IGNORECASE)
 
 
@@ -150,15 +129,13 @@ def validate_prompt(title, body, *, allow_review=False) -> PublicPrompt:
     needs_review = False
     for value in (title, body, title + '\n' + body):
         candidate = unicodedata.normalize('NFKC', unescape(value)).replace('\u200d', '')
-        if _HARD_SENSITIVE.search(candidate):
-            raise BackupError('SENSIVEL')
         needs_review = needs_review or bool(_SENSITIVE.search(candidate))
         for match in _IPV6.finditer(candidate):
             try:
                 ipaddress.IPv6Address(match.group())
             except ValueError:
                 continue
-            raise BackupError('SENSIVEL')
+            needs_review = True
     if needs_review and not allow_review:
         raise BackupError('REVISAO')
     return PublicPrompt(title, body)
