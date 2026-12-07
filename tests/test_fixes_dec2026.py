@@ -11,7 +11,7 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from dbre.model import Profile
-from dbre.catalogs import SQL
+from dbre.catalogs import SQL, fetch_catalog
 from dbre.discovery import discover_databases
 from dbre.service import count_tables, firebird_count_block, make_count_union
 from dbre.cancellation import CancellationController, InventoryCancelled, active_controller
@@ -33,6 +33,22 @@ class TestRegression(unittest.TestCase):
     def test_firebird_union_order_by_positions(self):
         for name in ('firebird25','firebird3'):
             self.assertTrue(SQL[name]['rotinas'].strip().endswith('ORDER BY 2,1'))
+
+    def test_fdb_routines_fetch_sources_separately(self):
+        profile = Profile(kind='firebird25')
+        procedure = {'NomeObjeto': 'DEMONSTRACAO', 'CodigoFonte': 'BEGIN SUSPEND; END'}
+        trigger = {'NomeObjeto': 'TRIGGER LONGO', 'CodigoFonte': 'BEGIN NEW.ID = 1; END'}
+        for legacy in (False, True):
+            with self.subTest(legacy=legacy), \
+                    patch('dbre.catalogs.fb_needs_legacy_sql', return_value=legacy), \
+                    patch('dbre.catalogs.query', side_effect=[[procedure], [trigger]]) as query_catalog:
+                result = fetch_catalog(Conn(), profile, 'rotinas')
+                self.assertEqual([row['CodigoFonte'] for row in result.rows],
+                                 [procedure['CodigoFonte'], trigger['CodigoFonte']])
+                queries = [call.args[1] for call in query_catalog.call_args_list]
+                self.assertTrue(all('UNION ALL' not in sql and sql.endswith('ORDER BY 1') for sql in queries))
+                self.assertIn('RDB$PROCEDURES', queries[0])
+                self.assertIn('RDB$TRIGGERS', queries[1])
 
     def test_pg_discovery_casefold(self):
         fake=[{'banco':'clientes','charsetbanco':'UTF8','collationbanco':'pt_BR.utf8'}]

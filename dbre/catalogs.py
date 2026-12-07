@@ -650,7 +650,7 @@ def collapse_newlines(value: str) -> str:
 
 def _firebird_columns(conn, table: str) -> set[str]:
     return {r['COLUNA'].strip().upper() for r in query(conn,
-        "SELECT RDB$FIELD_NAME AS COLUNA FROM RDB$RELATION_FIELDS "
+        "SELECT CAST(RDB$FIELD_NAME AS VARCHAR(63)) AS COLUNA FROM RDB$RELATION_FIELDS "
         "WHERE RDB$RELATION_NAME='" + table + "'")}
 
 
@@ -659,20 +659,23 @@ def _firebird_is_legacy(conn) -> bool:
 
 
 # O Firebird 1.0 não tem TRIM, COALESCE, CASE ou IIF internos.
-# O fallback consulta atributos brutos; as flags são calculadas em Python.
+# O fallback consulta atributos brutos e calcula as flags em Python.
+# VARCHAR evita o corte de identificadores CHAR pelo FDB com UNICODE_FSS.
 SQL_FB10 = {
- 'banco': 'SELECT RDB$CHARACTER_SET_NAME AS "CharsetBanco", RDB$DESCRIPTION AS "ComentarioBanco" FROM RDB$DATABASE',
+ 'banco': 'SELECT CAST(RDB$CHARACTER_SET_NAME AS VARCHAR(31)) AS "CharsetBanco", '
+          'RDB$DESCRIPTION AS "ComentarioBanco" FROM RDB$DATABASE',
  'tabelas': """
-SELECT r.RDB$RELATION_NAME AS "Tabela",r.RDB$DESCRIPTION AS "ComentarioTabela",
- rf.RDB$FIELD_POSITION+1 AS "OrdemColuna",rf.RDB$FIELD_NAME AS "Coluna",
+SELECT CAST(r.RDB$RELATION_NAME AS VARCHAR(31)) AS "Tabela",r.RDB$DESCRIPTION AS "ComentarioTabela",
+ rf.RDB$FIELD_POSITION+1 AS "OrdemColuna",CAST(rf.RDB$FIELD_NAME AS VARCHAR(31)) AS "Coluna",
  rf.RDB$DESCRIPTION AS "ComentarioColuna",f.RDB$FIELD_TYPE AS "TipoInterno",
  f.RDB$FIELD_LENGTH AS "TamanhoBytes",f.RDB$CHARACTER_LENGTH AS "TamanhoMaximo",
  f.RDB$FIELD_SCALE AS "EscalaDecimal",rf.RDB$NULL_FLAG AS "NullFlagRelacao",
- f.RDB$NULL_FLAG AS "NullFlagDominio",pkseg.RDB$FIELD_NAME AS "CampoPKRaw",
+ f.RDB$NULL_FLAG AS "NullFlagDominio",CAST(pkseg.RDB$FIELD_NAME AS VARCHAR(31)) AS "CampoPKRaw",
  pkseg.RDB$FIELD_POSITION+1 AS "PosicaoPK",
  rf.RDB$DEFAULT_SOURCE AS "ValorPadrao",f.RDB$COMPUTED_SOURCE AS "ExpressaoComputada",
- cs.RDB$CHARACTER_SET_NAME AS "CharsetColuna",co.RDB$COLLATION_NAME AS "CollationColuna",
- rf.RDB$FIELD_SOURCE AS "Dominio"
+ CAST(cs.RDB$CHARACTER_SET_NAME AS VARCHAR(31)) AS "CharsetColuna",
+ CAST(co.RDB$COLLATION_NAME AS VARCHAR(31)) AS "CollationColuna",
+ CAST(rf.RDB$FIELD_SOURCE AS VARCHAR(31)) AS "Dominio"
 FROM RDB$RELATIONS r JOIN RDB$RELATION_FIELDS rf ON rf.RDB$RELATION_NAME=r.RDB$RELATION_NAME
 JOIN RDB$FIELDS f ON f.RDB$FIELD_NAME=rf.RDB$FIELD_SOURCE
 LEFT JOIN RDB$CHARACTER_SETS cs ON cs.RDB$CHARACTER_SET_ID=f.RDB$CHARACTER_SET_ID
@@ -685,16 +688,16 @@ LEFT JOIN RDB$INDEX_SEGMENTS pkseg ON pkseg.RDB$INDEX_NAME=pk.RDB$INDEX_NAME
 WHERE (r.RDB$SYSTEM_FLAG=0 OR r.RDB$SYSTEM_FLAG IS NULL) AND r.RDB$VIEW_BLR IS NULL
 ORDER BY r.RDB$RELATION_NAME,rf.RDB$FIELD_POSITION
 """,
- 'views': """SELECT RDB$RELATION_NAME AS "Tabela",RDB$DESCRIPTION AS "ComentarioTabela",
+ 'views': """SELECT CAST(RDB$RELATION_NAME AS VARCHAR(31)) AS "Tabela",RDB$DESCRIPTION AS "ComentarioTabela",
  RDB$VIEW_SOURCE AS "DefinicaoView" FROM RDB$RELATIONS
  WHERE (RDB$SYSTEM_FLAG=0 OR RDB$SYSTEM_FLAG IS NULL) AND RDB$VIEW_BLR IS NOT NULL
  ORDER BY RDB$RELATION_NAME""",
  'indices': """
-SELECT i.RDB$RELATION_NAME AS "Tabela",i.RDB$INDEX_NAME AS "Indice",
- s.RDB$FIELD_POSITION+1 AS "OrdemColunaIndice",s.RDB$FIELD_NAME AS "Coluna",
+SELECT CAST(i.RDB$RELATION_NAME AS VARCHAR(31)) AS "Tabela",CAST(i.RDB$INDEX_NAME AS VARCHAR(31)) AS "Indice",
+ s.RDB$FIELD_POSITION+1 AS "OrdemColunaIndice",CAST(s.RDB$FIELD_NAME AS VARCHAR(31)) AS "Coluna",
  i.RDB$SEGMENT_COUNT AS "TotalAtributos",i.RDB$UNIQUE_FLAG AS "Unico",
  i.RDB$INDEX_TYPE AS "IndiceDescendente",i.RDB$INDEX_INACTIVE AS "IndiceInativo",
- i.RDB$DESCRIPTION AS "ComentarioIndice",rc.RDB$CONSTRAINT_TYPE AS "ConstraintTipo"
+ i.RDB$DESCRIPTION AS "ComentarioIndice",CAST(rc.RDB$CONSTRAINT_TYPE AS VARCHAR(31)) AS "ConstraintTipo"
 FROM RDB$INDICES i JOIN RDB$RELATIONS r ON r.RDB$RELATION_NAME=i.RDB$RELATION_NAME
 LEFT JOIN RDB$INDEX_SEGMENTS s ON s.RDB$INDEX_NAME=i.RDB$INDEX_NAME
 LEFT JOIN RDB$RELATION_CONSTRAINTS rc ON rc.RDB$INDEX_NAME=i.RDB$INDEX_NAME
@@ -702,10 +705,11 @@ WHERE (r.RDB$SYSTEM_FLAG=0 OR r.RDB$SYSTEM_FLAG IS NULL)
 ORDER BY i.RDB$RELATION_NAME,i.RDB$INDEX_NAME,s.RDB$FIELD_POSITION
 """,
  'fks': """
-SELECT fk.RDB$RELATION_NAME AS "TabelaOrigem",fk.RDB$CONSTRAINT_NAME AS "ForeignKey",
- pk.RDB$RELATION_NAME AS "TabelaDestino",o.RDB$FIELD_POSITION+1 AS "PosicaoPar",
- o.RDB$FIELD_NAME AS "ColunaOrigem",d.RDB$FIELD_NAME AS "ColunaDestino",
- ref.RDB$UPDATE_RULE AS "OnUpdate",ref.RDB$DELETE_RULE AS "OnDelete"
+SELECT CAST(fk.RDB$RELATION_NAME AS VARCHAR(31)) AS "TabelaOrigem",
+ CAST(fk.RDB$CONSTRAINT_NAME AS VARCHAR(31)) AS "ForeignKey",
+ CAST(pk.RDB$RELATION_NAME AS VARCHAR(31)) AS "TabelaDestino",o.RDB$FIELD_POSITION+1 AS "PosicaoPar",
+ CAST(o.RDB$FIELD_NAME AS VARCHAR(31)) AS "ColunaOrigem",CAST(d.RDB$FIELD_NAME AS VARCHAR(31)) AS "ColunaDestino",
+ CAST(ref.RDB$UPDATE_RULE AS VARCHAR(31)) AS "OnUpdate",CAST(ref.RDB$DELETE_RULE AS VARCHAR(31)) AS "OnDelete"
 FROM RDB$RELATION_CONSTRAINTS fk JOIN RDB$REF_CONSTRAINTS ref
  ON ref.RDB$CONSTRAINT_NAME=fk.RDB$CONSTRAINT_NAME
 JOIN RDB$RELATION_CONSTRAINTS pk ON pk.RDB$CONSTRAINT_NAME=ref.RDB$CONST_NAME_UQ
@@ -715,12 +719,14 @@ WHERE fk.RDB$CONSTRAINT_TYPE='FOREIGN KEY'
 ORDER BY fk.RDB$RELATION_NAME,fk.RDB$CONSTRAINT_NAME,o.RDB$FIELD_POSITION
 """,
  'rotinas': """
-SELECT RDB$PROCEDURE_NAME AS "NomeObjeto",'PROCEDURE' AS "TipoObjeto",
- RDB$PROCEDURE_SOURCE AS "CodigoFonte",RDB$DESCRIPTION AS "ComentarioObjeto"
+SELECT CAST(RDB$PROCEDURE_NAME AS VARCHAR(31)) AS "NomeObjeto",'PROCEDURE' AS "TipoObjeto",
+ RDB$PROCEDURE_SOURCE AS "CodigoFonte",RDB$DESCRIPTION AS "ComentarioObjeto",
+ CAST(NULL AS VARCHAR(31)) AS "TabelaVinculada"
 FROM RDB$PROCEDURES WHERE RDB$SYSTEM_FLAG=0 OR RDB$SYSTEM_FLAG IS NULL
 UNION ALL
-SELECT RDB$TRIGGER_NAME AS "NomeObjeto",'TRIGGER' AS "TipoObjeto",
- RDB$TRIGGER_SOURCE AS "CodigoFonte",RDB$DESCRIPTION AS "ComentarioObjeto"
+SELECT CAST(RDB$TRIGGER_NAME AS VARCHAR(31)) AS "NomeObjeto",'TRIGGER' AS "TipoObjeto",
+ RDB$TRIGGER_SOURCE AS "CodigoFonte",RDB$DESCRIPTION AS "ComentarioObjeto",
+ CAST(RDB$RELATION_NAME AS VARCHAR(31)) AS "TabelaVinculada"
 FROM RDB$TRIGGERS WHERE RDB$SYSTEM_FLAG=0 OR RDB$SYSTEM_FLAG IS NULL
 """
 }
@@ -899,7 +905,12 @@ def fetch_catalog(conn, profile: Profile, kind: str) -> Dataset:
         except Exception:
             sql = sql.replace('(SELECT BANNER FROM V$VERSION WHERE ROWNUM=1)', "'ORACLE (versao indisponivel)'")
     sql = scope_catalog_sql(profile, kind, sql)
-    rows = query(conn, sql)
+    if profile.kind == 'firebird25' and kind == 'rotinas':
+        # Servidores antigos não conciliam os BLOBs de procedures e triggers no UNION.
+        procedures, triggers = sql.removesuffix('ORDER BY 2,1\n').split('\nUNION ALL\n')
+        rows = query(conn, procedures + '\nORDER BY 1') + query(conn, triggers + '\nORDER BY 1')
+    else:
+        rows = query(conn, sql)
     if legacy_fb and kind == 'tabelas':
         for row in rows:
             nr=row.get('NullFlagRelacao')
