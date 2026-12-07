@@ -6,6 +6,7 @@ param(
     [string]$LicenseFile,
     [string]$ReleaseNotesFile,
     [string]$LogDirectory,
+    [switch]$ParaDistribuicao,
     [switch]$NoPause
 )
 $ErrorActionPreference = 'Stop'
@@ -159,6 +160,9 @@ try {
         if (-not (Test-Path -LiteralPath $path -PathType Leaf)) { throw "Build incompleto: $required ausente." }
         Assert-X64 $path
     }
+    $exeVersion = (Get-Item -LiteralPath (Join-Path $source $expected[0])).VersionInfo
+    $payloadVersion = '{0}.{1}.{2}' -f $exeVersion.ProductMajorPart,$exeVersion.ProductMinorPart,$exeVersion.ProductBuildPart
+    if ($payloadVersion -ne $Version) { throw "O executável declara $payloadVersion e o MSI foi solicitado para $Version." }
     if (-not (Test-Path -LiteralPath (Join-Path $source 'data') -PathType Container)) { throw 'Build incompleto: pasta data ausente.' }
     $python = Join-Path $projectRoot '.venv\Scripts\python.exe'
     if (-not (Test-Path -LiteralPath $python -PathType Leaf)) {
@@ -357,6 +361,10 @@ Estas notas descrevem o instalador, não um changelog completo da aplicação Fl
         }
     }
     $hash = (Get-FileHash -LiteralPath $artifact -Algorithm SHA256).Hash.ToLowerInvariant()
+    if ($ParaDistribuicao) {
+        & $python -B -I -X utf8 (Join-Path $projectRoot 'scripts\auditar_redistribuicao.py') --version $Version $artifact
+        if ($LASTEXITCODE -ne 0) { throw 'A barreira de redistribuição bloqueou o MSI.' }
+    }
     $hash | Set-Content -LiteralPath "$artifact.sha256" -Encoding ASCII
     New-Item -ItemType Directory -Path $outDir | Out-Null
     $published = Join-Path $outDir $artifactName
