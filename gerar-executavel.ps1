@@ -251,6 +251,10 @@ try {
     } else {
         if (-not (Test-Path -LiteralPath $artifact -PathType Leaf)) { throw "Executável não encontrado: $artifact" }
     }
+    if ($windows) {
+        Write-Step 'Habilitando e verificando caminhos longos no manifesto do executável.' '🔎'
+        Invoke-Native $venvPython @('-B','-I','-X','utf8',(Join-Path $root 'scripts/enable_windows_long_paths.py'),$artifact)
+    }
     if ($platform -eq 'linux') { Invoke-Native 'chmod' @('+x',$artifact); Invoke-Native 'test' @('-x',$artifact) }
     Invoke-Native $venvPython @('-I','-X','utf8',$audit,'--root',$outDir,'--mode','payload','--finalize-payload')
     Write-Step "Build concluído: $artifact" '✅'

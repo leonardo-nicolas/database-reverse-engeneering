@@ -17,7 +17,7 @@ from packaging.utils import canonicalize_name
 from .app_info import APP_DIR, ASSETS_DIR
 from .optional_drivers import (
     MANAGER, SYSTEM_CLIENTS, LEGAL_LIMIT, PIP_SHA256, PIP_VERSION, WINDOWS_PYTHON,
-    digest, legal_name, linked,
+    digest, legal_name, linked, filesystem_path,
 )
 
 REPOSITORY = 'https://github.com/leonardo-nicolas/database-reverse-engeneering'
@@ -34,6 +34,7 @@ class Component:
     status: str = 'Presente'
 
 def _read(path):
+    path = filesystem_path(path)
     try:
         if not path.is_file() or linked(path) or path.stat().st_size > LEGAL_LIMIT:
             return None
@@ -47,6 +48,7 @@ def _read(path):
         return None
 
 def _docs(folder):
+    folder = filesystem_path(folder)
     if not folder.is_dir() or linked(folder):
         return []
     docs = []
@@ -209,11 +211,11 @@ def inventory(native_root=None):
         normalized = canonicalize_name(name)
         seen.add(normalized)
         docs = []
-        base = Path(dist.locate_file('')).resolve()
+        base = filesystem_path(dist.locate_file('')).resolve()
         for record in dist.files or ():
             if not legal_name(str(record)):
                 continue
-            path = Path(dist.locate_file(record))
+            path = filesystem_path(dist.locate_file(record))
             if path.resolve().is_relative_to(base):
                 _add_unique(docs, str(record), _read(path))
         original = managed.get(normalized)

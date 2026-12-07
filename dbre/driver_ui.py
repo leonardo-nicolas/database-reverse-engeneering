@@ -8,7 +8,7 @@ from urllib.parse import urlsplit
 
 import flet as ft
 
-from .optional_drivers import DRIVERS, SYSTEM_CLIENTS, MANAGER, DriverSetupError
+from .optional_drivers import DRIVERS, SYSTEM_CLIENTS, MANAGER, operation_error
 
 def _size(page, width=1040, height=630):
     return (max(280, min(width, (page.width or 1450) - 110)),
@@ -74,7 +74,7 @@ def open_documents(page, title, docs, summary=''):
         ], expand=True)), actions=[ft.TextButton('Fechar', on_click=lambda _: page.pop_dialog())]))
 
 def _error(exc):
-    return str(exc) if isinstance(exc, DriverSetupError) else 'Não foi possível concluir a operação. Confira conexão HTTPS, armazenamento e compatibilidade do Python.'
+    return operation_error(exc)
 
 class DriverPanel:
     def __init__(self, page, manager=MANAGER, *, requested=None):

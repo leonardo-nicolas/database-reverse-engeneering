@@ -11,6 +11,7 @@ from email.parser import BytesParser
 from importlib import invalidate_caches, metadata, import_module
 from importlib.machinery import PathFinder, all_suffixes
 import hashlib
+import errno
 import csv
 import json
 import os
@@ -111,8 +112,49 @@ def driver_root():
     abi = re.sub(r'[^a-zA-Z0-9_.-]', '_', sysconfig.get_config_var('SOABI') or sys.implementation.cache_tag)
     return Path(user_data_dir(SERVICE, appauthor=False, roaming=False)) / 'drivers_python' / (sysconfig.get_platform() + '-' + abi)
 
+def filesystem_path(path):
+    """Use extended absolute paths only for local filesystem operations.
+
+    Keep ordinary paths for sys.path, wheel file URIs, ACL subprocesses,
+    and module loading. Never shorten, normalize or rename wheel members.
+    """
+    path = Path(path)
+    if os.name != 'nt':
+        return path
+    value = str(path)
+    if value.startswith(('\\\\?\\', '\\\\.\\')):
+        return path
+    value = os.path.abspath(value)
+    if value.startswith('\\\\'):
+        return Path('\\\\?\\UNC\\' + value[2:])
+    return Path('\\\\?\\' + value)
+
+
+def operation_error(exc):
+    """Expose useful diagnostics without paths, credentials or raw subprocess output."""
+    if isinstance(exc, DriverSetupError):
+        return str(exc)
+    kind = type(exc).__name__
+    if not re.fullmatch(r'[A-Za-z_][A-Za-z_0-9]{0,79}', kind):
+        kind = 'Exception'
+    detail = [kind]
+    for name in ('errno', 'winerror'):
+        value = getattr(exc, name, None)
+        if isinstance(value, int):
+            detail.append(f'{name}={value}')
+    lengths = [len(value) for name in ('filename', 'filename2')
+               if isinstance(value := getattr(exc, name, None), str)]
+    if lengths:
+        detail.append(f'comprimento do caminho={max(lengths)}')
+    long_path = (getattr(exc, 'winerror', None) == 206
+                 or getattr(exc, 'errno', None) == errno.ENAMETOOLONG)
+    message = ('O Windows recusou um caminho longo.' if long_path
+               else 'Não foi possível concluir a operação.')
+    return message + ' Detalhes: ' + ', '.join(detail) + '.'
+
+
 def digest(path):
-    with Path(path).open('rb') as stream:
+    with filesystem_path(path).open('rb') as stream:
         return hashlib.file_digest(stream, 'sha256').hexdigest() if hasattr(hashlib, 'file_digest') else _legacy_digest(stream)
 
 def _legacy_digest(stream):
@@ -123,7 +165,7 @@ def _legacy_digest(stream):
 
 def linked(path):
     try:
-        info = path.lstat()
+        info = filesystem_path(path).lstat()
     except FileNotFoundError:
         return False
     return stat.S_ISLNK(info.st_mode) or bool(getattr(info, 'st_file_attributes', 0) & 0x400)
@@ -280,7 +322,7 @@ def _matches_python(exe, cwd):
 def _extract(zpath, destination, *, wheel=False):
     with zipfile.ZipFile(zpath) as archive:
         _archive_items(archive, wheel=wheel)
-        archive.extractall(destination)
+        archive.extractall(filesystem_path(destination))
 
 def _get_helper(root, work):
     # Source installs can use their own verified interpreter. A Flet embedded
@@ -346,6 +388,7 @@ def _installed_versions():
     return {canonicalize_name(d.metadata['Name']): d.version for d in metadata.distributions() if d.metadata.get('Name')}
 
 def _inventory(tree):
+    tree = filesystem_path(tree)
     result = {}
     if not tree.exists():
         return result
@@ -794,7 +837,7 @@ class DriverManager:
                 self.pending[key] = prepared
             return prepared
         except BaseException:
-            shutil.rmtree(tmp, ignore_errors=True)
+            shutil.rmtree(filesystem_path(tmp), ignore_errors=True)
             raise
         finally:
             with self.lock:
@@ -804,15 +847,15 @@ class DriverManager:
         with self.lock:
             if self.pending.get(prepared.key) is prepared:
                 self.pending.pop(prepared.key)
-                shutil.rmtree(prepared.temp, ignore_errors=True)
+                shutil.rmtree(filesystem_path(prepared.temp), ignore_errors=True)
 
     def _remove_tree(self, folder):
         # Rename first, so an interrupted purge cannot reappear as installed.
         if linked(folder) or folder.parent != self.root:
             raise DriverSetupError('Diretório do componente redirecionado.')
         work = Path(tempfile.mkdtemp(prefix='.removed-', dir=self.root))
-        folder.rename(work / 'component')
-        shutil.rmtree(work, ignore_errors=True)
+        filesystem_path(folder).rename(filesystem_path(work / 'component'))
+        shutil.rmtree(filesystem_path(work), ignore_errors=True)
         self.activation_errors.pop(folder.name, None)
 
     def remove(self, key):
@@ -887,13 +930,13 @@ class DriverManager:
                       '--only-binary=:all:', '--require-hashes', '--target', str(site), '-r', str(requirements)],
                       prepared.temp)
         if result.returncode:
-            raise DriverSetupError('pip não conseguiu instalar os wheels verificados.')
+            raise DriverSetupError(f'pip não conseguiu instalar os wheels verificados (exit={result.returncode}).')
         _omit_ibm_startup(site, prepared.wheels)
         versions = {canonicalize_name(d.metadata['Name']): d.version for d in metadata.distributions(path=[str(site)])}
         if versions != {w.name: w.version for w in prepared.wheels}:
             raise DriverSetupError('Distribuições instaladas divergentes do download.')
         _assert_imports(site)
-        legal = tree / 'legal'
+        legal = filesystem_path(tree / 'legal')
         for wheel in prepared.wheels:
             if digest(wheel.path) != wheel.sha256:
                 raise DriverSetupError('Wheel não corresponde ao documento aprovado.')
@@ -910,7 +953,7 @@ class DriverManager:
             'wheels': [{'name': w.name, 'version': w.version, 'sha256': w.sha256, 'license': w.license}
                        for w in prepared.wheels], 'user_confirmed': True,
         }, ensure_ascii=False, indent=2), encoding='utf-8')
-        tree.rename(destination)
+        filesystem_path(tree).rename(filesystem_path(destination))
         self.activate()
         if prepared.key not in self.active:
             raise DriverSetupError('Instalação armazenada, mas ativação não aprovada. Confira a integridade e a ABI.')

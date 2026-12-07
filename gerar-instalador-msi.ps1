@@ -168,6 +168,9 @@ try {
     if (-not (Test-Path -LiteralPath $python -PathType Leaf)) {
         throw 'Prepare a .venv do projeto para executar a auditoria obrigatória do payload.'
     }
+    $manifestCheck = Join-Path $projectRoot 'scripts\enable_windows_long_paths.py'
+    & $python -B -I -X utf8 $manifestCheck (Join-Path $source $expected[0]) --check
+    if ($LASTEXITCODE -ne 0) { throw 'O manifesto Windows do build não suporta caminhos longos. Gere um novo build.' }
     $audit = Join-Path $projectRoot 'scripts\auditar_publicacao.py'
     & $python -I -X utf8 $audit --root $source --mode payload
     if ($LASTEXITCODE -ne 0) { throw 'A auditoria do payload Flet bloqueou o MSI.' }

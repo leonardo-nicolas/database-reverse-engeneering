@@ -59,3 +59,16 @@ A licença TXT é opcional e passa por conversão para RTF. As duas variantes s�
 O escopo individual usa a pasta de programas do usuário. O escopo global usa Program Files e diretórios comuns do Windows. A instalação e a desinstalação tratam o aplicativo e seus atalhos. A persistência individual continua sob responsabilidade de cada perfil.
 
 Consulte a [compatibilidade legada](docs/COMPATIBILIDADE_LEGADA.md), a [auditoria de publicação](docs/AUDITORIA_PUBLICACAO.md) e a [matriz de homologação](docs/HOMOLOGACAO_NEUTRALIZACAO.md).
+
+
+### Caminhos longos no Windows
+
+O build Windows atualiza o recurso de manifesto do executável não assinado antes da auditoria do payload. A alteração preserva as configurações existentes e declara longPathAware=true. O gerador MSI verifica essa declaração e rejeita builds antigos que não a possuam. O gerenciador usa caminhos absolutos estendidos nas operações de arquivos e mantém os caminhos normais de importação e execução do pip. Nenhuma chave do Registro é alterada. A política LongPathsEnabled do Windows continua relevante para programas externos que não usam caminhos estendidos explicitamente.
+
+Teste dirigido, sem rede ou bancos:
+
+    python -B -m unittest discover -s tests -p test_windows_long_paths.py -v
+
+Verifique a declaração no build concluído:
+
+    python -B -I scripts/enable_windows_long_paths.py <executavel> --check
