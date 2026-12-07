@@ -197,7 +197,7 @@ def _plan(data: BackupData, snapshot: dict) -> RestorePlan:
             if len(matches) == 1:
                 local = stages[matches[0]]
                 try:
-                    validate_prompt(local.get('title'), local.get('body'))
+                    validate_prompt(local.get('title'), local.get('body'), allow_review=True)
                 except BackupError:
                     pass  # Não oferece substituir uma etapa que a política não pode mostrar.
                 else:
@@ -349,10 +349,10 @@ class PortableBackup:
                           prompts=sum(item.candidate is not None for item in review.prompts), omitidos=review.omitted)
             return review
 
-    def export(self, directory: Path, filename: str, data: BackupData, cancel=None) -> None:
+    def export(self, directory: Path, filename: str, data: BackupData, cancel=None, *, approved_reviews=()) -> None:
         with self._operation('publicar_backup') as counts:
             _cancel_if_requested(cancel)
-            content, clean = encode_backup(data)
+            content, clean = encode_backup(data, approved_reviews=approved_reviews)
             _publish(Path(directory) / _filename(filename), content, cancel)
             counts.update(preferencias=len(clean.preferences), drivers=len(clean.odbc_drivers), prompts=len(clean.prompts))
 
@@ -378,7 +378,7 @@ class PortableBackup:
                 raise BackupError('SELECAO')
             # Entradas externas já foram validadas na análise. A aplicação valida novamente
             # e recalcula identidades e conflitos sob o mesmo lock que protege o commit.
-            if validate_payload(plan.data.payload()) != plan.data:
+            if validate_payload(plan.data.payload(), allow_review=True) != plan.data:
                 raise BackupError('FORMATO')
 
             def merge(snapshot):
