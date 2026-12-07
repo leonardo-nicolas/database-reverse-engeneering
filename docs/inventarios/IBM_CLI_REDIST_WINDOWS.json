@@ -1,0 +1,882 @@
+{
+  "program": "IBM Data Server Driver for ODBC and CLI v12.1.4",
+  "license_id": "L-WNKS-F8PR3U",
+  "delimitacao": "Comparação pelo nome conforme a lista comum e Windows. Avisos legais fora da lista são distinguidos no relatório.",
+  "counts": {
+    "auxiliar de wheel a classificar": 1,
+    "fora da lista REDIST": 54,
+    "listado no REDIST": 90
+  },
+  "arquivos": [
+    {
+      "file": "__init__.py",
+      "status": "auxiliar de wheel a classificar",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    {
+      "file": "bin/amd64.VC12.CRT/amd64.VC12.CRT.manifest",
+      "status": "fora da lista REDIST",
+      "sha256": "3238a565717140f228a420921360b7efd37e596e75b9113fe03c7bf009ad0a5c",
+      "size": 431
+    },
+    {
+      "file": "bin/amd64.VC12.CRT/msvcp120.dll",
+      "status": "fora da lista REDIST",
+      "sha256": "2abf0aab5a3c5ae9424b64e9d19d9d6d4aebc67814d7e92e4927b9798fef2848",
+      "size": 660128
+    },
+    {
+      "file": "bin/amd64.VC12.CRT/msvcr120.dll",
+      "status": "fora da lista REDIST",
+      "sha256": "ad32240bb1de55c3f5fcac8789f583a17057f9d14914c538c2a7a5ad346b341c",
+      "size": 963232
+    },
+    {
+      "file": "bin/amd64.VC14.CRT/amd64.VC14.CRT.manifest",
+      "status": "fora da lista REDIST",
+      "sha256": "b8b52c7e8e20da4eb004dc4dbeecd57e1390848a7d781dc1cb55c1f277397a70",
+      "size": 626
+    },
+    {
+      "file": "bin/amd64.VC14.CRT/concrt140.dll",
+      "status": "fora da lista REDIST",
+      "sha256": "573229a07f38ab9d2fc2e1a5b98e9243b9b39100323180c83ad7ddaf98eee46a",
+      "size": 317864
+    },
+    {
+      "file": "bin/amd64.VC14.CRT/msvcp140.dll",
+      "status": "fora da lista REDIST",
+      "sha256": "9fee6f36547d6f6ea7ca0338655555dba6bb0f798bc60334d29b94d1547da4da",
+      "size": 566704
+    },
+    {
+      "file": "bin/amd64.VC14.CRT/msvcp140_1.dll",
+      "status": "fora da lista REDIST",
+      "sha256": "8731a93e519c2595c9fd489e6d9ac07e964448c0da1c8ee9ee500a7989482617",
+      "size": 23944
+    },
+    {
+      "file": "bin/amd64.VC14.CRT/msvcp140_2.dll",
+      "status": "fora da lista REDIST",
+      "sha256": "366af8e071f004da5d95a832a46b2e8821a8e0294340a93f7c95cf48c441067e",
+      "size": 186800
+    },
+    {
+      "file": "bin/amd64.VC14.CRT/msvcp140_atomic_wait.dll",
+      "status": "fora da lista REDIST",
+      "sha256": "c61a28711f8c6e9bfd4879cf5f53b013d653badad308abe3e887c694b223d6f0",
+      "size": 57264
+    },
+    {
+      "file": "bin/amd64.VC14.CRT/msvcp140_codecvt_ids.dll",
+      "status": "fora da lista REDIST",
+      "sha256": "9b45fd069bd0076d8abfeb7c3c30a1f5c5fc8e7124017853a93d831a346c3d21",
+      "size": 21424
+    },
+    {
+      "file": "bin/amd64.VC14.CRT/vcruntime140.dll",
+      "status": "fora da lista REDIST",
+      "sha256": "9d2b40f0395cc5d1b4d5ea17b84970c29971d448c37104676db577586d4ad1b1",
+      "size": 98224
+    },
+    {
+      "file": "bin/amd64.VC14.CRT/vcruntime140_1.dll",
+      "status": "fora da lista REDIST",
+      "sha256": "34048abaa070ecc13b318cea31425f4ca3edd133d350318ac65259e6058c8b32",
+      "size": 37256
+    },
+    {
+      "file": "bin/db2app64.dll",
+      "status": "listado no REDIST",
+      "sha256": "cce73167e903f0c16c23a4a23ad15b24ddeec871aa34beb039dbe5b3293a73cf",
+      "size": 42355200
+    },
+    {
+      "file": "bin/db2cli.exe",
+      "status": "listado no REDIST",
+      "sha256": "28895ed181718aba14e20fec917bea99d2b1e57308207c9d9ef53402ccefa1e4",
+      "size": 1079808
+    },
+    {
+      "file": "bin/db2cli64.dll",
+      "status": "listado no REDIST",
+      "sha256": "b25419a34652ddf7b59a6c331143d9964b712c14185b991fbdbb5dd5d8e95c32",
+      "size": 25600
+    },
+    {
+      "file": "bin/db2clixml4c64.dll",
+      "status": "listado no REDIST",
+      "sha256": "1db2eec155edaa6ecb048a81a92c36efefc5b93aef70b50ca852246088d3d1b7",
+      "size": 32768
+    },
+    {
+      "file": "bin/db2ldap64.dll",
+      "status": "listado no REDIST",
+      "sha256": "fca86ae5e7b819b6db135105d0293cc1031dca2de2497107378cbae0b315ea49",
+      "size": 706048
+    },
+    {
+      "file": "bin/db2ldapm64.dll",
+      "status": "listado no REDIST",
+      "sha256": "8ba3309d479752b29ff823d1922eb2b2158e1d6b1009f56b15ece08116453aaf",
+      "size": 192512
+    },
+    {
+      "file": "bin/db2level.exe",
+      "status": "listado no REDIST",
+      "sha256": "8244c3e537cb6ccb0c46403cdb4b017b8afe2e0d5b62fe06c53a7f7b5aae6b7e",
+      "size": 71680
+    },
+    {
+      "file": "bin/db2osse64.dll",
+      "status": "listado no REDIST",
+      "sha256": "58af2587704b5b3b3507abf22a77d351923241d129a367e9f456b04e19ff2985",
+      "size": 4262400
+    },
+    {
+      "file": "bin/db2support.exe",
+      "status": "listado no REDIST",
+      "sha256": "83776ded6421e4d2dd63820300da323543407b01e995ddfa307608deb6f8ca20",
+      "size": 181760
+    },
+    {
+      "file": "bin/db2trc.exe",
+      "status": "listado no REDIST",
+      "sha256": "5fd75880ed21b440b9be0c4ea47174c4b922079ea0b4f629b93101414d638c1c",
+      "size": 1607168
+    },
+    {
+      "file": "bin/db2trcapi64.dll",
+      "status": "listado no REDIST",
+      "sha256": "03b233758fb2e64adb2aeb7f5a683bcd3f98c8cacd6d98d1c3439d54c15c8c51",
+      "size": 146944
+    },
+    {
+      "file": "bin/db2trcd64.exe",
+      "status": "listado no REDIST",
+      "sha256": "0934d99c0a65de5528bdc6bc202b67fbcdecf0f7a56a9bbab58bba58f95ab39f",
+      "size": 29184
+    },
+    {
+      "file": "bin/DB2xml4c_cli64_5_8.dll",
+      "status": "listado no REDIST",
+      "sha256": "244f1df56f6864fc970f12ff09edb9e4ce57139ea49e0620af1752d8d3932e4e",
+      "size": 2555904
+    },
+    {
+      "file": "bin/DB2xml4c_cli64_5_8.dll.2.manifest",
+      "status": "listado no REDIST",
+      "sha256": "48861e537927127708fd2799b9b26e858ddada68a00e454540a23f93492004da",
+      "size": 388
+    },
+    {
+      "file": "bin/IBM.DB2.APP64.manifest",
+      "status": "listado no REDIST",
+      "sha256": "049c32ae3952885589701b6e4a845ed834d3645ab3dcec2361aee8983212475b",
+      "size": 521
+    },
+    {
+      "file": "bin/IBM.DB2.CLI64.manifest",
+      "status": "listado no REDIST",
+      "sha256": "60a566058463a5565af52350c2c2ff01f82b7f1ec4d64966420772a5502f2308",
+      "size": 396
+    },
+    {
+      "file": "bin/IBM.DB2.CLIXML4C64.manifest",
+      "status": "listado no REDIST",
+      "sha256": "718eebdff17df76c54ca82afd9a3d4a97d5a8e8c5c9e515ccfce6960e16c16dc",
+      "size": 357
+    },
+    {
+      "file": "bin/IBM.DB2.LDAP64.manifest",
+      "status": "listado no REDIST",
+      "sha256": "38e1af4e7c04513cca40433430ba62e2368b6951be5328d2187ae6ec9f1816dd",
+      "size": 427
+    },
+    {
+      "file": "bin/IBM.DB2.LDAPM64.manifest",
+      "status": "listado no REDIST",
+      "sha256": "c683542f512ed225a6e2d756f11b41bd08e3ae94b7b408bacfbd476bc011d06d",
+      "size": 428
+    },
+    {
+      "file": "bin/IBM.DB2.SEC64.manifest",
+      "status": "listado no REDIST",
+      "sha256": "b6e63ad2b0600426c3d2fd79126da985effb64137d5554a9ec7dbf8efc1426de",
+      "size": 449
+    },
+    {
+      "file": "bin/IBMIAMauth64.dll",
+      "status": "listado no REDIST",
+      "sha256": "f45852810d04cbaae42077dc714abcf4f4842d7229def52ab5d782e397d6ddfe",
+      "size": 72704
+    },
+    {
+      "file": "bin/IBMkrb564.dll",
+      "status": "listado no REDIST",
+      "sha256": "e737f1887506ab0de6f555c64987d266bca9ea60b36cf1c188464f53a4ba6c1f",
+      "size": 84480
+    },
+    {
+      "file": "bin/IBMkrb5TwoPart64.dll",
+      "status": "listado no REDIST",
+      "sha256": "7f160621665f39958cd1ea32a32a0c2b008d581d70dafcec7ab217596ec20956",
+      "size": 86016
+    },
+    {
+      "file": "bin/IBMLDAPauthclient64.dll",
+      "status": "listado no REDIST",
+      "sha256": "637ded2cb65b79d8038255b39e7917fc20ad3eae0b42b675f3da5617f933e6e7",
+      "size": 603136
+    },
+    {
+      "file": "bin/IBMOSauthclient64.dll",
+      "status": "listado no REDIST",
+      "sha256": "60030e14a2e267aa308868d3589254ad11f64952c7887d8145512f8562e4283e",
+      "size": 77312
+    },
+    {
+      "file": "bin/IBMOSauthclientTwoPart64.dll",
+      "status": "listado no REDIST",
+      "sha256": "4b06c98683470e3730a0524a1ff1feff7506650540fc2c0583bf36194f106bc0",
+      "size": 77824
+    },
+    {
+      "file": "bin/icc64/c/icc/icclib/icclib084.dll",
+      "status": "fora da lista REDIST",
+      "sha256": "a80cbf53d167497e9a8103d7bd64daf604f7ca4eda12dabc2c08c7bbfef2d74b",
+      "size": 2915520
+    },
+    {
+      "file": "bin/icc64/c/icc/icclib/ICCSIG.txt",
+      "status": "fora da lista REDIST",
+      "sha256": "994e623f01031bcf9cbf714dc6180cb74c449e0877d9578cd53f59a7e69115d8",
+      "size": 1468
+    },
+    {
+      "file": "bin/icc64/c/icc/ReadMe.txt",
+      "status": "fora da lista REDIST",
+      "sha256": "7c264c8ccc19875e4de87a7fa2520f538875a6e56a3ac3960115004500f33056",
+      "size": 10817
+    },
+    {
+      "file": "bin/icc64/gsk8acmeidup_64.dll",
+      "status": "fora da lista REDIST",
+      "sha256": "02ede3e707b79a27cecef5923daec4fd10b99bc0e9ac2650f7cf3df8d7d5d5f9",
+      "size": 456584
+    },
+    {
+      "file": "bin/icc64/gsk8cms_64.dll",
+      "status": "fora da lista REDIST",
+      "sha256": "9db4a0e62dd5eb68a9200c38b0f2b8e23887c1bd5b9eb19490dba87ad3f7c62f",
+      "size": 3784584
+    },
+    {
+      "file": "bin/icc64/gsk8dbfl_64.dll",
+      "status": "fora da lista REDIST",
+      "sha256": "c7741325683cce88368d3ae58678dcd748cca68aa05a9dd7a9554e056e6e95b6",
+      "size": 376712
+    },
+    {
+      "file": "bin/icc64/gsk8drld_64.dll",
+      "status": "fora da lista REDIST",
+      "sha256": "1ad775088aec38072ab9135b529958bd10222918a0b268dc7d2f76687cb5647f",
+      "size": 173960
+    },
+    {
+      "file": "bin/icc64/gsk8iccs_64.dll",
+      "status": "fora da lista REDIST",
+      "sha256": "bd6cd59b12b5a95557e98a0aca8344ee603ca644522af556ea5746dbfccd336f",
+      "size": 542088
+    },
+    {
+      "file": "bin/icc64/gsk8kicc_64.dll",
+      "status": "fora da lista REDIST",
+      "sha256": "681af847257b0257f255370dc98e74601f7e52624c494a515f8d50789c0f1b3c",
+      "size": 549256
+    },
+    {
+      "file": "bin/icc64/gsk8km2_64.dll",
+      "status": "fora da lista REDIST",
+      "sha256": "083939fa6840b5876af0b3eeb8ca9300064ef615159df871907e9347c1c64a4f",
+      "size": 1143176
+    },
+    {
+      "file": "bin/icc64/gsk8km_64.dll",
+      "status": "fora da lista REDIST",
+      "sha256": "2c94605aedcde9c1c392fa17b9f270d545c15130d06310088a6a12c43eb81798",
+      "size": 1143688
+    },
+    {
+      "file": "bin/icc64/gsk8ldap_64.dll",
+      "status": "fora da lista REDIST",
+      "sha256": "91cc931e9f7027b6bf04ebc8ec0a264e60c458a422ed8306cd92455db95a4833",
+      "size": 545160
+    },
+    {
+      "file": "bin/icc64/gsk8msca_64.dll",
+      "status": "fora da lista REDIST",
+      "sha256": "b2aa2c3dcb31f39c8105900b7c090f66ebfc7293f51054fc17619c0277856134",
+      "size": 287112
+    },
+    {
+      "file": "bin/icc64/gsk8mscng_64.dll",
+      "status": "fora da lista REDIST",
+      "sha256": "ecdfa19a348189c64a4bb48c5ab402da8bc70fac592736ffe67532edc02bbc12",
+      "size": 107400
+    },
+    {
+      "file": "bin/icc64/gsk8p11_64.dll",
+      "status": "fora da lista REDIST",
+      "sha256": "62f4a0f58c61f70fe249d40c85c4ba23b5aa5569bcd6be776ae358ed96bd2002",
+      "size": 648072
+    },
+    {
+      "file": "bin/icc64/gsk8ssl_64.dll",
+      "status": "fora da lista REDIST",
+      "sha256": "83f4280fc2ef08ea1ac903f892a680e99eca863ce36487453d89791f79d969ea",
+      "size": 3892616
+    },
+    {
+      "file": "bin/icc64/gsk8sys_64.dll",
+      "status": "fora da lista REDIST",
+      "sha256": "3d5c64761ce18e84c3b1793588004d93481ff89928d9dbd663d97e1bb0b0f971",
+      "size": 21896
+    },
+    {
+      "file": "bin/icc64/gsk8valn_64.dll",
+      "status": "fora da lista REDIST",
+      "sha256": "a3ea2daec5fef38ff621f3a2f190b1a2558c7f6c398d148ae5bb66a51773b51a",
+      "size": 359816
+    },
+    {
+      "file": "bin/icc64/n/icc/icclib/icclib085.dll",
+      "status": "fora da lista REDIST",
+      "sha256": "5d25cd0d01aa8bf52b7dca7becb94203efdb210ccea371afb74074c70911e0ee",
+      "size": 3577224
+    },
+    {
+      "file": "bin/icc64/n/icc/icclib/ICCSIG.txt",
+      "status": "fora da lista REDIST",
+      "sha256": "a937e63805bd1259f803321551b4b2459df7260248bcbbefce57d550880900e5",
+      "size": 1493
+    },
+    {
+      "file": "bin/icc64/n/icc/ReadMe.txt",
+      "status": "fora da lista REDIST",
+      "sha256": "c36c0023d2d87cfe0c1783dee4ab8fcc7632d929a8ab361649347a1b69eb1fba",
+      "size": 18423
+    },
+    {
+      "file": "bnd/db2ajgrt.bnd",
+      "status": "listado no REDIST",
+      "sha256": "af2afd769fe7fdb184fa27c9b0c79b33366c47f76a2636e6eca6cec3d3a356c6",
+      "size": 508
+    },
+    {
+      "file": "bnd/db2cli.bnd",
+      "status": "listado no REDIST",
+      "sha256": "7fb70ced4f645b9ddb870c41eda22d2f83e9c757c66fc6c7f63ccf7cf9b614b7",
+      "size": 472
+    },
+    {
+      "file": "bnd/db2cli.lst",
+      "status": "listado no REDIST",
+      "sha256": "c7c8cf437d57c19212e78872fe2518693a852c9f8b6047493f8d5c00cfd4b4fb",
+      "size": 53
+    },
+    {
+      "file": "bnd/db2clipk.bnd",
+      "status": "listado no REDIST",
+      "sha256": "b22d3551695ea6c1d980fa4631d95752a0a1f1d29aee1afba2a332853292ab47",
+      "size": 302
+    },
+    {
+      "file": "bnd/db2clist.bnd",
+      "status": "listado no REDIST",
+      "sha256": "8e1ad28d873d383634435e46233ba56c81110a3f587a4670b7d36ff12db4a302",
+      "size": 4286
+    },
+    {
+      "file": "bnd/db2spcdb.bnd",
+      "status": "listado no REDIST",
+      "sha256": "1dcc30015ec4cef6f12f39cec233a699bd4db065a0b584b916c406138653a191",
+      "size": 3161
+    },
+    {
+      "file": "cfg/db2dsdriver.xsd",
+      "status": "listado no REDIST",
+      "sha256": "ec24a2faa91ebbcd2fd92aa30da515912c71049c05540b76a7d738246fd64beb",
+      "size": 11189
+    },
+    {
+      "file": "conv/alt/04370923.cnv",
+      "status": "listado no REDIST",
+      "sha256": "c8e13461501a24f6a8bfd20f5f96db63c13ff5f580717db9ec974d2e13a6f3b4",
+      "size": 416
+    },
+    {
+      "file": "conv/alt/08500923.cnv",
+      "status": "listado no REDIST",
+      "sha256": "f7d2ee52c243209afe0f7498d68a8568e4ffb8cda089707fdd1667bd610f31c9",
+      "size": 416
+    },
+    {
+      "file": "conv/alt/08501252.cnv",
+      "status": "listado no REDIST",
+      "sha256": "d8168ce8bc86d8abd329285a4838a00209cbdf84ea924f019b18ff7482464282",
+      "size": 416
+    },
+    {
+      "file": "conv/alt/08600923.cnv",
+      "status": "listado no REDIST",
+      "sha256": "a9314857c714b7e05ee369cc987e6c86e5d703429248ce38df8deef74edc34ef",
+      "size": 416
+    },
+    {
+      "file": "conv/alt/08630923.cnv",
+      "status": "listado no REDIST",
+      "sha256": "e310832917beeda756719eb1eb5987313acacb3608bd9b5397cca558b15653e7",
+      "size": 416
+    },
+    {
+      "file": "conv/alt/09230437.cnv",
+      "status": "listado no REDIST",
+      "sha256": "785ac21683b92ca521d1d42b30f5f4b850b1a641d2c678461cf7ee4b75999fa2",
+      "size": 416
+    },
+    {
+      "file": "conv/alt/09230850.cnv",
+      "status": "listado no REDIST",
+      "sha256": "142877e2ff6217195b67e7c980a97af676c4907be183b42a7ad639513fde943c",
+      "size": 416
+    },
+    {
+      "file": "conv/alt/09230860.cnv",
+      "status": "listado no REDIST",
+      "sha256": "c40f7efcb5ed032e07e3c51b6f63d0446a5d60e470fe5eb8a6ce309eb1bcece5",
+      "size": 416
+    },
+    {
+      "file": "conv/alt/09231043.cnv",
+      "status": "listado no REDIST",
+      "sha256": "e996ede54f67bb31d9c95c26b5960c86c02767728d580ead92dfa45e01c71b28",
+      "size": 416
+    },
+    {
+      "file": "conv/alt/09231051.cnv",
+      "status": "listado no REDIST",
+      "sha256": "e4214b788f7c82aa5c9248685a715ca4ec2252a8d62ddf5f65516614793005f8",
+      "size": 416
+    },
+    {
+      "file": "conv/alt/09231114.cnv",
+      "status": "listado no REDIST",
+      "sha256": "4586e773bef1dbca17515ca0f24ba6733248a8a2e79e4523c140fa3ddb09505f",
+      "size": 416
+    },
+    {
+      "file": "conv/alt/09231208.cnv",
+      "status": "listado no REDIST",
+      "sha256": "37275b8942a0c4345a3f1f8dbb18f3abfd920f7614624b63c872abba8617df1b",
+      "size": 928
+    },
+    {
+      "file": "conv/alt/09231252.cnv",
+      "status": "listado no REDIST",
+      "sha256": "7a770d906485e487cbb6b177741ed9593aaba9b4c38f83e7506567f07e9f0b19",
+      "size": 416
+    },
+    {
+      "file": "conv/alt/09231275.cnv",
+      "status": "listado no REDIST",
+      "sha256": "effe3c180a59801ac556c82fc4c39bf48f6ef3b243e485baa7f17edb20df13ed",
+      "size": 416
+    },
+    {
+      "file": "conv/alt/09241252.cnv",
+      "status": "listado no REDIST",
+      "sha256": "0a0b857335336187bfaf56e7ec0a0e8c9470358f6471cadb24ed1ba8cc2bfd85",
+      "size": 416
+    },
+    {
+      "file": "conv/alt/09370950.cnv",
+      "status": "listado no REDIST",
+      "sha256": "eb46a8c8d7b8d3170deecf48aa2ad18ad3f04c29bfedff0e77dfbaf99d2e8c5d",
+      "size": 58528
+    },
+    {
+      "file": "conv/alt/10430923.cnv",
+      "status": "listado no REDIST",
+      "sha256": "bbc22cababa5b8ec17d38bcc1579d282c194195b642771a82d7fdeaa1fd9f09a",
+      "size": 416
+    },
+    {
+      "file": "conv/alt/10510923.cnv",
+      "status": "listado no REDIST",
+      "sha256": "518150302116bf2118176c2907f2a3c1e4f6be257e9cfc1e391bf97857ac16f8",
+      "size": 416
+    },
+    {
+      "file": "conv/alt/11140923.cnv",
+      "status": "listado no REDIST",
+      "sha256": "ff9956a6ca0f39c2d564775d779d2e86c4c52a6f6bf9b5e68ea45be5ef20fd8d",
+      "size": 416
+    },
+    {
+      "file": "conv/alt/12080923.cnv",
+      "status": "listado no REDIST",
+      "sha256": "6bfc4cf72273ce5576358784de32ca6ac8538367031f9462a15c67c90536b384",
+      "size": 6048
+    },
+    {
+      "file": "conv/alt/12520850.cnv",
+      "status": "listado no REDIST",
+      "sha256": "5a5ea626363f4856b3115ff1aecc88452305aa84d14bf81daa26b95c3bd7bb11",
+      "size": 416
+    },
+    {
+      "file": "conv/alt/12520923.cnv",
+      "status": "listado no REDIST",
+      "sha256": "9cf10e17ae9ffeb5c18b83187bff293e2e9a3d38eb0a34d246b1d70b37207fca",
+      "size": 416
+    },
+    {
+      "file": "conv/alt/12750923.cnv",
+      "status": "listado no REDIST",
+      "sha256": "b2fdad426612b989ee8905542de1ee44291dc8349f6c6aed2d1f25449b9e3540",
+      "size": 416
+    },
+    {
+      "file": "conv/alt/1388ucs2.cnv",
+      "status": "listado no REDIST",
+      "sha256": "335ee2cf99c380651fac3cf26254ea2cab927890e4a2ee8eef0ebb777b80896b",
+      "size": 93600
+    },
+    {
+      "file": "conv/alt/IBM00850.ucs",
+      "status": "listado no REDIST",
+      "sha256": "aedaede9cefd1f33ba8351cec1c0590dc7b303325fbbd332d420bfb78181cf92",
+      "size": 1330
+    },
+    {
+      "file": "conv/alt/IBM00923.ucs",
+      "status": "listado no REDIST",
+      "sha256": "c065587d8c0e70a69a6e328dcf76493628236871b85ad9957ed99fef5deea518",
+      "size": 1210
+    },
+    {
+      "file": "conv/alt/IBM01252.ucs",
+      "status": "listado no REDIST",
+      "sha256": "6151b3256b30cc0133d8b2b47f7114ffe2ec4b079c0d997ada44d2df722cf50b",
+      "size": 1210
+    },
+    {
+      "file": "conv/ms/0930ucs2.cnv",
+      "status": "listado no REDIST",
+      "sha256": "7de90dbfcfca2adc64fb0f805c8269497769aac1ba397027f2c0bfdf3fe2cfb5",
+      "size": 33696
+    },
+    {
+      "file": "conv/ms/0939ucs2.cnv",
+      "status": "listado no REDIST",
+      "sha256": "1a331800cee4ee2e08fe18267c4e23dff76af4d7acd1c66cedb4c167a6313531",
+      "size": 33696
+    },
+    {
+      "file": "conv/ms/0943ucs2.cnv",
+      "status": "listado no REDIST",
+      "sha256": "64bf91acd3c97d9c54589f37db11b75cf3d3ea0c1faddabcac5fc7c766157cbf",
+      "size": 29344
+    },
+    {
+      "file": "conv/ms/0954ucs2.cnv",
+      "status": "listado no REDIST",
+      "sha256": "d9877476c60a79da660736467e13d54e7dcb2098df747f8d21419ee0276078e7",
+      "size": 82336
+    },
+    {
+      "file": "conv/ms/1390ucs2.cnv",
+      "status": "listado no REDIST",
+      "sha256": "d2c5a72362d821e571d12301c30640a0698325a6a53e5dd79c90375dd55a88ea",
+      "size": 135072
+    },
+    {
+      "file": "conv/ms/1399ucs2.cnv",
+      "status": "listado no REDIST",
+      "sha256": "f8991710f1c7f65fd3f22d7859b1394ff7104fe186f9ffb8ee8e264adb6c0795",
+      "size": 135072
+    },
+    {
+      "file": "conv/ms/5039ucs2.cnv",
+      "status": "listado no REDIST",
+      "sha256": "daec719a9e9f6f319eafbf347383efebbe3ed8e994d325b5f023585bf8b46521",
+      "size": 23712
+    },
+    {
+      "file": "conv/ms/ucs20943.cnv",
+      "status": "listado no REDIST",
+      "sha256": "cbbef7b50b977a40845d159705b56ba54cf94611a2f8349179fbe55df4d06abe",
+      "size": 55456
+    },
+    {
+      "file": "lib/db2app64.lib",
+      "status": "listado no REDIST",
+      "sha256": "a4d7e1dbfd6747f6cf035b0aa1955ce72f28a897a59cc51fa40db853d9104d6b",
+      "size": 233612
+    },
+    {
+      "file": "lib/db2cli64.lib",
+      "status": "listado no REDIST",
+      "sha256": "96c81771142c743f9dcec82d18e65247f86d3907dfd61d540a8b87709ab52672",
+      "size": 35388
+    },
+    {
+      "file": "license/dsdriver_fixlist.html",
+      "status": "listado no REDIST",
+      "sha256": "ee8fdda062aa6a62d20e965b006e0267152d433ad9c0b4bd0cbd05a53c05ac58",
+      "size": 6970
+    },
+    {
+      "file": "license/odbc_notices.rtf",
+      "status": "listado no REDIST",
+      "sha256": "9767cb1efcbda5a9f7021e948986888fbef210308b4362b78c58a2b441b15dcb",
+      "size": 25735
+    },
+    {
+      "file": "license/odbc_REDIST.txt",
+      "status": "listado no REDIST",
+      "sha256": "79b4be6385057d03d7778ff4138c2384e291e878f4688f9703e616eb08f143c0",
+      "size": 3680
+    },
+    {
+      "file": "license/Windows/odbc_LI_br.rtf",
+      "status": "fora da lista REDIST",
+      "sha256": "a7061eae247380da80479ad96ee8f764b76eb9f492c90cb75c6edbda9e2c9b52",
+      "size": 78143
+    },
+    {
+      "file": "license/Windows/odbc_LI_cn.rtf",
+      "status": "fora da lista REDIST",
+      "sha256": "cfe9ee14d16bcc8e401b83029759614dd4e35871158db28914e383a670801185",
+      "size": 141508
+    },
+    {
+      "file": "license/Windows/odbc_LI_cz.rtf",
+      "status": "fora da lista REDIST",
+      "sha256": "14b5cf35f0507b51bd40a7c1efb347e58623a2e399ccddf5c1d759f8f5407282",
+      "size": 100021
+    },
+    {
+      "file": "license/Windows/odbc_LI_de.rtf",
+      "status": "fora da lista REDIST",
+      "sha256": "e5116fb6e37f02bcd4bee5eb1735f2e43f9a7466fa0ddb8b290131efcc02fc6d",
+      "size": 81927
+    },
+    {
+      "file": "license/Windows/odbc_LI_el.rtf",
+      "status": "fora da lista REDIST",
+      "sha256": "6da10043099c7fa4e8c0ae735e8148b24aed1d26ed601d6ce26ccd79e08497f6",
+      "size": 398598
+    },
+    {
+      "file": "license/Windows/odbc_LI_en.rtf",
+      "status": "fora da lista REDIST",
+      "sha256": "c2f0631dde4c1deecd12158a71174f6e90d9cf0abde17df2be683461a290479d",
+      "size": 61744
+    },
+    {
+      "file": "license/Windows/odbc_LI_es.rtf",
+      "status": "fora da lista REDIST",
+      "sha256": "f64cd3778dd8d25d71c6740484f7f9dcc991f866bd16496e6563e129335cd2f9",
+      "size": 75790
+    },
+    {
+      "file": "license/Windows/odbc_LI_fr.rtf",
+      "status": "fora da lista REDIST",
+      "sha256": "945ce477889738111def8c8eaf713780e1b2380159f7af1e5dce3b40d3686caa",
+      "size": 83203
+    },
+    {
+      "file": "license/Windows/odbc_LI_in.rtf",
+      "status": "fora da lista REDIST",
+      "sha256": "9787362c2128ed6d9a4c706d5ed52985a9c6eaefaec92b154133a4ef39859dd6",
+      "size": 69917
+    },
+    {
+      "file": "license/Windows/odbc_LI_it.rtf",
+      "status": "fora da lista REDIST",
+      "sha256": "ad90df4adc7e21521768e39413fd997f70542288816b917d6662555f8626e2e9",
+      "size": 71687
+    },
+    {
+      "file": "license/Windows/odbc_LI_jp.rtf",
+      "status": "fora da lista REDIST",
+      "sha256": "d4bf5bc2a0bd064e139af8397894d935b8732d36109ef99e86486e8e6920a40b",
+      "size": 214605
+    },
+    {
+      "file": "license/Windows/odbc_LI_kr.rtf",
+      "status": "fora da lista REDIST",
+      "sha256": "995bef6a6bec28507893db7655eefed0f0bfffa661cf14d192db9334c602e4f7",
+      "size": 169091
+    },
+    {
+      "file": "license/Windows/odbc_LI_lt.rtf",
+      "status": "fora da lista REDIST",
+      "sha256": "78e42e680d7f117e3135a40e4d534b46a83b9a2692045606354fbfe09d57373d",
+      "size": 79164
+    },
+    {
+      "file": "license/Windows/odbc_LI_pl.rtf",
+      "status": "fora da lista REDIST",
+      "sha256": "c75b6603983b3a8f4e26a457c977a7e086762d05206af93e80a84e00ec282f70",
+      "size": 91447
+    },
+    {
+      "file": "license/Windows/odbc_LI_ru.rtf",
+      "status": "fora da lista REDIST",
+      "sha256": "7d3677d9a6af419b315c724baa65b04e2aacd862b00ea5754f8f72caa84bd405",
+      "size": 61279
+    },
+    {
+      "file": "license/Windows/odbc_LI_sl.rtf",
+      "status": "fora da lista REDIST",
+      "sha256": "cf60540c04ca32344dd68c044864abd660b2e272cf8a7562a05260cd75a35c78",
+      "size": 69964
+    },
+    {
+      "file": "license/Windows/odbc_LI_tr.rtf",
+      "status": "fora da lista REDIST",
+      "sha256": "6e5f876c1cad5cde91b8d02333f930a16cb7ec841af5dd86fe2f1426ca05ca17",
+      "size": 94563
+    },
+    {
+      "file": "license/Windows/odbc_LI_tw.rtf",
+      "status": "fora da lista REDIST",
+      "sha256": "550c4f50de7b4e1f031c2725c6eec28a45f5a306e334c89ec0d85895926ef372",
+      "size": 146213
+    },
+    {
+      "file": "msg/en_US/db2adm.mo",
+      "status": "listado no REDIST",
+      "sha256": "981a81a5b885ba777c58698bd47a2d9e1ccec97f063d0361038f994c9c0d7c44",
+      "size": 113448
+    },
+    {
+      "file": "msg/en_US/db2admh.mo",
+      "status": "listado no REDIST",
+      "sha256": "eb0b64de8c1819484e7cb924726a34ea44ca41277862eb80d21fd5dd1551b705",
+      "size": 282128
+    },
+    {
+      "file": "msg/en_US/db2caem.mo",
+      "status": "listado no REDIST",
+      "sha256": "8b1ec7b57b88912b874c5e8757e844f85d5e7279465bf541d662872a3ccaf450",
+      "size": 5803
+    },
+    {
+      "file": "msg/en_US/db2cklog.mo",
+      "status": "listado no REDIST",
+      "sha256": "49e11e90e5c09fbfbae19ddfb69866eaf549680d7e5c5d4ab3d1a9ea87cbc586",
+      "size": 3333
+    },
+    {
+      "file": "msg/en_US/db2cli.mo",
+      "status": "listado no REDIST",
+      "sha256": "0c6dd7dc4ba49e4c48da144e5eab8169585121b0a2170488897dac9795041de4",
+      "size": 17348
+    },
+    {
+      "file": "msg/en_US/db2clia1.lst",
+      "status": "listado no REDIST",
+      "sha256": "0ddf62e832008bf11a53345021a2fcfa15aa3b1043c7c41c495915108fd0684c",
+      "size": 2168
+    },
+    {
+      "file": "msg/en_US/db2clias.lst",
+      "status": "listado no REDIST",
+      "sha256": "a625d62fc05ae7bbbe4f140dcc2b0ae238a46bcce411a9c90742049ecd337045",
+      "size": 1065
+    },
+    {
+      "file": "msg/en_US/db2clih.mo",
+      "status": "listado no REDIST",
+      "sha256": "8d90b9e9544de6a329666c4dfe8e420e16c01f804101afecc7f169c54b212b15",
+      "size": 91247
+    },
+    {
+      "file": "msg/en_US/db2clit.mo",
+      "status": "listado no REDIST",
+      "sha256": "0ed0f6d466960a4c5b19b38dc10b3503bf9412914457a296e1f8d23adb2c811a",
+      "size": 1560
+    },
+    {
+      "file": "msg/en_US/db2clp.mo",
+      "status": "listado no REDIST",
+      "sha256": "276d91e6ef6670fe43eb45eeba2292ad1e2d8a30eca51b2b818a1e9570456815",
+      "size": 264311
+    },
+    {
+      "file": "msg/en_US/db2clp2.mo",
+      "status": "listado no REDIST",
+      "sha256": "116c636e27d13910b5b84ba46fe5b7c3bbab6edcf95b80e40c1450988743e0c8",
+      "size": 22497
+    },
+    {
+      "file": "msg/en_US/db2fodc.mo",
+      "status": "listado no REDIST",
+      "sha256": "06a40bbb9c38d7b76203fb592ea9464dec9e0d8758bd8630ada71e7ebca1a4db",
+      "size": 15458
+    },
+    {
+      "file": "msg/en_US/db2sql.mo",
+      "status": "listado no REDIST",
+      "sha256": "2d6342200042d8d8dcf320d05b6ea94937725cd9d33cc47350617fce1483b8fb",
+      "size": 454396
+    },
+    {
+      "file": "msg/en_US/db2sqlh.mo",
+      "status": "listado no REDIST",
+      "sha256": "d930248936b29feb38320ca505af73a1a73a47bf02574c7b2f7f31ec8746c78e",
+      "size": 3371078
+    },
+    {
+      "file": "msg/en_US/db2stt.mo",
+      "status": "listado no REDIST",
+      "sha256": "fffcf004e176b85332322e7f9f8c8509b40ad023d4ef7e34ccbd87588137815d",
+      "size": 121246
+    },
+    {
+      "file": "msg/en_US/db2supp.mo",
+      "status": "listado no REDIST",
+      "sha256": "5cfe777d58fa601ad517ea930010bc4655ecfebd7bd98788501ffce8f5db7e56",
+      "size": 69790
+    },
+    {
+      "file": "properties/version/ibm.com_IBM_Data_Server_Driver_for_ODBC_and_CLI-12.1.4.swidtag",
+      "status": "fora da lista REDIST",
+      "sha256": "65a0f2bae3b6236b582e99bf7ac9da936dd3f83aa94bda5b64ece2b5c5cf7619",
+      "size": 704
+    },
+    {
+      "file": "scripts/setenv.bat",
+      "status": "fora da lista REDIST",
+      "sha256": "7dc6eaaa2dda35972158c9c9db688a97c6744c7afdf711850273251e8bfedbd6",
+      "size": 249
+    },
+    {
+      "file": "scripts/testconnection.bat",
+      "status": "fora da lista REDIST",
+      "sha256": "4c9822a8f4b0076953d5e1eb748d0c4e0f6021b244c9a232f45e0ecb046bf83c",
+      "size": 1721
+    },
+    {
+      "file": "security/plugin/IBM/client/IBMIAMauth64.dll",
+      "status": "listado no REDIST",
+      "sha256": "77fd17cbdcf1d9043d250ffdd2aa9c0bf001e821a4203ba56e5942f73c8b16ca",
+      "size": 82552
+    }
+  ]
+}

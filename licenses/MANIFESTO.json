@@ -1,0 +1,1511 @@
+{
+  "versao": "1.2.1",
+  "nota": "Cópias integrais para auditoria dos componentes de terceiros.",
+  "textos_publicaveis": [
+    {
+      "componente": "anyio",
+      "arquivo": "python/anyio-4.16.0/licenses/LICENSE",
+      "bytes": 1081,
+      "sha256": "5361ac9dc58f2ef5fd2e9b09c68297c17f04950909bbc8023bdb82eacf22c2b0",
+      "origem": "payload Windows / anyio-4.16.0.dist-info/licenses/LICENSE",
+      "escopo": "runtime Windows"
+    },
+    {
+      "componente": "arrow",
+      "arquivo": "python/arrow-1.4.0/licenses/LICENSE",
+      "bytes": 11341,
+      "sha256": "b481f87296cb0abdb13fd8cbb94b14c328be880ec9e68547a61b84dacffd067a",
+      "origem": ".venv / arrow-1.4.0.dist-info/licenses/LICENSE",
+      "escopo": "ambiente; ausente na distribuição Windows"
+    },
+    {
+      "componente": "azure-core",
+      "arquivo": "python/azure-core-1.41.0/licenses/LICENSE",
+      "bytes": 1074,
+      "sha256": "7c77a44a8acd9b41fdc209864a8016b3d430b5d0e09309818d5b7444336df744",
+      "origem": "payload Windows / azure_core-1.41.0.dist-info/licenses/LICENSE",
+      "escopo": "runtime Windows"
+    },
+    {
+      "componente": "azure-identity",
+      "arquivo": "python/azure-identity-1.27.1/licenses/LICENSE",
+      "bytes": 1074,
+      "sha256": "7c77a44a8acd9b41fdc209864a8016b3d430b5d0e09309818d5b7444336df744",
+      "origem": "payload Windows / azure_identity-1.27.1.dist-info/licenses/LICENSE",
+      "escopo": "runtime Windows"
+    },
+    {
+      "componente": "bcrypt",
+      "arquivo": "python/bcrypt-5.1.0/licenses/LICENSE",
+      "bytes": 10850,
+      "sha256": "8173d5c29b4f956d532781d2b86e4e30f83e6b7878dce18c919451d6ba707c90",
+      "origem": "payload Windows / bcrypt-5.1.0.dist-info/licenses/LICENSE",
+      "escopo": "runtime Windows"
+    },
+    {
+      "componente": "beautifulsoup4",
+      "arquivo": "python/beautifulsoup4-4.15.0/licenses/AUTHORS",
+      "bytes": 2201,
+      "sha256": "b989238918e1fdac1e46717cb405b63e92497a272413af0d989c1df6c8abcb6f",
+      "origem": "payload Windows / beautifulsoup4-4.15.0.dist-info/licenses/AUTHORS",
+      "escopo": "runtime Windows"
+    },
+    {
+      "componente": "beautifulsoup4",
+      "arquivo": "python/beautifulsoup4-4.15.0/licenses/LICENSE",
+      "bytes": 1441,
+      "sha256": "55b4d8d4b1e5bc86d10efac91b74c87bcb77526b0f5b9edaf8b9cd2adc7397b2",
+      "origem": "payload Windows / beautifulsoup4-4.15.0.dist-info/licenses/LICENSE",
+      "escopo": "runtime Windows"
+    },
+    {
+      "componente": "certifi",
+      "arquivo": "python/certifi-2026.11.20/licenses/LICENSE",
+      "bytes": 989,
+      "sha256": "e93716da6b9c0d5a4a1df60fe695b370f0695603d21f6f83f053e42cfc10caf7",
+      "origem": "payload Windows / certifi-2026.11.20.dist-info/licenses/LICENSE",
+      "escopo": "runtime Windows"
+    },
+    {
+      "componente": "cffi",
+      "arquivo": "python/cffi-2.1.1/licenses/LICENSE",
+      "bytes": 1123,
+      "sha256": "5ba24ddc57067f9249add644c3afc41a5d6dc37e23433ef759d95df370b0af63",
+      "origem": "payload Windows / cffi-2.1.1.dist-info/licenses/LICENSE",
+      "escopo": "runtime Windows"
+    },
+    {
+      "componente": "chardet",
+      "arquivo": "python/chardet-5.2.0/LICENSE",
+      "bytes": 26530,
+      "sha256": "dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551",
+      "origem": ".venv / chardet-5.2.0.dist-info/LICENSE",
+      "escopo": "ambiente; ausente na distribuição Windows"
+    },
+    {
+      "componente": "charset-normalizer",
+      "arquivo": "python/charset-normalizer-3.5.3/licenses/LICENSE",
+      "bytes": 1092,
+      "sha256": "18577485d3704f1a479ded8e573c0976cfed315fd2fd17983fa988da4c2f70d1",
+      "origem": "payload Windows / charset_normalizer-3.5.3.dist-info/licenses/LICENSE",
+      "escopo": "runtime Windows"
+    },
+    {
+      "componente": "click",
+      "arquivo": "python/click-8.5.1/licenses/LICENSE.txt",
+      "bytes": 1475,
+      "sha256": "9a8ad106a394e853bfe21f42f4e72d592819a22805d991b5f3275029292b658d",
+      "origem": ".venv / click-8.5.1.dist-info/licenses/LICENSE.txt",
+      "escopo": "ambiente; ausente na distribuição Windows"
+    },
+    {
+      "componente": "colorama",
+      "arquivo": "python/colorama-0.4.6/licenses/LICENSE.txt",
+      "bytes": 1491,
+      "sha256": "cac35c02686e5d04a5a7140bfb3b36e73aed496656e891102e428886d7930318",
+      "origem": ".venv / colorama-0.4.6.dist-info/licenses/LICENSE.txt",
+      "escopo": "ambiente; ausente na distribuição Windows"
+    },
+    {
+      "componente": "cookiecutter",
+      "arquivo": "python/cookiecutter-2.7.1/licenses/AUTHORS.md",
+      "bytes": 11894,
+      "sha256": "312db048e05b58317c226db00138b36cd49bc80044ed5d11ed6891d158e12ef0",
+      "origem": ".venv / cookiecutter-2.7.1.dist-info/licenses/AUTHORS.md",
+      "escopo": "ambiente; ausente na distribuição Windows"
+    },
+    {
+      "componente": "cookiecutter",
+      "arquivo": "python/cookiecutter-2.7.1/licenses/LICENSE",
+      "bytes": 1496,
+      "sha256": "a30f1b36607116ae7bc25a9d0bdf23df235c3f25d50b070e426deb07b0ebe9e0",
+      "origem": ".venv / cookiecutter-2.7.1.dist-info/licenses/LICENSE",
+      "escopo": "ambiente; ausente na distribuição Windows"
+    },
+    {
+      "componente": "cryptography",
+      "arquivo": "python/cryptography-50.0.2/licenses/LICENSE",
+      "bytes": 197,
+      "sha256": "3e0c7c091a948b82533ba98fd7cbb40432d6f1a9acbf85f5922d2f99a93ae6bb",
+      "origem": "payload Windows / cryptography-50.0.2.dist-info/licenses/LICENSE",
+      "escopo": "runtime Windows"
+    },
+    {
+      "componente": "cryptography",
+      "arquivo": "python/cryptography-50.0.2/licenses/LICENSE.APACHE",
+      "bytes": 11360,
+      "sha256": "aac73b3148f6d1d7111dbca32099f68d26c644c6813ae1e4f05f6579aa2663fe",
+      "origem": "payload Windows / cryptography-50.0.2.dist-info/licenses/LICENSE.APACHE",
+      "escopo": "runtime Windows"
+    },
+    {
+      "componente": "cryptography",
+      "arquivo": "python/cryptography-50.0.2/licenses/LICENSE.BSD",
+      "bytes": 1532,
+      "sha256": "602c4c7482de6479dd2e9793cda275e5e63d773dacd1eca689232ab7008fb4fb",
+      "origem": "payload Windows / cryptography-50.0.2.dist-info/licenses/LICENSE.BSD",
+      "escopo": "runtime Windows"
+    },
+    {
+      "componente": "defusedxml",
+      "arquivo": "python/defusedxml-0.7.1/LICENSE",
+      "bytes": 2409,
+      "sha256": "b80ce9da8c42a1f91079627fbbe2bf27210ae108a0ffe5f077d5b08e076c24c8",
+      "origem": "payload Windows / defusedxml-0.7.1.dist-info/LICENSE",
+      "escopo": "runtime Windows"
+    },
+    {
+      "componente": "fdb",
+      "arquivo": "python/fdb-2.0.4/licenses/LICENSE",
+      "bytes": 2391,
+      "sha256": "a7f2b2359987fba5289e9760e97c31d5da3bf418f65f285c5b5df6f05f1d7de1",
+      "origem": "payload Windows / fdb-2.0.4.dist-info/licenses/LICENSE",
+      "escopo": "runtime Windows"
+    },
+    {
+      "componente": "firebird-base",
+      "arquivo": "python/firebird-base-2.0.4/licenses/LICENSE",
+      "bytes": 1112,
+      "sha256": "18408d36cdc4f3082e73002bcb8dad88ee93a22243f3a6f89fd6da0d9dfc9586",
+      "origem": "payload Windows / firebird_base-2.0.4.dist-info/licenses/LICENSE",
+      "escopo": "runtime Windows"
+    },
+    {
+      "componente": "firebird-driver",
+      "arquivo": "python/firebird-driver-2.1.2/licenses/LICENSE",
+      "bytes": 1099,
+      "sha256": "3f2717a6854869cf9c2a233c14dbcc1bf606527681de54fd96671f78c5c5c758",
+      "origem": "payload Windows / firebird_driver-2.1.2.dist-info/licenses/LICENSE",
+      "escopo": "runtime Windows"
+    },
+    {
+      "componente": "h11",
+      "arquivo": "python/h11-0.16.0/licenses/LICENSE.txt",
+      "bytes": 1124,
+      "sha256": "37db5bb85926db28a427a25867f10b1232003aea1be69ccb851138adb8e6f361",
+      "origem": "payload Windows / h11-0.16.0.dist-info/licenses/LICENSE.txt",
+      "escopo": "runtime Windows"
+    },
+    {
+      "componente": "httpcore",
+      "arquivo": "python/httpcore-1.0.9/licenses/LICENSE.md",
+      "bytes": 1518,
+      "sha256": "fdcb59154c74cbaba16a11242f7740bea9f23d6feb5547917d8c5f94a80392a5",
+      "origem": "payload Windows / httpcore-1.0.9.dist-info/licenses/LICENSE.md",
+      "escopo": "runtime Windows"
+    },
+    {
+      "componente": "httpx",
+      "arquivo": "python/httpx-0.29.0/licenses/LICENSE.md",
+      "bytes": 1508,
+      "sha256": "4ec59d544f12b5f539a3a716fd321ac58ccd8030b465221f2c880200cdf28d8d",
+      "origem": "payload Windows / httpx-0.29.0.dist-info/licenses/LICENSE.md",
+      "escopo": "runtime Windows"
+    },
+    {
+      "componente": "ibm-db",
+      "arquivo": "python/ibm-db-3.4.0/licenses/LICENSE",
+      "bytes": 9219,
+      "sha256": "3e898b7feca41d9acfa2fd4cb18cc5c9ca66b2e6e2d9651dd80818a9a72bf7a9",
+      "origem": "payload Windows / ibm_db-3.4.0.dist-info/licenses/LICENSE",
+      "escopo": "runtime Windows"
+    },
+    {
+      "componente": "idna",
+      "arquivo": "python/idna-3.21/licenses/LICENSE.md",
+      "bytes": 1541,
+      "sha256": "1a9a4f0e3d479a27240ddd59a9137a66ab4a0f9dfdc8ca6188cc0bfd85187f04",
+      "origem": "payload Windows / idna-3.21.dist-info/licenses/LICENSE.md",
+      "escopo": "runtime Windows"
+    },
+    {
+      "componente": "invoke",
+      "arquivo": "python/invoke-3.0.3/licenses/LICENSE",
+      "bytes": 1314,
+      "sha256": "7922f97f896f1d161e1ebf47083e304a23638361b255c6902b5e4f34eeda0dad",
+      "origem": "payload Windows / invoke-3.0.3.dist-info/licenses/LICENSE",
+      "escopo": "runtime Windows"
+    },
+    {
+      "componente": "jaraco-classes",
+      "arquivo": "python/jaraco-classes-3.4.0/LICENSE",
+      "bytes": 1023,
+      "sha256": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741",
+      "origem": "payload Windows / jaraco.classes-3.4.0.dist-info/LICENSE",
+      "escopo": "runtime Windows"
+    },
+    {
+      "componente": "jaraco-context",
+      "arquivo": "python/jaraco-context-6.1.2/licenses/LICENSE",
+      "bytes": 1076,
+      "sha256": "9755a18519666e5f0f4cae3daad3d7012bcae48a600b31237d75e9fe134e6683",
+      "origem": "payload Windows / jaraco_context-6.1.2.dist-info/licenses/LICENSE",
+      "escopo": "runtime Windows"
+    },
+    {
+      "componente": "jaraco-functools",
+      "arquivo": "python/jaraco-functools-4.6.0/licenses/LICENSE",
+      "bytes": 1076,
+      "sha256": "9755a18519666e5f0f4cae3daad3d7012bcae48a600b31237d75e9fe134e6683",
+      "origem": "payload Windows / jaraco_functools-4.6.0.dist-info/licenses/LICENSE",
+      "escopo": "runtime Windows"
+    },
+    {
+      "componente": "jinja2",
+      "arquivo": "python/jinja2-3.1.6/licenses/LICENSE.txt",
+      "bytes": 1475,
+      "sha256": "3b49dcee4105eb37bac10faf1be260408fe85d252b8e9df2e0979fc1e094437b",
+      "origem": ".venv / jinja2-3.1.6.dist-info/licenses/LICENSE.txt",
+      "escopo": "ambiente; ausente na distribuição Windows"
+    },
+    {
+      "componente": "keyring",
+      "arquivo": "python/keyring-25.7.0/licenses/LICENSE",
+      "bytes": 1076,
+      "sha256": "5a57cb4db85e2a2dd88c290628908add57e3451449e0a9a71fdfb38776fd759d",
+      "origem": "payload Windows / keyring-25.7.0.dist-info/licenses/LICENSE",
+      "escopo": "runtime Windows"
+    },
+    {
+      "componente": "markdown-it-py",
+      "arquivo": "python/markdown-it-py-4.3.0/licenses/LICENSE",
+      "bytes": 1078,
+      "sha256": "4a2260d6e2cd0f5a151a1e86dbfe7d3ed552b1e2beabf9941c1ba5c49cbce484",
+      "origem": ".venv / markdown_it_py-4.3.0.dist-info/licenses/LICENSE",
+      "escopo": "ambiente; ausente na distribuição Windows"
+    },
+    {
+      "componente": "markdown-it-py",
+      "arquivo": "python/markdown-it-py-4.3.0/licenses/LICENSE.markdown-it",
+      "bytes": 1073,
+      "sha256": "792c48c5a849a15fdf9e37e8bcf9e6d1dd13b32b46c642a748a0a46a9919d473",
+      "origem": ".venv / markdown_it_py-4.3.0.dist-info/licenses/LICENSE.markdown-it",
+      "escopo": "ambiente; ausente na distribuição Windows"
+    },
+    {
+      "componente": "markupsafe",
+      "arquivo": "python/markupsafe-3.0.4/licenses/LICENSE.txt",
+      "bytes": 1503,
+      "sha256": "4631ec0db5fd90a547e336817264c6798214338146f8ac94b4a57f96ee8c9ec4",
+      "origem": ".venv / markupsafe-3.0.4.dist-info/licenses/LICENSE.txt",
+      "escopo": "ambiente; ausente na distribuição Windows"
+    },
+    {
+      "componente": "mdurl",
+      "arquivo": "python/mdurl-0.1.2/LICENSE",
+      "bytes": 2338,
+      "sha256": "7c605df6e28667a9603118e98274f64a49ce3eed0d26fccce9534a345e0ef955",
+      "origem": ".venv / mdurl-0.1.2.dist-info/LICENSE",
+      "escopo": "ambiente; ausente na distribuição Windows"
+    },
+    {
+      "componente": "more-itertools",
+      "arquivo": "python/more-itertools-11.2.1/licenses/LICENSE",
+      "bytes": 1053,
+      "sha256": "09f1c8c9e941af3e584d59641ea9b87d83c0cb0fd007eb5ef391a7e2643c1a46",
+      "origem": "payload Windows / more_itertools-11.2.1.dist-info/licenses/LICENSE",
+      "escopo": "runtime Windows"
+    },
+    {
+      "componente": "msal",
+      "arquivo": "python/msal-1.39.0/LICENSE",
+      "bytes": 1175,
+      "sha256": "a0fcbe4bd36e9df91a4b20954b8ce2bbe022ec801a76f472ef988aeea29f0460",
+      "origem": "payload Windows / msal-1.39.0.dist-info/LICENSE",
+      "escopo": "runtime Windows"
+    },
+    {
+      "componente": "msal-extensions",
+      "arquivo": "python/msal-extensions-1.3.1/LICENSE",
+      "bytes": 1183,
+      "sha256": "dea9265341829002e2c23a7372393eb2ed6e26085fb623f38a4ba0af833f30a6",
+      "origem": "payload Windows / msal_extensions-1.3.1.dist-info/LICENSE",
+      "escopo": "runtime Windows"
+    },
+    {
+      "componente": "msgpack",
+      "arquivo": "python/msgpack-1.2.4/licenses/COPYING",
+      "bytes": 628,
+      "sha256": "4fbdff42eba4593c16f7a7ea7078883b2b734870a1e2b636284ce2dce62bf4f7",
+      "origem": "payload Windows / msgpack-1.2.4.dist-info/licenses/COPYING",
+      "escopo": "runtime Windows"
+    },
+    {
+      "componente": "mssql-python",
+      "arquivo": "python/mssql-python-1.19.0/licenses/LICENSE",
+      "bytes": 2694,
+      "sha256": "b4c5acc4b4b3d77c52f0840ec2d2cb367aed227be3bca76cda3e71989015b190",
+      "origem": "payload Windows / mssql_python-1.19.0.dist-info/licenses/LICENSE",
+      "escopo": "runtime Windows"
+    },
+    {
+      "componente": "oauthlib",
+      "arquivo": "python/oauthlib-4.0.1/licenses/LICENSE",
+      "bytes": 1534,
+      "sha256": "0028aa4763a8a0b09ca4c68d585263474cf9aaa6ec69ffbef3a31a9eccdd3b91",
+      "origem": "payload Windows / oauthlib-4.0.1.dist-info/licenses/LICENSE",
+      "escopo": "runtime Windows"
+    },
+    {
+      "componente": "oracledb",
+      "arquivo": "python/oracledb-3.4.2/licenses/LICENSE.txt",
+      "bytes": 12799,
+      "sha256": "9827d4e2066b826ed11cea7a844cc1991e8698a965e25b24f40384c5dd4014b6",
+      "origem": "payload Windows / oracledb-3.4.2.dist-info/licenses/LICENSE.txt",
+      "escopo": "runtime Windows"
+    },
+    {
+      "componente": "oracledb",
+      "arquivo": "python/oracledb-3.4.2/licenses/NOTICE.txt",
+      "bytes": 57,
+      "sha256": "2ed9826f33c9e9f712e118493285f81e58dadb8238e759081b7f02acf511af51",
+      "origem": "payload Windows / oracledb-3.4.2.dist-info/licenses/NOTICE.txt",
+      "escopo": "runtime Windows"
+    },
+    {
+      "componente": "packaging",
+      "arquivo": "python/packaging-26.4/licenses/LICENSE",
+      "bytes": 197,
+      "sha256": "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48",
+      "origem": "payload Windows / packaging-26.4.dist-info/licenses/LICENSE",
+      "escopo": "runtime Windows"
+    },
+    {
+      "componente": "packaging",
+      "arquivo": "python/packaging-26.4/licenses/LICENSE.APACHE",
+      "bytes": 10174,
+      "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+      "origem": "payload Windows / packaging-26.4.dist-info/licenses/LICENSE.APACHE",
+      "escopo": "runtime Windows"
+    },
+    {
+      "componente": "packaging",
+      "arquivo": "python/packaging-26.4/licenses/LICENSE.BSD",
+      "bytes": 1344,
+      "sha256": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5",
+      "origem": "payload Windows / packaging-26.4.dist-info/licenses/LICENSE.BSD",
+      "escopo": "runtime Windows"
+    },
+    {
+      "componente": "paramiko",
+      "arquivo": "python/paramiko-4.0.0/licenses/LICENSE",
+      "bytes": 26436,
+      "sha256": "5fa25bf5f395fd26e701c2e1de4ca7d162816986dc791c22f8f4226857ad1bb2",
+      "origem": "payload Windows / paramiko-4.0.0.dist-info/licenses/LICENSE",
+      "escopo": "runtime Windows"
+    },
+    {
+      "componente": "pefile",
+      "arquivo": "python/pefile-2024.8.26/LICENSE",
+      "bytes": 1083,
+      "sha256": "b44409c067c6da52bfb54bb6624fb11a7b52157c3a13ae1400232f8196e86ad3",
+      "origem": "payload Windows / pefile-2024.8.26.dist-info/LICENSE",
+      "escopo": "runtime Windows"
+    },
+    {
+      "componente": "pillow",
+      "arquivo": "python/pillow-13.0.0/licenses/LICENSE",
+      "bytes": 78481,
+      "sha256": "988ffe8ab3480b0f4e9a0ab2702bffd73d9fb6b47198043fb3ba101a62fac236",
+      "origem": ".venv / pillow-13.0.0.dist-info/licenses/LICENSE",
+      "escopo": "ambiente; ausente na distribuição Windows"
+    },
+    {
+      "componente": "pip",
+      "arquivo": "python/pip-26.3/licenses/AUTHORS.txt",
+      "bytes": 12239,
+      "sha256": "f8998e1ed3151771c2fbc899ccf0e18b0817d425dff4983eb0fede4e48db47e4",
+      "origem": ".venv / pip-26.3.dist-info/licenses/AUTHORS.txt",
+      "escopo": "ambiente; ausente na distribuição Windows"
+    },
+    {
+      "componente": "pip",
+      "arquivo": "python/pip-26.3/licenses/LICENSE.txt",
+      "bytes": 1093,
+      "sha256": "634300a669d49aeae65b12c6c48c924c51a4cdf3d1ff086dc3456dc8bcaa2104",
+      "origem": ".venv / pip-26.3.dist-info/licenses/LICENSE.txt",
+      "escopo": "ambiente; ausente na distribuição Windows"
+    },
+    {
+      "componente": "pip",
+      "arquivo": "python/pip-26.3/licenses/src/pip/_vendor/cachecontrol/LICENSE.txt",
+      "bytes": 558,
+      "sha256": "86eeee87be2a43f3ff1f56496f451f69243926f025fedbb033666c304c4c161b",
+      "origem": ".venv / pip-26.3.dist-info/licenses/src/pip/_vendor/cachecontrol/LICENSE.txt",
+      "escopo": "ambiente; ausente na distribuição Windows"
+    },
+    {
+      "componente": "pip",
+      "arquivo": "python/pip-26.3/licenses/src/pip/_vendor/certifi/LICENSE",
+      "bytes": 989,
+      "sha256": "e93716da6b9c0d5a4a1df60fe695b370f0695603d21f6f83f053e42cfc10caf7",
+      "origem": ".venv / pip-26.3.dist-info/licenses/src/pip/_vendor/certifi/LICENSE",
+      "escopo": "ambiente; ausente na distribuição Windows"
+    },
+    {
+      "componente": "pip",
+      "arquivo": "python/pip-26.3/licenses/src/pip/_vendor/distlib/LICENSE.txt",
+      "bytes": 14531,
+      "sha256": "808e10c8a6ab8deb149ff9b3fb19f447a808094606d712a9ca57fead3552599d",
+      "origem": ".venv / pip-26.3.dist-info/licenses/src/pip/_vendor/distlib/LICENSE.txt",
+      "escopo": "ambiente; ausente na distribuição Windows"
+    },
+    {
+      "componente": "pip",
+      "arquivo": "python/pip-26.3/licenses/src/pip/_vendor/distro/LICENSE",
+      "bytes": 11325,
+      "sha256": "cb5e8e7e5f4a3988e1063c142c60dc2df75605f4c46515e776e3aca6df976e14",
+      "origem": ".venv / pip-26.3.dist-info/licenses/src/pip/_vendor/distro/LICENSE",
+      "escopo": "ambiente; ausente na distribuição Windows"
+    },
+    {
+      "componente": "pip",
+      "arquivo": "python/pip-26.3/licenses/src/pip/_vendor/idna/LICENSE.md",
+      "bytes": 1541,
+      "sha256": "1a9a4f0e3d479a27240ddd59a9137a66ab4a0f9dfdc8ca6188cc0bfd85187f04",
+      "origem": ".venv / pip-26.3.dist-info/licenses/src/pip/_vendor/idna/LICENSE.md",
+      "escopo": "ambiente; ausente na distribuição Windows"
+    },
+    {
+      "componente": "pip",
+      "arquivo": "python/pip-26.3/licenses/src/pip/_vendor/msgpack/COPYING",
+      "bytes": 614,
+      "sha256": "492dedba85da5872f78e6091bcd1fea474d660d35acb4dee964b8aab3f007427",
+      "origem": ".venv / pip-26.3.dist-info/licenses/src/pip/_vendor/msgpack/COPYING",
+      "escopo": "ambiente; ausente na distribuição Windows"
+    },
+    {
+      "componente": "pip",
+      "arquivo": "python/pip-26.3/licenses/src/pip/_vendor/packaging/LICENSE",
+      "bytes": 197,
+      "sha256": "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48",
+      "origem": ".venv / pip-26.3.dist-info/licenses/src/pip/_vendor/packaging/LICENSE",
+      "escopo": "ambiente; ausente na distribuição Windows"
+    },
+    {
+      "componente": "pip",
+      "arquivo": "python/pip-26.3/licenses/src/pip/_vendor/packaging/LICENSE.APACHE",
+      "bytes": 10174,
+      "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+      "origem": ".venv / pip-26.3.dist-info/licenses/src/pip/_vendor/packaging/LICENSE.APACHE",
+      "escopo": "ambiente; ausente na distribuição Windows"
+    },
+    {
+      "componente": "pip",
+      "arquivo": "python/pip-26.3/licenses/src/pip/_vendor/packaging/LICENSE.BSD",
+      "bytes": 1344,
+      "sha256": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5",
+      "origem": ".venv / pip-26.3.dist-info/licenses/src/pip/_vendor/packaging/LICENSE.BSD",
+      "escopo": "ambiente; ausente na distribuição Windows"
+    },
+    {
+      "componente": "pip",
+      "arquivo": "python/pip-26.3/licenses/src/pip/_vendor/pkg_resources/LICENSE",
+      "bytes": 1023,
+      "sha256": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741",
+      "origem": ".venv / pip-26.3.dist-info/licenses/src/pip/_vendor/pkg_resources/LICENSE",
+      "escopo": "ambiente; ausente na distribuição Windows"
+    },
+    {
+      "componente": "pip",
+      "arquivo": "python/pip-26.3/licenses/src/pip/_vendor/platformdirs/LICENSE",
+      "bytes": 1089,
+      "sha256": "29e0fd62e929850e86eb28c3fdccf0cefdf4fa94879011cffb3d0d4bed6d4db6",
+      "origem": ".venv / pip-26.3.dist-info/licenses/src/pip/_vendor/platformdirs/LICENSE",
+      "escopo": "ambiente; ausente na distribuição Windows"
+    },
+    {
+      "componente": "pip",
+      "arquivo": "python/pip-26.3/licenses/src/pip/_vendor/pygments/LICENSE",
+      "bytes": 1331,
+      "sha256": "a9d66f1d526df02e29dce73436d34e56e8632f46c275bbdffc70569e882f9f17",
+      "origem": ".venv / pip-26.3.dist-info/licenses/src/pip/_vendor/pygments/LICENSE",
+      "escopo": "ambiente; ausente na distribuição Windows"
+    },
+    {
+      "componente": "pip",
+      "arquivo": "python/pip-26.3/licenses/src/pip/_vendor/pyproject_hooks/LICENSE",
+      "bytes": 1081,
+      "sha256": "1b22b049b5267d6dfc23a67bf4a84d8ec04b9fdfb1a51d360e42b4342c8b4154",
+      "origem": ".venv / pip-26.3.dist-info/licenses/src/pip/_vendor/pyproject_hooks/LICENSE",
+      "escopo": "ambiente; ausente na distribuição Windows"
+    },
+    {
+      "componente": "pip",
+      "arquivo": "python/pip-26.3/licenses/src/pip/_vendor/requests/LICENSE",
+      "bytes": 10142,
+      "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
+      "origem": ".venv / pip-26.3.dist-info/licenses/src/pip/_vendor/requests/LICENSE",
+      "escopo": "ambiente; ausente na distribuição Windows"
+    },
+    {
+      "componente": "pip",
+      "arquivo": "python/pip-26.3/licenses/src/pip/_vendor/resolvelib/LICENSE",
+      "bytes": 751,
+      "sha256": "f388fd38cad13112c1dc0f669bbe80e7f84541edbafb72f3030d2ca7642c3c9d",
+      "origem": ".venv / pip-26.3.dist-info/licenses/src/pip/_vendor/resolvelib/LICENSE",
+      "escopo": "ambiente; ausente na distribuição Windows"
+    },
+    {
+      "componente": "pip",
+      "arquivo": "python/pip-26.3/licenses/src/pip/_vendor/rich/LICENSE",
+      "bytes": 1056,
+      "sha256": "deed7c17a4318158190a3ea239cc879a5a50271cebb98ae7025f48fbe58dca15",
+      "origem": ".venv / pip-26.3.dist-info/licenses/src/pip/_vendor/rich/LICENSE",
+      "escopo": "ambiente; ausente na distribuição Windows"
+    },
+    {
+      "componente": "pip",
+      "arquivo": "python/pip-26.3/licenses/src/pip/_vendor/tomli/LICENSE",
+      "bytes": 1072,
+      "sha256": "b80816b0d530b8accb4c2211783790984a6e3b61922c2b5ee92f3372ab2742fe",
+      "origem": ".venv / pip-26.3.dist-info/licenses/src/pip/_vendor/tomli/LICENSE",
+      "escopo": "ambiente; ausente na distribuição Windows"
+    },
+    {
+      "componente": "pip",
+      "arquivo": "python/pip-26.3/licenses/src/pip/_vendor/tomli_w/LICENSE",
+      "bytes": 1072,
+      "sha256": "b80816b0d530b8accb4c2211783790984a6e3b61922c2b5ee92f3372ab2742fe",
+      "origem": ".venv / pip-26.3.dist-info/licenses/src/pip/_vendor/tomli_w/LICENSE",
+      "escopo": "ambiente; ausente na distribuição Windows"
+    },
+    {
+      "componente": "pip",
+      "arquivo": "python/pip-26.3/licenses/src/pip/_vendor/truststore/LICENSE",
+      "bytes": 1086,
+      "sha256": "33be7b7e8fa4fd19b1760e1a8ed8a668bdab852c91b692dd41424bcb725a9fca",
+      "origem": ".venv / pip-26.3.dist-info/licenses/src/pip/_vendor/truststore/LICENSE",
+      "escopo": "ambiente; ausente na distribuição Windows"
+    },
+    {
+      "componente": "pip",
+      "arquivo": "python/pip-26.3/licenses/src/pip/_vendor/urllib3/LICENSE.txt",
+      "bytes": 1093,
+      "sha256": "130e3a64d5fdd5d096a752694634a7d9df284469de86e5732100268041e3d686",
+      "origem": ".venv / pip-26.3.dist-info/licenses/src/pip/_vendor/urllib3/LICENSE.txt",
+      "escopo": "ambiente; ausente na distribuição Windows"
+    },
+    {
+      "componente": "pip",
+      "arquivo": "python/pip-26.3/pip/_vendor/cachecontrol/LICENSE.txt",
+      "bytes": 558,
+      "sha256": "86eeee87be2a43f3ff1f56496f451f69243926f025fedbb033666c304c4c161b",
+      "origem": ".venv / pip/_vendor/cachecontrol/LICENSE.txt",
+      "escopo": "ambiente; ausente na distribuição Windows"
+    },
+    {
+      "componente": "pip",
+      "arquivo": "python/pip-26.3/pip/_vendor/certifi/LICENSE",
+      "bytes": 989,
+      "sha256": "e93716da6b9c0d5a4a1df60fe695b370f0695603d21f6f83f053e42cfc10caf7",
+      "origem": ".venv / pip/_vendor/certifi/LICENSE",
+      "escopo": "ambiente; ausente na distribuição Windows"
+    },
+    {
+      "componente": "pip",
+      "arquivo": "python/pip-26.3/pip/_vendor/distlib/LICENSE.txt",
+      "bytes": 14531,
+      "sha256": "808e10c8a6ab8deb149ff9b3fb19f447a808094606d712a9ca57fead3552599d",
+      "origem": ".venv / pip/_vendor/distlib/LICENSE.txt",
+      "escopo": "ambiente; ausente na distribuição Windows"
+    },
+    {
+      "componente": "pip",
+      "arquivo": "python/pip-26.3/pip/_vendor/distro/LICENSE",
+      "bytes": 11325,
+      "sha256": "cb5e8e7e5f4a3988e1063c142c60dc2df75605f4c46515e776e3aca6df976e14",
+      "origem": ".venv / pip/_vendor/distro/LICENSE",
+      "escopo": "ambiente; ausente na distribuição Windows"
+    },
+    {
+      "componente": "pip",
+      "arquivo": "python/pip-26.3/pip/_vendor/idna/LICENSE.md",
+      "bytes": 1541,
+      "sha256": "1a9a4f0e3d479a27240ddd59a9137a66ab4a0f9dfdc8ca6188cc0bfd85187f04",
+      "origem": ".venv / pip/_vendor/idna/LICENSE.md",
+      "escopo": "ambiente; ausente na distribuição Windows"
+    },
+    {
+      "componente": "pip",
+      "arquivo": "python/pip-26.3/pip/_vendor/msgpack/COPYING",
+      "bytes": 614,
+      "sha256": "492dedba85da5872f78e6091bcd1fea474d660d35acb4dee964b8aab3f007427",
+      "origem": ".venv / pip/_vendor/msgpack/COPYING",
+      "escopo": "ambiente; ausente na distribuição Windows"
+    },
+    {
+      "componente": "pip",
+      "arquivo": "python/pip-26.3/pip/_vendor/packaging/LICENSE",
+      "bytes": 197,
+      "sha256": "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48",
+      "origem": ".venv / pip/_vendor/packaging/LICENSE",
+      "escopo": "ambiente; ausente na distribuição Windows"
+    },
+    {
+      "componente": "pip",
+      "arquivo": "python/pip-26.3/pip/_vendor/packaging/LICENSE.APACHE",
+      "bytes": 10174,
+      "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+      "origem": ".venv / pip/_vendor/packaging/LICENSE.APACHE",
+      "escopo": "ambiente; ausente na distribuição Windows"
+    },
+    {
+      "componente": "pip",
+      "arquivo": "python/pip-26.3/pip/_vendor/packaging/LICENSE.BSD",
+      "bytes": 1344,
+      "sha256": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5",
+      "origem": ".venv / pip/_vendor/packaging/LICENSE.BSD",
+      "escopo": "ambiente; ausente na distribuição Windows"
+    },
+    {
+      "componente": "pip",
+      "arquivo": "python/pip-26.3/pip/_vendor/pkg_resources/LICENSE",
+      "bytes": 1023,
+      "sha256": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741",
+      "origem": ".venv / pip/_vendor/pkg_resources/LICENSE",
+      "escopo": "ambiente; ausente na distribuição Windows"
+    },
+    {
+      "componente": "pip",
+      "arquivo": "python/pip-26.3/pip/_vendor/platformdirs/LICENSE",
+      "bytes": 1089,
+      "sha256": "29e0fd62e929850e86eb28c3fdccf0cefdf4fa94879011cffb3d0d4bed6d4db6",
+      "origem": ".venv / pip/_vendor/platformdirs/LICENSE",
+      "escopo": "ambiente; ausente na distribuição Windows"
+    },
+    {
+      "componente": "pip",
+      "arquivo": "python/pip-26.3/pip/_vendor/pygments/LICENSE",
+      "bytes": 1331,
+      "sha256": "a9d66f1d526df02e29dce73436d34e56e8632f46c275bbdffc70569e882f9f17",
+      "origem": ".venv / pip/_vendor/pygments/LICENSE",
+      "escopo": "ambiente; ausente na distribuição Windows"
+    },
+    {
+      "componente": "pip",
+      "arquivo": "python/pip-26.3/pip/_vendor/pyproject_hooks/LICENSE",
+      "bytes": 1081,
+      "sha256": "1b22b049b5267d6dfc23a67bf4a84d8ec04b9fdfb1a51d360e42b4342c8b4154",
+      "origem": ".venv / pip/_vendor/pyproject_hooks/LICENSE",
+      "escopo": "ambiente; ausente na distribuição Windows"
+    },
+    {
+      "componente": "pip",
+      "arquivo": "python/pip-26.3/pip/_vendor/requests/LICENSE",
+      "bytes": 10142,
+      "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
+      "origem": ".venv / pip/_vendor/requests/LICENSE",
+      "escopo": "ambiente; ausente na distribuição Windows"
+    },
+    {
+      "componente": "pip",
+      "arquivo": "python/pip-26.3/pip/_vendor/resolvelib/LICENSE",
+      "bytes": 751,
+      "sha256": "f388fd38cad13112c1dc0f669bbe80e7f84541edbafb72f3030d2ca7642c3c9d",
+      "origem": ".venv / pip/_vendor/resolvelib/LICENSE",
+      "escopo": "ambiente; ausente na distribuição Windows"
+    },
+    {
+      "componente": "pip",
+      "arquivo": "python/pip-26.3/pip/_vendor/rich/LICENSE",
+      "bytes": 1056,
+      "sha256": "deed7c17a4318158190a3ea239cc879a5a50271cebb98ae7025f48fbe58dca15",
+      "origem": ".venv / pip/_vendor/rich/LICENSE",
+      "escopo": "ambiente; ausente na distribuição Windows"
+    },
+    {
+      "componente": "pip",
+      "arquivo": "python/pip-26.3/pip/_vendor/tomli/LICENSE",
+      "bytes": 1072,
+      "sha256": "b80816b0d530b8accb4c2211783790984a6e3b61922c2b5ee92f3372ab2742fe",
+      "origem": ".venv / pip/_vendor/tomli/LICENSE",
+      "escopo": "ambiente; ausente na distribuição Windows"
+    },
+    {
+      "componente": "pip",
+      "arquivo": "python/pip-26.3/pip/_vendor/tomli_w/LICENSE",
+      "bytes": 1072,
+      "sha256": "b80816b0d530b8accb4c2211783790984a6e3b61922c2b5ee92f3372ab2742fe",
+      "origem": ".venv / pip/_vendor/tomli_w/LICENSE",
+      "escopo": "ambiente; ausente na distribuição Windows"
+    },
+    {
+      "componente": "pip",
+      "arquivo": "python/pip-26.3/pip/_vendor/truststore/LICENSE",
+      "bytes": 1086,
+      "sha256": "33be7b7e8fa4fd19b1760e1a8ed8a668bdab852c91b692dd41424bcb725a9fca",
+      "origem": ".venv / pip/_vendor/truststore/LICENSE",
+      "escopo": "ambiente; ausente na distribuição Windows"
+    },
+    {
+      "componente": "pip",
+      "arquivo": "python/pip-26.3/pip/_vendor/urllib3/LICENSE.txt",
+      "bytes": 1093,
+      "sha256": "130e3a64d5fdd5d096a752694634a7d9df284469de86e5732100268041e3d686",
+      "origem": ".venv / pip/_vendor/urllib3/LICENSE.txt",
+      "escopo": "ambiente; ausente na distribuição Windows"
+    },
+    {
+      "componente": "platformdirs",
+      "arquivo": "python/platformdirs-4.14.9/licenses/LICENSE",
+      "bytes": 1089,
+      "sha256": "29e0fd62e929850e86eb28c3fdccf0cefdf4fa94879011cffb3d0d4bed6d4db6",
+      "origem": "payload Windows / platformdirs-4.14.9.dist-info/licenses/LICENSE",
+      "escopo": "runtime Windows"
+    },
+    {
+      "componente": "protobuf",
+      "arquivo": "python/protobuf-5.29.6/LICENSE",
+      "bytes": 1732,
+      "sha256": "6e5e117324afd944dcf67f36cf329843bc1a92229a8cd9bb573d7a83130fea7d",
+      "origem": "payload Windows / protobuf-5.29.6.dist-info/LICENSE",
+      "escopo": "runtime Windows"
+    },
+    {
+      "componente": "psycopg2-binary",
+      "arquivo": "python/psycopg2-binary-2.9.13/licenses/LICENSE",
+      "bytes": 2287,
+      "sha256": "9cbeabefdc7fd5c5e30e74d899577941ad3ecee242d604e00d72dd08865b4bf1",
+      "origem": "payload Windows / psycopg2_binary-2.9.13.dist-info/licenses/LICENSE",
+      "escopo": "runtime Windows"
+    },
+    {
+      "componente": "pycparser",
+      "arquivo": "python/pycparser-3.12/licenses/LICENSE",
+      "bytes": 1543,
+      "sha256": "0a9e78156ae8b96caf1b4f11ac2df424b83de29736f9e757630548a6272fdf90",
+      "origem": "payload Windows / pycparser-3.12.dist-info/licenses/LICENSE",
+      "escopo": "runtime Windows"
+    },
+    {
+      "componente": "pygments",
+      "arquivo": "python/pygments-2.21.0/licenses/AUTHORS",
+      "bytes": 11048,
+      "sha256": "71a83872ad82f57be692cf827e048e2cd51d45169cfa1ea3f28706d97a872c0f",
+      "origem": ".venv / pygments-2.21.0.dist-info/licenses/AUTHORS",
+      "escopo": "ambiente; ausente na distribuição Windows"
+    },
+    {
+      "componente": "pygments",
+      "arquivo": "python/pygments-2.21.0/licenses/LICENSE",
+      "bytes": 1331,
+      "sha256": "a9d66f1d526df02e29dce73436d34e56e8632f46c275bbdffc70569e882f9f17",
+      "origem": ".venv / pygments-2.21.0.dist-info/licenses/LICENSE",
+      "escopo": "ambiente; ausente na distribuição Windows"
+    },
+    {
+      "componente": "pyjwt",
+      "arquivo": "python/pyjwt-2.15.1/licenses/AUTHORS.rst",
+      "bytes": 322,
+      "sha256": "925ce43461029eedbf558ec0b7cf7fc4b045def5120ebb97937c70814071cf07",
+      "origem": "payload Windows / pyjwt-2.15.1.dist-info/licenses/AUTHORS.rst",
+      "escopo": "runtime Windows"
+    },
+    {
+      "componente": "pyjwt",
+      "arquivo": "python/pyjwt-2.15.1/licenses/LICENSE",
+      "bytes": 1085,
+      "sha256": "797a7a20231d4c433e9f1911db1731d06b5828b98f499819a034f7c0f56f5ce5",
+      "origem": "payload Windows / pyjwt-2.15.1.dist-info/licenses/LICENSE",
+      "escopo": "runtime Windows"
+    },
+    {
+      "componente": "pymysql",
+      "arquivo": "python/pymysql-1.2.4/licenses/LICENSE",
+      "bytes": 1070,
+      "sha256": "314120dc65f0800f738a4b31400c76ee14decd1fbe77ce9c3540a421b86ea7b6",
+      "origem": "payload Windows / pymysql-1.2.4.dist-info/licenses/LICENSE",
+      "escopo": "runtime Windows"
+    },
+    {
+      "componente": "pynacl",
+      "arquivo": "python/pynacl-1.6.2/licenses/LICENSE",
+      "bytes": 9868,
+      "sha256": "77af5bbded959114b6d7a5eea518b2be364e04f4f4a95f9e87d9870c27713d24",
+      "origem": "payload Windows / pynacl-1.6.2.dist-info/licenses/LICENSE",
+      "escopo": "runtime Windows"
+    },
+    {
+      "componente": "pynacl",
+      "arquivo": "python/pynacl-1.6.2/licenses/licenses/LICENSE.libsodium.txt",
+      "bytes": 841,
+      "sha256": "93e7cac854d71cdafc9d9e4e9f8fd28d87ae541b3dda224d7c8fe23d37875704",
+      "origem": "payload Windows / pynacl-1.6.2.dist-info/licenses/licenses/LICENSE.libsodium.txt",
+      "escopo": "runtime Windows"
+    },
+    {
+      "componente": "pyodbc",
+      "arquivo": "python/pyodbc-5.5.0/licenses/LICENSE.txt",
+      "bytes": 868,
+      "sha256": "9859c85770c91b7866b0f769c938e36d64d0260141b529b947b4ead96883eab4",
+      "origem": "payload Windows / pyodbc-5.5.0.dist-info/licenses/LICENSE.txt",
+      "escopo": "runtime Windows"
+    },
+    {
+      "componente": "pysocks",
+      "arquivo": "python/pysocks-1.7.1/LICENSE",
+      "bytes": 1401,
+      "sha256": "7027e214e014eb78b7adcc1ceda5aca713a79fc4f6a0c52c9da5b3e707e6ffe9",
+      "origem": "payload Windows / PySocks-1.7.1.dist-info/LICENSE",
+      "escopo": "runtime Windows"
+    },
+    {
+      "componente": "python-dateutil",
+      "arquivo": "python/python-dateutil-2.9.0.post0/LICENSE",
+      "bytes": 2889,
+      "sha256": "ba00f51a0d92823b5a1cde27d8b5b9d2321e67ed8da9bc163eff96d5e17e577e",
+      "origem": "payload Windows / python_dateutil-2.9.0.post0.dist-info/LICENSE",
+      "escopo": "runtime Windows"
+    },
+    {
+      "componente": "python-slugify",
+      "arquivo": "python/python-slugify-9.2.0/licenses/LICENSE",
+      "bytes": 1103,
+      "sha256": "30ba4dc69a9f4dce132dd703937c7a93b573e2524604d2d5f92c5066514c0d4f",
+      "origem": ".venv / python_slugify-9.2.0.dist-info/licenses/LICENSE",
+      "escopo": "ambiente; ausente na distribuição Windows"
+    },
+    {
+      "componente": "pywin32-ctypes",
+      "arquivo": "python/pywin32-ctypes-0.2.3/LICENSE.txt",
+      "bytes": 1644,
+      "sha256": "dfa83b3e2709adfcdb838d9ad55823ca674abb780e60563d9dd9544ccbf785e9",
+      "origem": "payload Windows / pywin32_ctypes-0.2.3.dist-info/LICENSE.txt",
+      "escopo": "runtime Windows"
+    },
+    {
+      "componente": "pyyaml",
+      "arquivo": "python/pyyaml-6.0.4/licenses/LICENSE",
+      "bytes": 1101,
+      "sha256": "8d3928f9dc4490fd635707cb88eb26bd764102a7282954307d3e5167a577e8a4",
+      "origem": ".venv / pyyaml-6.0.4.dist-info/licenses/LICENSE",
+      "escopo": "ambiente; ausente na distribuição Windows"
+    },
+    {
+      "componente": "qrcode",
+      "arquivo": "python/qrcode-8.2/LICENSE",
+      "bytes": 2143,
+      "sha256": "40dfb903c94ee3f789500131311186548ecba5cefd3557623d7700e2522ab994",
+      "origem": ".venv / qrcode-8.2.dist-info/LICENSE",
+      "escopo": "ambiente; ausente na distribuição Windows"
+    },
+    {
+      "componente": "repath",
+      "arquivo": "python/repath-0.9.0/LICENSE",
+      "bytes": 1079,
+      "sha256": "aba37de8da3eb035a8f781ff7ca3d7b86de73f0cff5a33b3fec6584235b106b5",
+      "origem": "payload Windows / repath-0.9.0.dist-info/LICENSE",
+      "escopo": "runtime Windows"
+    },
+    {
+      "componente": "requests",
+      "arquivo": "python/requests-2.34.2/licenses/LICENSE",
+      "bytes": 10142,
+      "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
+      "origem": "payload Windows / requests-2.34.2.dist-info/licenses/LICENSE",
+      "escopo": "runtime Windows"
+    },
+    {
+      "componente": "requests",
+      "arquivo": "python/requests-2.34.2/licenses/NOTICE",
+      "bytes": 38,
+      "sha256": "f5110972dedad2b4e9d314518daf3b7d72d6e02e499acd802181de6f74571dcc",
+      "origem": "payload Windows / requests-2.34.2.dist-info/licenses/NOTICE",
+      "escopo": "runtime Windows"
+    },
+    {
+      "componente": "resvg-py",
+      "arquivo": "python/resvg-py-0.5.0/licenses/LICENSE",
+      "bytes": 1079,
+      "sha256": "753a9e3c09cece8584467a0f605e065005c2a5e5c6da4f0cbb0493d2d52b96f6",
+      "origem": ".venv / resvg_py-0.5.0.dist-info/licenses/LICENSE",
+      "escopo": "ambiente; ausente na distribuição Windows"
+    },
+    {
+      "componente": "rich",
+      "arquivo": "python/rich-15.0.0/licenses/LICENSE",
+      "bytes": 1056,
+      "sha256": "deed7c17a4318158190a3ea239cc879a5a50271cebb98ae7025f48fbe58dca15",
+      "origem": ".venv / rich-15.0.0.dist-info/licenses/LICENSE",
+      "escopo": "ambiente; ausente na distribuição Windows"
+    },
+    {
+      "componente": "setuptools",
+      "arquivo": "python/setuptools-84.2.1/licenses/LICENSE",
+      "bytes": 1023,
+      "sha256": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741",
+      "origem": ".venv / setuptools-84.2.1.dist-info/licenses/LICENSE",
+      "escopo": "ambiente; ausente na distribuição Windows"
+    },
+    {
+      "componente": "setuptools",
+      "arquivo": "python/setuptools-84.2.1/setuptools/_vendor/autocommand-2.2.2.dist-info/LICENSE",
+      "bytes": 7634,
+      "sha256": "ade78d04982d69972d444a8e14a94f87a2334dd3855cc80348ea8e240aa0df2d",
+      "origem": ".venv / setuptools/_vendor/autocommand-2.2.2.dist-info/LICENSE",
+      "escopo": "ambiente; ausente na distribuição Windows"
+    },
+    {
+      "componente": "setuptools",
+      "arquivo": "python/setuptools-84.2.1/setuptools/_vendor/backports.tarfile-1.2.0.dist-info/LICENSE",
+      "bytes": 1023,
+      "sha256": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741",
+      "origem": ".venv / setuptools/_vendor/backports.tarfile-1.2.0.dist-info/LICENSE",
+      "escopo": "ambiente; ausente na distribuição Windows"
+    },
+    {
+      "componente": "setuptools",
+      "arquivo": "python/setuptools-84.2.1/setuptools/_vendor/importlib_metadata-8.7.1.dist-info/licenses/LICENSE",
+      "bytes": 10278,
+      "sha256": "458502e12d97bbf64438606a20044aa85eb05fb0a8a807bb35dbec253fd1fc04",
+      "origem": ".venv / setuptools/_vendor/importlib_metadata-8.7.1.dist-info/licenses/LICENSE",
+      "escopo": "ambiente; ausente na distribuição Windows"
+    },
+    {
+      "componente": "setuptools",
+      "arquivo": "python/setuptools-84.2.1/setuptools/_vendor/jaraco.text-4.0.0.dist-info/LICENSE",
+      "bytes": 1023,
+      "sha256": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741",
+      "origem": ".venv / setuptools/_vendor/jaraco.text-4.0.0.dist-info/LICENSE",
+      "escopo": "ambiente; ausente na distribuição Windows"
+    },
+    {
+      "componente": "setuptools",
+      "arquivo": "python/setuptools-84.2.1/setuptools/_vendor/jaraco_context-6.1.0.dist-info/licenses/LICENSE",
+      "bytes": 1076,
+      "sha256": "9755a18519666e5f0f4cae3daad3d7012bcae48a600b31237d75e9fe134e6683",
+      "origem": ".venv / setuptools/_vendor/jaraco_context-6.1.0.dist-info/licenses/LICENSE",
+      "escopo": "ambiente; ausente na distribuição Windows"
+    },
+    {
+      "componente": "setuptools",
+      "arquivo": "python/setuptools-84.2.1/setuptools/_vendor/jaraco_functools-4.4.0.dist-info/licenses/LICENSE",
+      "bytes": 1076,
+      "sha256": "5a57cb4db85e2a2dd88c290628908add57e3451449e0a9a71fdfb38776fd759d",
+      "origem": ".venv / setuptools/_vendor/jaraco_functools-4.4.0.dist-info/licenses/LICENSE",
+      "escopo": "ambiente; ausente na distribuição Windows"
+    },
+    {
+      "componente": "setuptools",
+      "arquivo": "python/setuptools-84.2.1/setuptools/_vendor/more_itertools-10.8.0.dist-info/licenses/LICENSE",
+      "bytes": 1053,
+      "sha256": "09f1c8c9e941af3e584d59641ea9b87d83c0cb0fd007eb5ef391a7e2643c1a46",
+      "origem": ".venv / setuptools/_vendor/more_itertools-10.8.0.dist-info/licenses/LICENSE",
+      "escopo": "ambiente; ausente na distribuição Windows"
+    },
+    {
+      "componente": "setuptools",
+      "arquivo": "python/setuptools-84.2.1/setuptools/_vendor/packaging-26.3.dist-info/licenses/LICENSE",
+      "bytes": 197,
+      "sha256": "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48",
+      "origem": ".venv / setuptools/_vendor/packaging-26.3.dist-info/licenses/LICENSE",
+      "escopo": "ambiente; ausente na distribuição Windows"
+    },
+    {
+      "componente": "setuptools",
+      "arquivo": "python/setuptools-84.2.1/setuptools/_vendor/packaging-26.3.dist-info/licenses/LICENSE.APACHE",
+      "bytes": 10174,
+      "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+      "origem": ".venv / setuptools/_vendor/packaging-26.3.dist-info/licenses/LICENSE.APACHE",
+      "escopo": "ambiente; ausente na distribuição Windows"
+    },
+    {
+      "componente": "setuptools",
+      "arquivo": "python/setuptools-84.2.1/setuptools/_vendor/packaging-26.3.dist-info/licenses/LICENSE.BSD",
+      "bytes": 1344,
+      "sha256": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5",
+      "origem": ".venv / setuptools/_vendor/packaging-26.3.dist-info/licenses/LICENSE.BSD",
+      "escopo": "ambiente; ausente na distribuição Windows"
+    },
+    {
+      "componente": "setuptools",
+      "arquivo": "python/setuptools-84.2.1/setuptools/_vendor/platformdirs-4.4.0.dist-info/licenses/LICENSE",
+      "bytes": 1089,
+      "sha256": "29e0fd62e929850e86eb28c3fdccf0cefdf4fa94879011cffb3d0d4bed6d4db6",
+      "origem": ".venv / setuptools/_vendor/platformdirs-4.4.0.dist-info/licenses/LICENSE",
+      "escopo": "ambiente; ausente na distribuição Windows"
+    },
+    {
+      "componente": "setuptools",
+      "arquivo": "python/setuptools-84.2.1/setuptools/_vendor/tomli-2.4.0.dist-info/licenses/LICENSE",
+      "bytes": 1072,
+      "sha256": "b80816b0d530b8accb4c2211783790984a6e3b61922c2b5ee92f3372ab2742fe",
+      "origem": ".venv / setuptools/_vendor/tomli-2.4.0.dist-info/licenses/LICENSE",
+      "escopo": "ambiente; ausente na distribuição Windows"
+    },
+    {
+      "componente": "setuptools",
+      "arquivo": "python/setuptools-84.2.1/setuptools/_vendor/wheel-0.46.3.dist-info/licenses/LICENSE.txt",
+      "bytes": 1107,
+      "sha256": "30c23618679108f3e8ea1d2a658c7ca417bdfc891c98ef1a89fa4ff0c9828654",
+      "origem": ".venv / setuptools/_vendor/wheel-0.46.3.dist-info/licenses/LICENSE.txt",
+      "escopo": "ambiente; ausente na distribuição Windows"
+    },
+    {
+      "componente": "setuptools",
+      "arquivo": "python/setuptools-84.2.1/setuptools/_vendor/zipp-3.23.0.dist-info/licenses/LICENSE",
+      "bytes": 1076,
+      "sha256": "5a57cb4db85e2a2dd88c290628908add57e3451449e0a9a71fdfb38776fd759d",
+      "origem": ".venv / setuptools/_vendor/zipp-3.23.0.dist-info/licenses/LICENSE",
+      "escopo": "ambiente; ausente na distribuição Windows"
+    },
+    {
+      "componente": "setuptools",
+      "arquivo": "python/setuptools-84.2.1/setuptools/config/NOTICE",
+      "bytes": 493,
+      "sha256": "2dddf08818297a3b89d43d95ff659d8da85741108c9136dfa3a4d856c0623bd8",
+      "origem": ".venv / setuptools/config/NOTICE",
+      "escopo": "ambiente; ausente na distribuição Windows"
+    },
+    {
+      "componente": "setuptools",
+      "arquivo": "python/setuptools-84.2.1/setuptools/config/_validate_pyproject/NOTICE",
+      "bytes": 18737,
+      "sha256": "09c9bcea95ca086f8bc5bed174e40bc835b297d40fb5f86bbbb570fe0a5581a7",
+      "origem": ".venv / setuptools/config/_validate_pyproject/NOTICE",
+      "escopo": "ambiente; ausente na distribuição Windows"
+    },
+    {
+      "componente": "six",
+      "arquivo": "python/six-1.17.0/LICENSE",
+      "bytes": 1066,
+      "sha256": "4375ba20e2b9c6c4e7cad2940a628fd90e95cc3d50ee92aae755715d8ba1fbd0",
+      "origem": "payload Windows / six-1.17.0.dist-info/LICENSE",
+      "escopo": "runtime Windows"
+    },
+    {
+      "componente": "soupsieve",
+      "arquivo": "python/soupsieve-4.1.4/licenses/LICENSE.md",
+      "bytes": 1096,
+      "sha256": "76a0acdb98c3a63681e20b6f096699ef8cad5fb35d56eef8387e0fa71d797a9a",
+      "origem": "payload Windows / soupsieve-4.1.4.dist-info/licenses/LICENSE.md",
+      "escopo": "runtime Windows"
+    },
+    {
+      "componente": "sqlcipher3",
+      "arquivo": "python/sqlcipher3-0.6.5/licenses/LICENSE",
+      "bytes": 908,
+      "sha256": "d2af98975b150bf6ff5ef99785b56b4b5979024a4ab3117253f1cd777f98bad6",
+      "origem": "payload Windows / sqlcipher3-0.6.5.dist-info/licenses/LICENSE",
+      "escopo": "runtime Windows"
+    },
+    {
+      "componente": "text-unidecode",
+      "arquivo": "python/text-unidecode-1.3/LICENSE.txt",
+      "bytes": 6535,
+      "sha256": "3938e7535c3e4ef7e6363de9b693fe3bafe3c4a5e5f4925cd48375096fe7afd5",
+      "origem": ".venv / text_unidecode-1.3.dist-info/LICENSE.txt",
+      "escopo": "ambiente; ausente na distribuição Windows"
+    },
+    {
+      "componente": "typing-extensions",
+      "arquivo": "python/typing-extensions-4.16.0/licenses/LICENSE",
+      "bytes": 13936,
+      "sha256": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf",
+      "origem": "payload Windows / typing_extensions-4.16.0.dist-info/licenses/LICENSE",
+      "escopo": "runtime Windows"
+    },
+    {
+      "componente": "tzdata",
+      "arquivo": "python/tzdata-2026.6/licenses/LICENSE",
+      "bytes": 625,
+      "sha256": "df58f69ea88683035d720b5375bcef0cf5aeaa98a1d098d572e0992c378deb46",
+      "origem": ".venv / tzdata-2026.6.dist-info/licenses/LICENSE",
+      "escopo": "ambiente; ausente na distribuição Windows"
+    },
+    {
+      "componente": "tzdata",
+      "arquivo": "python/tzdata-2026.6/licenses/licenses/LICENSE_APACHE",
+      "bytes": 11357,
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "origem": ".venv / tzdata-2026.6.dist-info/licenses/licenses/LICENSE_APACHE",
+      "escopo": "ambiente; ausente na distribuição Windows"
+    },
+    {
+      "componente": "tzdata",
+      "arquivo": "python/tzdata-2026.6/tzdata/zoneinfo/America/Argentina/La_Rioja",
+      "bytes": 717,
+      "sha256": "9949110f98da589532d9ff2f345a8e94c80a3e9b542ce067faf7ff8cc805eb1f",
+      "origem": ".venv / tzdata/zoneinfo/America/Argentina/La_Rioja",
+      "escopo": "ambiente; ausente na distribuição Windows"
+    },
+    {
+      "componente": "tzdata",
+      "arquivo": "python/tzdata-2026.6/tzdata/zoneinfo/America/La_Paz",
+      "bytes": 170,
+      "sha256": "da2601c677341c8c00ce5c7e437008f4b6f4188f3b558dbbf6819cae8059495b",
+      "origem": ".venv / tzdata/zoneinfo/America/La_Paz",
+      "escopo": "ambiente; ausente na distribuição Windows"
+    },
+    {
+      "componente": "urllib3",
+      "arquivo": "python/urllib3-2.8.0/licenses/LICENSE.txt",
+      "bytes": 1093,
+      "sha256": "130e3a64d5fdd5d096a752694634a7d9df284469de86e5732100268041e3d686",
+      "origem": "payload Windows / urllib3-2.8.0.dist-info/licenses/LICENSE.txt",
+      "escopo": "runtime Windows"
+    },
+    {
+      "componente": "watchdog",
+      "arquivo": "python/watchdog-7.1.1/licenses/AUTHORS",
+      "bytes": 2683,
+      "sha256": "f3a6812b4b91e5c1c9e4218d159a82965bf4d27c845dc2b174947062bdd9c8fb",
+      "origem": ".venv / watchdog-7.1.1.dist-info/licenses/AUTHORS",
+      "escopo": "ambiente; ausente na distribuição Windows"
+    },
+    {
+      "componente": "watchdog",
+      "arquivo": "python/watchdog-7.1.1/licenses/COPYING",
+      "bytes": 703,
+      "sha256": "8dfd87df299f156db7dd6387dd025f914568419b10db3e074d224e67d7621d2d",
+      "origem": ".venv / watchdog-7.1.1.dist-info/licenses/COPYING",
+      "escopo": "ambiente; ausente na distribuição Windows"
+    },
+    {
+      "componente": "watchdog",
+      "arquivo": "python/watchdog-7.1.1/licenses/LICENSE",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "origem": ".venv / watchdog-7.1.1.dist-info/licenses/LICENSE",
+      "escopo": "ambiente; ausente na distribuição Windows"
+    },
+    {
+      "componente": "wheel",
+      "arquivo": "python/wheel-0.48.0/licenses/LICENSE.txt",
+      "bytes": 1107,
+      "sha256": "30c23618679108f3e8ea1d2a658c7ca417bdfc891c98ef1a89fa4ff0c9828654",
+      "origem": ".venv / wheel-0.48.0.dist-info/licenses/LICENSE.txt",
+      "escopo": "ambiente; ausente na distribuição Windows"
+    },
+    {
+      "componente": "xlsxwriter",
+      "arquivo": "python/xlsxwriter-3.3.5/licenses/LICENSE.txt",
+      "bytes": 1349,
+      "sha256": "79cd3a88b65ecd9996f4bbfb7f3adf0a75df366aa1d3bbb7fe150b9e43d5b4c7",
+      "origem": "payload Windows / xlsxwriter-3.3.5.dist-info/licenses/LICENSE.txt",
+      "escopo": "runtime Windows"
+    },
+    {
+      "componente": "odfpy",
+      "arquivo": "python/odfpy-1.4.1/fonte/APACHE-LICENSE-2.0.txt",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "origem": "sdist oficial odfpy-1.4.1 / APACHE-LICENSE-2.0.txt",
+      "escopo": "fonte correspondente; ausente no payload"
+    },
+    {
+      "componente": "odfpy",
+      "arquivo": "python/odfpy-1.4.1/fonte/GPL-LICENSE-2.txt",
+      "bytes": 17987,
+      "sha256": "ab15fd526bd8dd18a9e77ebc139656bf4d33e97fc7238cd11bf60e2b9b8666c6",
+      "origem": "sdist oficial odfpy-1.4.1 / GPL-LICENSE-2.txt",
+      "escopo": "fonte correspondente; ausente no payload"
+    },
+    {
+      "componente": "psycopg2-binary",
+      "arquivo": "python/psycopg2-binary-2.9.13/fonte/AUTHORS",
+      "bytes": 475,
+      "sha256": "3e2d4b58db7282bdf37312b15ab9551c0fe80d2b37d674b48fc741a28a8857bb",
+      "origem": "sdist oficial psycopg2-binary-2.9.13 / AUTHORS",
+      "escopo": "fonte correspondente; ausente no payload"
+    },
+    {
+      "componente": "psycopg2-binary",
+      "arquivo": "python/psycopg2-binary-2.9.13/fonte/doc/COPYING.LESSER",
+      "bytes": 7638,
+      "sha256": "f56039b5ee783a50114de388f95ffe7173001d63c32ed4c00649045eec0cf506",
+      "origem": "sdist oficial psycopg2-binary-2.9.13 / doc/COPYING.LESSER",
+      "escopo": "fonte correspondente; ausente no payload"
+    },
+    {
+      "componente": "binaryornot",
+      "arquivo": "python/binaryornot-0.4.4/fonte/LICENSE",
+      "bytes": 1479,
+      "sha256": "cdbbda2d73827b3eb55340226f15eb7af96b9aaac197e3951c35601b7eacf987",
+      "origem": "sdist oficial binaryornot-0.4.4 / LICENSE",
+      "escopo": "fonte de ferramenta de build; ausente no payload"
+    },
+    {
+      "componente": "binaryornot",
+      "arquivo": "python/binaryornot-0.4.4/fonte/AUTHORS.rst",
+      "bytes": 951,
+      "sha256": "da5fa2ab4180beb0b7ea6c9f9f2087dfb33dbea61da2d1f56ed756f964bd6a22",
+      "origem": "sdist oficial binaryornot-0.4.4 / AUTHORS.rst",
+      "escopo": "fonte de ferramenta de build; ausente no payload"
+    },
+    {
+      "componente": "Flutter e dependências Dart",
+      "arquivo": "nativos/flutter-3.47.9/flutter-NOTICES-original.txt",
+      "bytes": 1414717,
+      "sha256": "8726e4235e3bc0c861f7d8157ae4adec394f63fc821b4fdd16264f4167db78ae",
+      "origem": "payload / data/flutter_assets/NOTICES.Z; texto descompactado integral",
+      "escopo": "runtime Windows"
+    },
+    {
+      "componente": "Flutter SDK",
+      "arquivo": "nativos/flutter-3.47.9/LICENSE",
+      "bytes": 1544,
+      "sha256": "a3a9fd82f800a47377f7d3f60c60a5c91cae0495be8f329031e1448ce0f5dab9",
+      "origem": "SDK local verificado pelo hash do motor / LICENSE",
+      "escopo": "ferramenta e runtime"
+    },
+    {
+      "componente": "Flutter Engine",
+      "arquivo": "nativos/flutter-3.47.9/engine-LICENSE",
+      "bytes": 1586,
+      "sha256": "870965602b52b27a0a209bfcd659fa6b623facabdce942c8efa9c87113922d87",
+      "origem": "SDK Flutter correspondente / engine/src/LICENSE",
+      "escopo": "runtime Windows"
+    },
+    {
+      "componente": "Dart SDK",
+      "arquivo": "nativos/dart-3.13.7/LICENSE",
+      "bytes": 1502,
+      "sha256": "2cfa3ee8e7512e6d44c854b986510810fadc815f93f890373b3a81c1b6ccd256",
+      "origem": "SDK local associado ao Flutter 3.47.9 / dart-sdk/LICENSE",
+      "escopo": "ferramenta e runtime"
+    },
+    {
+      "componente": "OpenSSL",
+      "arquivo": "nativos/openssl-3.5.9/openssl-3.5.9-LICENSE.txt",
+      "bytes": 10175,
+      "sha256": "7d5450cb2d142651b8afa315b5f238efc805dad827d91ba367d8516bc9d49e7a",
+      "origem": "fonte original OpenSSL, tag openssl-3.5.9 / LICENSE.txt",
+      "escopo": "runtime Windows"
+    },
+    {
+      "componente": "OpenSSL",
+      "arquivo": "nativos/openssl-3.6.0/openssl-3.6.0-LICENSE.txt",
+      "bytes": 10175,
+      "sha256": "7d5450cb2d142651b8afa315b5f238efc805dad827d91ba367d8516bc9d49e7a",
+      "origem": "fonte original OpenSSL, tag openssl-3.6.0 / LICENSE.txt",
+      "escopo": "runtime Windows"
+    },
+    {
+      "componente": "OpenSSL",
+      "arquivo": "nativos/openssl-3.6.3/openssl-3.6.3-LICENSE.txt",
+      "bytes": 10175,
+      "sha256": "7d5450cb2d142651b8afa315b5f238efc805dad827d91ba367d8516bc9d49e7a",
+      "origem": "fonte original OpenSSL, tag openssl-3.6.3 / LICENSE.txt",
+      "escopo": "runtime Windows"
+    },
+    {
+      "componente": "OpenSSL",
+      "arquivo": "nativos/openssl-4.0.3/openssl-4.0.3-LICENSE.txt",
+      "bytes": 10175,
+      "sha256": "7d5450cb2d142651b8afa315b5f238efc805dad827d91ba367d8516bc9d49e7a",
+      "origem": "fonte original OpenSSL, tag openssl-4.0.3 / LICENSE.txt",
+      "escopo": "runtime Windows"
+    },
+    {
+      "componente": "CPython",
+      "arquivo": "nativos/cpython-3.14.10/cpython-3.14.10-LICENSE.txt",
+      "bytes": 13804,
+      "sha256": "b0e25a78cffb43f4d92de8b61ccfa1f1f98ecbc22330b54b5251e7b6ba010231",
+      "origem": "CPython v3.14.10 / LICENSE",
+      "escopo": "runtime; recuperado na origem"
+    },
+    {
+      "componente": "SQLCipher Community",
+      "arquivo": "nativos/sqlcipher-4.20.0/sqlcipher-4.20.0-LICENSE.md",
+      "bytes": 1463,
+      "sha256": "2a2826f6acf46fa650730cf42cbb22a642be33a7ef119c9c4f4bf6daf3bef48e",
+      "origem": "Zetetic / sqlcipher tag v4.20.0",
+      "escopo": "runtime; recuperado na origem correspondente"
+    },
+    {
+      "componente": "Flet",
+      "arquivo": "nativos/flet-1.1.4/flet-1.1.4-LICENSE.txt",
+      "bytes": 11357,
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "origem": "flet-dev/flet v1.1.4 / LICENSE",
+      "escopo": "runtime e ferramentas Flet"
+    },
+    {
+      "componente": "GNU GPL-3.0",
+      "arquivo": "nativos/gnu/GNU-GPL-3.0.txt",
+      "bytes": 35149,
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "origem": "FSF / GNU GPL v3",
+      "escopo": "referência complementar do Psycopg LGPLv3"
+    },
+    {
+      "componente": "libpq",
+      "arquivo": "nativos/libpq-18.4/libpq-18.4-COPYRIGHT",
+      "bytes": 1198,
+      "sha256": "3d6af92ff8a4c2cdf69afb1cf44edea727922f5cd0cf8b5f72b11cdecac8fdfd",
+      "origem": "PostgreSQL REL_18_4 / COPYRIGHT",
+      "escopo": "runtime do psycopg2-binary"
+    },
+    {
+      "componente": "WiX Toolset",
+      "arquivo": "nativos/wix-7.0.1/wix-7.0.1-LICENSE.txt",
+      "bytes": 3341,
+      "sha256": "dfdf2048787635215a6baf3b9d461dee89a2904d246787258a44f072a98d4786",
+      "origem": "WiX v7.0.1 / LICENSE.TXT",
+      "escopo": "build e ação Util incorporada"
+    },
+    {
+      "componente": "WiX Toolset",
+      "arquivo": "nativos/wix-7.0.1/wix-7.0.1-OSMFEULA.txt",
+      "bytes": 3501,
+      "sha256": "57c0efd33d19532b6ec5032dea31a21620e13b6225d4c73b648009f16b9aa68f",
+      "origem": "WiX v7.0.1 / OSMFEULA.txt",
+      "escopo": "termos dos binários oficiais de build"
+    },
+    {
+      "componente": "Tcl",
+      "arquivo": "nativos/tcl-tk-9.0.4/tcl-9.0.4-license.terms",
+      "bytes": 2255,
+      "sha256": "c0a69a2bfd757361ec7e6143973b103c90409316b49e9c88db26ad6388e79f16",
+      "origem": "Tcl distribuição fonte core-9-0-4",
+      "escopo": "runtime CPython"
+    },
+    {
+      "componente": "Tk",
+      "arquivo": "nativos/tcl-tk-9.0.4/tk-9.0.4-license.terms",
+      "bytes": 2267,
+      "sha256": "2cde822b93ca16ae535c954b7dfe658b4ad10df2a193628d1b358f1765e8b198",
+      "origem": "Tk distribuição fonte core-9-0-4",
+      "escopo": "runtime CPython"
+    },
+    {
+      "componente": "dart_bridge",
+      "arquivo": "nativos/dart-bridge-1.11.0/dart-bridge-1.11.0-LICENSE.txt",
+      "bytes": 1078,
+      "sha256": "b7150f41f2912b5289ad687eb160b3f3b3e4f55cad82e98069b4d97c895aae83",
+      "origem": "flet-dev/dart-bridge v1.11.0 / LICENSE",
+      "escopo": "runtime"
+    },
+    {
+      "componente": "mssql-python-rs",
+      "arquivo": "nativos/mssql-python-rs-0.5.0/mssql-rs-ref-650bae6080787075030152c5986af48c0e8627be-LICENSE",
+      "bytes": 1141,
+      "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "origem": "microsoft/mssql-rs / tag ref-650bae6080787075030152c5986af48c0e8627be",
+      "escopo": "fonte candidata para o runtime Rust"
+    },
+    {
+      "componente": "battery_plus-7.1.2",
+      "arquivo": "nativos/battery_plus-7.1.2/LICENSE",
+      "bytes": 1481,
+      "sha256": "3b38d48befd0af70b892e13d10c9e34679416c24a9277f962629951c64d71f4c",
+      "origem": "cache Pub / battery_plus-7.1.2 / LICENSE",
+      "escopo": "versão candidata de pacote Dart; conferir inventário"
+    },
+    {
+      "componente": "connectivity_plus-7.3.1",
+      "arquivo": "nativos/connectivity_plus-7.3.1/LICENSE",
+      "bytes": 1481,
+      "sha256": "3b38d48befd0af70b892e13d10c9e34679416c24a9277f962629951c64d71f4c",
+      "origem": "cache Pub / connectivity_plus-7.3.1 / LICENSE",
+      "escopo": "versão candidata de pacote Dart; conferir inventário"
+    },
+    {
+      "componente": "cupertino_icons-1.0.8",
+      "arquivo": "nativos/cupertino_icons-1.0.8/LICENSE",
+      "bytes": 1086,
+      "sha256": "310d6ab6483280280c9db122bded0a63c09558bc5743720f61dbcbb494db370a",
+      "origem": "cache Pub / cupertino_icons-1.0.8 / LICENSE",
+      "escopo": "versão candidata de pacote Dart; conferir inventário"
+    },
+    {
+      "componente": "cupertino_icons-1.0.9",
+      "arquivo": "nativos/cupertino_icons-1.0.9/LICENSE",
+      "bytes": 1086,
+      "sha256": "310d6ab6483280280c9db122bded0a63c09558bc5743720f61dbcbb494db370a",
+      "origem": "cache Pub / cupertino_icons-1.0.9 / LICENSE",
+      "escopo": "versão candidata de pacote Dart; conferir inventário"
+    },
+    {
+      "componente": "flutter_math_fork-0.7.4",
+      "arquivo": "nativos/flutter_math_fork-0.7.4/LICENSE",
+      "bytes": 11357,
+      "sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd",
+      "origem": "cache Pub / flutter_math_fork-0.7.4 / LICENSE",
+      "escopo": "versão candidata de pacote Dart; conferir inventário"
+    },
+    {
+      "componente": "jni-1.0.0",
+      "arquivo": "nativos/jni-1.0.0/LICENSE",
+      "bytes": 1503,
+      "sha256": "08a004aa8956c3cf3b24f7f69c966247233953e18e6afaa61191ea47b7eb70f6",
+      "origem": "cache Pub / jni-1.0.0 / LICENSE",
+      "escopo": "versão candidata de pacote Dart; conferir inventário"
+    },
+    {
+      "componente": "jni-1.2.1",
+      "arquivo": "nativos/jni-1.2.1/LICENSE",
+      "bytes": 1503,
+      "sha256": "08a004aa8956c3cf3b24f7f69c966247233953e18e6afaa61191ea47b7eb70f6",
+      "origem": "cache Pub / jni-1.2.1 / LICENSE",
+      "escopo": "versão candidata de pacote Dart; conferir inventário"
+    },
+    {
+      "componente": "pasteboard-0.5.0",
+      "arquivo": "nativos/pasteboard-0.5.0/LICENSE",
+      "bytes": 11357,
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "origem": "cache Pub / pasteboard-0.5.0 / LICENSE",
+      "escopo": "versão candidata de pacote Dart; conferir inventário"
+    },
+    {
+      "componente": "screen_retriever_windows-0.2.2",
+      "arquivo": "nativos/screen_retriever_windows-0.2.2/LICENSE",
+      "bytes": 1092,
+      "sha256": "4c275c4e1ab3ffb97508c3c66a87db1c6e4f5d0233205fff8ca57ac35d20199f",
+      "origem": "cache Pub / screen_retriever_windows-0.2.2 / LICENSE",
+      "escopo": "versão candidata de pacote Dart; conferir inventário"
+    },
+    {
+      "componente": "serious_python_windows-6.1.4",
+      "arquivo": "nativos/serious_python_windows-6.1.4/LICENSE",
+      "bytes": 11357,
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "origem": "cache Pub / serious_python_windows-6.1.4 / LICENSE",
+      "escopo": "versão candidata de pacote Dart; conferir inventário"
+    },
+    {
+      "componente": "share_plus-13.3.1",
+      "arquivo": "nativos/share_plus-13.3.1/LICENSE",
+      "bytes": 1489,
+      "sha256": "eb9741a672906ebd01fd9b3bef38f6c82eff250e91149cf404539ee7981079fd",
+      "origem": "cache Pub / share_plus-13.3.1 / LICENSE",
+      "escopo": "versão candidata de pacote Dart; conferir inventário"
+    },
+    {
+      "componente": "url_launcher_windows-3.1.4",
+      "arquivo": "nativos/url_launcher_windows-3.1.4/LICENSE",
+      "bytes": 1519,
+      "sha256": "89519eca6f7b9529b35bdddd623a58c3af06a88c458dbd6531ddb4675acf75a9",
+      "origem": "cache Pub / url_launcher_windows-3.1.4 / LICENSE",
+      "escopo": "versão candidata de pacote Dart; conferir inventário"
+    },
+    {
+      "componente": "url_launcher_windows-3.1.5",
+      "arquivo": "nativos/url_launcher_windows-3.1.5/LICENSE",
+      "bytes": 1497,
+      "sha256": "420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d",
+      "origem": "cache Pub / url_launcher_windows-3.1.5 / LICENSE",
+      "escopo": "versão candidata de pacote Dart; conferir inventário"
+    },
+    {
+      "componente": "url_launcher_windows-3.1.7",
+      "arquivo": "nativos/url_launcher_windows-3.1.7/LICENSE",
+      "bytes": 1497,
+      "sha256": "420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d",
+      "origem": "cache Pub / url_launcher_windows-3.1.7 / LICENSE",
+      "escopo": "versão candidata de pacote Dart; conferir inventário"
+    },
+    {
+      "componente": "window_manager-0.5.2",
+      "arquivo": "nativos/window_manager-0.5.2/LICENSE",
+      "bytes": 1095,
+      "sha256": "516e1f470fd0e4c5c6cf02b6876153a9145283660a5de03fe9812b207dc34db5",
+      "origem": "cache Pub / window_manager-0.5.2 / LICENSE",
+      "escopo": "versão candidata de pacote Dart; conferir inventário"
+    }
+  ],
+  "quantidade_textos_em_custodia": 29
+}
