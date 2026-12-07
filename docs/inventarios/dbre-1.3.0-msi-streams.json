@@ -1,7 +1,7 @@
 {
   "version": "1.3.0",
-  "msi_sha256": "44c9312941b2a350e5ba0d42e7af1ded6ba6383f67dd9c668119d9aad4a81f79",
-  "licensed_fixture_sha256": "9ab0941bd1ad8c1778ad2e7e7eb2bd5e5421864c7b6c4d26e1e743b1df1affb4",
+  "msi_sha256": "b4f9b467e749b27b5167876f77ba0cd0c31837aeffc2b380ad500860293ff7a3",
+  "licensed_fixture_sha256": "42e237e15ac6c44a759ecbc25066c46c21471869a610bb6fcd1fb2568dcf1303",
   "method": "WiX 7.0.1, extração e comparação das tabelas Binary e Icon nas duas variantes",
   "tables": {
     "Binary": [
