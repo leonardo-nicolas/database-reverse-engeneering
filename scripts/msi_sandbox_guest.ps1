@@ -141,10 +141,11 @@ function Invoke-Profile([string]$Phase) {
         Expand-Archive -LiteralPath $archive -DestinationPath (Join-Path $local 'DBRELabAux')
     }
     $python = Join-Path $local 'DBRELabAux\python.exe'
-    $shim = "import runpy,sys; sys.path.extend((sys.argv.pop(1),sys.argv.pop(1))); runpy.run_path(sys.argv.pop(1),run_name='__main__')"
+    # The compiled launcher already resolves DLLs from its directory. The lab Python lives in a different folder.
+    $shim = "import os,runpy,sys; app_dlls=os.add_dll_directory(sys.argv.pop(1)); sys.path.extend((sys.argv.pop(1),sys.argv.pop(1))); runpy.run_path(sys.argv.pop(1),run_name='__main__')"
     $scope = if ($UserInstall) { 'individual' } else { 'global' }
     $ErrorActionPreference = 'Continue'
-    $messages = @(& $python -B -I -S -c $shim (Join-Path $install 'app') (Join-Path $install 'site-packages') (Join-Path $study 'profile.py') $Phase $scope 2>&1)
+    $messages = @(& $python -B -I -S -c $shim $install (Join-Path $install 'app') (Join-Path $install 'site-packages') (Join-Path $study 'profile.py') $Phase $scope 2>&1)
     $exitCode = $LASTEXITCODE
     if ($messages.Count) {
         $messages | Out-File -LiteralPath (Join-Path $results "$env:USERNAME-$Phase-$scope-python.log") -Encoding UTF8
@@ -353,10 +354,10 @@ try {
     if (-not $IsolationOnly) {
         Start-LabUser 'DBRELabStandard' @('-Mode','User') 4800000
         Confirm-Result (Test-Path -LiteralPath (Join-Path $results 'user.json') -PathType Leaf) 'Resultado do escopo individual ausente.'
-        $machineEvidence = Get-Content -LiteralPath (Join-Path $results 'machine.json') -Raw | ConvertFrom-Json
-        if ($machineEvidence.resultado -eq 'APROVADO' -and $machineEvidence.etapas.perfis_preservados_no_upgrade) {
-            Test-IndividualProfiles
-        }
+    }
+    $machineEvidence = Get-Content -LiteralPath (Join-Path $results 'machine.json') -Raw | ConvertFrom-Json
+    if ($machineEvidence.resultado -eq 'APROVADO' -and $machineEvidence.etapas.perfis_preservados_no_upgrade) {
+        Test-IndividualProfiles
     }
 } catch {
     $_.Exception.Message | Set-Content -LiteralPath (Join-Path $results 'sandbox-error.txt') -Encoding UTF8
