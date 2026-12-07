@@ -16,7 +16,7 @@
         },
         {
           "name": "dbre:source:commit",
-          "value": "1aff414a50b1596850f40abb8b3921a41fa10dbfd1224fcc756870469dc5c6a1"
+          "value": "7b22c62bb12a30c40ee3a9bac9a946948831d39b671f274167217ad5e4e4dcca"
         }
       ]
     }
@@ -38,6 +38,10 @@
         {
           "name": "dbre:inventory:evidence",
           "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "LICENSE"
         }
       ],
       "licenses": [
@@ -66,6 +70,18 @@
         {
           "name": "dbre:license:metadata",
           "value": "MIT License"
+        },
+        {
+          "name": "dbre:license:classifier",
+          "value": "License :: OSI Approved :: MIT License"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "AUTHORS"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "LICENSE"
         }
       ]
     },
@@ -87,8 +103,13 @@
           "value": "installed dist-info"
         },
         {
-          "name": "dbre:license:metadata",
-          "value": "MPL-2.0"
+          "name": "dbre:license:declared-file",
+          "value": "LICENSE"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MPL-2.0"
         }
       ]
     },
@@ -108,6 +129,10 @@
         {
           "name": "dbre:inventory:evidence",
           "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "LICENSE"
         }
       ],
       "licenses": [
@@ -134,8 +159,13 @@
           "value": "installed dist-info"
         },
         {
-          "name": "dbre:license:metadata",
-          "value": "MIT"
+          "name": "dbre:license:declared-file",
+          "value": "LICENSE"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -155,6 +185,18 @@
         {
           "name": "dbre:inventory:evidence",
           "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "LICENSE"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "LICENSE.APACHE"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "LICENSE.BSD"
         }
       ],
       "licenses": [
@@ -183,6 +225,10 @@
         {
           "name": "dbre:license:metadata",
           "value": "PSFL"
+        },
+        {
+          "name": "dbre:license:classifier",
+          "value": "License :: OSI Approved :: Python Software Foundation License"
         }
       ]
     },
@@ -228,8 +274,13 @@
           "value": "installed dist-info"
         },
         {
-          "name": "dbre:license:metadata",
-          "value": "MIT"
+          "name": "dbre:license:declared-file",
+          "value": "LICENSE.txt"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -249,6 +300,10 @@
         {
           "name": "dbre:inventory:evidence",
           "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "LICENSE.md"
         }
       ],
       "licenses": [
@@ -273,6 +328,10 @@
         {
           "name": "dbre:inventory:evidence",
           "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "LICENSE.md"
         }
       ],
       "licenses": [
@@ -297,6 +356,10 @@
         {
           "name": "dbre:inventory:evidence",
           "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "LICENSE.md"
         }
       ],
       "licenses": [
@@ -321,6 +384,14 @@
         {
           "name": "dbre:inventory:evidence",
           "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:classifier",
+          "value": "License :: OSI Approved :: MIT License"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "LICENSE"
         }
       ]
     },
@@ -340,6 +411,10 @@
         {
           "name": "dbre:inventory:evidence",
           "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "LICENSE"
         }
       ],
       "licenses": [
@@ -364,6 +439,10 @@
         {
           "name": "dbre:inventory:evidence",
           "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "LICENSE"
         }
       ],
       "licenses": [
@@ -388,6 +467,10 @@
         {
           "name": "dbre:inventory:evidence",
           "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "LICENSE"
         }
       ],
       "licenses": [
@@ -412,6 +495,10 @@
         {
           "name": "dbre:inventory:evidence",
           "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "LICENSE"
         }
       ],
       "licenses": [
@@ -436,6 +523,10 @@
         {
           "name": "dbre:inventory:evidence",
           "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "COPYING"
         }
       ],
       "licenses": [
@@ -462,8 +553,13 @@
           "value": "installed dist-info"
         },
         {
-          "name": "dbre:license:metadata",
-          "value": "BSD-3-Clause"
+          "name": "dbre:license:declared-file",
+          "value": "LICENSE"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
         }
       ]
     },
@@ -483,6 +579,15 @@
         {
           "name": "dbre:inventory:evidence",
           "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:evidence",
+          "value": "licenses/python/odfpy-1.4.1/fonte"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "Apache-2.0 OR GPL-2.0-or-later"
         }
       ]
     },
@@ -502,6 +607,18 @@
         {
           "name": "dbre:inventory:evidence",
           "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "LICENSE"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "LICENSE.APACHE"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "LICENSE.BSD"
         }
       ],
       "licenses": [
@@ -528,8 +645,13 @@
           "value": "installed dist-info"
         },
         {
-          "name": "dbre:license:metadata",
-          "value": "MIT"
+          "name": "dbre:license:declared-file",
+          "value": "LICENSE"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -549,6 +671,10 @@
         {
           "name": "dbre:inventory:evidence",
           "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "LICENSE"
         }
       ],
       "licenses": [
@@ -573,6 +699,10 @@
         {
           "name": "dbre:inventory:evidence",
           "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "LICENSE"
         }
       ],
       "licenses": [
@@ -597,10 +727,11 @@
         {
           "name": "dbre:inventory:evidence",
           "value": "installed dist-info"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "dbre:license:metadata",
-          "value": "BSD-3-Clause"
+          "expression": "BSD-3-Clause"
         }
       ]
     },
@@ -620,10 +751,11 @@
         {
           "name": "dbre:inventory:evidence",
           "value": "installed dist-info"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "dbre:license:metadata",
-          "value": "MIT"
+          "expression": "MIT"
         }
       ]
     },
@@ -645,8 +777,17 @@
           "value": "installed dist-info"
         },
         {
-          "name": "dbre:license:metadata",
-          "value": "Apache-2.0"
+          "name": "dbre:license:declared-file",
+          "value": "LICENSE"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "NOTICE"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
         }
       ]
     },
@@ -668,8 +809,13 @@
           "value": "installed dist-info"
         },
         {
-          "name": "dbre:license:metadata",
-          "value": "MIT"
+          "name": "dbre:license:declared-file",
+          "value": "LICENSE"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -689,6 +835,10 @@
         {
           "name": "dbre:inventory:evidence",
           "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "LICENSE.md"
         }
       ],
       "licenses": [
@@ -713,6 +863,19 @@
         {
           "name": "dbre:inventory:evidence",
           "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:evidence",
+          "value": "licenses/python/sqlcipher3-0.6.5/licenses/LICENSE"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "LICENSE"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "Zlib"
         }
       ]
     },
@@ -732,6 +895,10 @@
         {
           "name": "dbre:inventory:evidence",
           "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "LICENSE"
         }
       ],
       "licenses": [
@@ -756,6 +923,10 @@
         {
           "name": "dbre:inventory:evidence",
           "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "LICENSE.txt"
         }
       ],
       "licenses": [
@@ -780,6 +951,10 @@
         {
           "name": "dbre:inventory:evidence",
           "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "LICENSE.txt"
         }
       ],
       "licenses": [
@@ -795,7 +970,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "e2064a853713b2d5f4c2bf4ac127861b3375c37471233ddc2554f789722d0231"
+          "content": "f1d63f88ecda6acc444534ba58547bacc3ae6e06cd4323b6ef57ec38a157b887"
         }
       ],
       "properties": [
@@ -848,7 +1023,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "3e2f8eb9e508444e2aff6bf2a86161955a03efbe36e2c50c3ea93311be0fd4b8"
+          "content": "1e700a2ba71af099db1c527686015eabed6dfaedee9e74f424f17135c2f6abac"
         }
       ],
       "properties": [
@@ -962,7 +1137,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "ca3764c3f086602d3f82b81ad7d5eb063e0655485a3a93ac106c81f40fc7feeb"
+          "content": "07249017033b5dbe6e6148311f6a23fbc2bb688393be2302b1e50d1c99855335"
         }
       ],
       "properties": [
@@ -1011,7 +1186,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "b352444a115b55ccfdbd0200c9f4ab87b7bd61f23cc0daeffd16d3b8aa41759d"
+          "content": "09cddf8feae33a4e8c3db7ba5adee79b7d0214254e524f0cc1dd81739af8ef29"
         }
       ]
     },
@@ -1319,7 +1494,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "f6465ede8d9f18149cfea83ec999c5558530aa92d6a33096f170535ae9918f89"
+          "content": "6f718dc417cdf9d391468fd08fa7694bbaab4bf7fd597645e13a74564fb99941"
         }
       ],
       "properties": [
@@ -3044,7 +3219,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "d324c9f793a06a690bb10f9a9ec41990dc8f41bc8e02266cef8044d1bd0202d1"
+          "content": "ab6e14ac58967541d8580bcf63a124490599b9fdc31d72b4863d3053bb5e30a6"
         }
       ],
       "properties": [
@@ -3221,7 +3396,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "9e26d2d0d2f68017db2a9ff9d08fe6b1ad5b474120fb2cf24dfff047c08699a2"
+          "content": "77b38c9016192bb2bb97cb88cdcfe1d135f2b71ccaa88921e1df7007629217e1"
         }
       ],
       "properties": [
@@ -3278,7 +3453,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "ca141339a367ee618d88a07d31586f697e0dcbe99db751e07c0b6b592c90083d"
+          "content": "cb5daec232fedf18f76a066f57f03ac119f2e68fb79b635f739aadf8197a6c86"
         }
       ],
       "properties": [
@@ -3327,7 +3502,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "d41972e3f8e1f60f09e127eeef5cf0f760dc115b328f6c86a1b224563af86ff7"
+          "content": "78cc8f2c4d93c8c24be83ab04085ceb864b699fa451cdabacc962c34e32a9a66"
         }
       ],
       "properties": [
@@ -3453,7 +3628,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "68d7ee9c93731484808d7956e2d552d495ae66750b150b09606501e76f605192"
+          "content": "d9e788a36b9a1f8d37b24b831113bc1bfe871ad49ee5efe0eca493647cd40f7d"
         }
       ],
       "properties": [
@@ -3479,7 +3654,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "164a09f838539aa8ed7ce246fee4faabcd419efe856f1395c0687b086874781e"
+          "content": "044a4ed180c25f8e17b30ec1a45ea76e6fb685b9824b81429ecb6dbcfa1a7049"
         }
       ],
       "properties": [
@@ -3505,7 +3680,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "fb44fe35dcb5375203ee86dd837d555659b5e8e96a74501b7851b427c8a1cbcf"
+          "content": "e0fa59a0f83fede04ff92c8d33e04dbc5cbbd621eef74eeee6e5dc75680e1fdd"
         }
       ],
       "properties": [
@@ -3531,7 +3706,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "67cc3e8279d5e3fb9a12dd58f71c15c540c4f86743625bdcf1ed4695038829f4"
+          "content": "65d58f99183b9a783f90bb00d56ecf979fc07dd8f25162110200e4ee5902f60d"
         }
       ],
       "properties": [
@@ -3557,7 +3732,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "13e9b4349f5708639010590a6a8d4dce14011cce6d5f4836a75df0c6803e2213"
+          "content": "fae6215b3735dbdb6cae82f6999eb32b0677fb2d81717e30b32c9f4a4a0a1569"
         }
       ],
       "properties": [
@@ -3583,7 +3758,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "316084643c8ed054042558cc38aac99bd1adf6fef4c2aae331b711e1e7f4a25d"
+          "content": "778d6c9db4bf6c1f405880ab3128670934fa40b2ee3f498cdd4ae49cc04acb26"
         }
       ],
       "properties": [
@@ -3890,7 +4065,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "b2dd73e824fcdbd32fbf6b9f3d1c3686d62bf6fe0e7e214bc593d6c80c75fa72"
+          "content": "0d91d437f89365372f4eb8d463957f0253c607833f4add097c4187b7cc87febd"
         }
       ],
       "properties": [
@@ -4031,7 +4206,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "cc015ec8a21eefd1e82578e9b99b5c1639d7c4ad8a3a0183bc0809e8cc9be89c"
+          "content": "0e3038b297a955f819e9bc3b6def7a09954b701559af9ac1403cc51e766a41e8"
         }
       ],
       "properties": [

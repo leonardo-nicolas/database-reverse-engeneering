@@ -16,7 +16,7 @@
         },
         {
           "name": "dbre:source:commit",
-          "value": "1aff414a50b1596850f40abb8b3921a41fa10dbfd1224fcc756870469dc5c6a1"
+          "value": "7b22c62bb12a30c40ee3a9bac9a946948831d39b671f274167217ad5e4e4dcca"
         }
       ]
     }
@@ -38,6 +38,10 @@
         {
           "name": "dbre:inventory:evidence",
           "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "LICENSE"
         }
       ],
       "licenses": [
@@ -62,6 +66,14 @@
         {
           "name": "dbre:inventory:evidence",
           "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:classifier",
+          "value": "License :: OSI Approved :: Apache Software License"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "LICENSE"
         }
       ]
     },
@@ -81,6 +93,10 @@
         {
           "name": "dbre:inventory:evidence",
           "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "LICENSE"
         }
       ],
       "licenses": [
@@ -105,6 +121,10 @@
         {
           "name": "dbre:inventory:evidence",
           "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "LICENSE"
         }
       ],
       "licenses": [
@@ -131,8 +151,13 @@
           "value": "installed dist-info"
         },
         {
-          "name": "dbre:license:metadata",
-          "value": "Apache-2.0"
+          "name": "dbre:license:declared-file",
+          "value": "LICENSE"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
         }
       ]
     },
@@ -156,6 +181,18 @@
         {
           "name": "dbre:license:metadata",
           "value": "MIT License"
+        },
+        {
+          "name": "dbre:license:classifier",
+          "value": "License :: OSI Approved :: MIT License"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "AUTHORS"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "LICENSE"
         }
       ]
     },
@@ -179,6 +216,10 @@
         {
           "name": "dbre:license:metadata",
           "value": "BSD"
+        },
+        {
+          "name": "dbre:license:classifier",
+          "value": "License :: OSI Approved :: BSD License"
         }
       ]
     },
@@ -200,8 +241,13 @@
           "value": "installed dist-info"
         },
         {
-          "name": "dbre:license:metadata",
-          "value": "MPL-2.0"
+          "name": "dbre:license:declared-file",
+          "value": "LICENSE"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MPL-2.0"
         }
       ]
     },
@@ -221,6 +267,10 @@
         {
           "name": "dbre:inventory:evidence",
           "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "LICENSE"
         }
       ],
       "licenses": [
@@ -249,6 +299,14 @@
         {
           "name": "dbre:license:metadata",
           "value": "LGPL"
+        },
+        {
+          "name": "dbre:license:classifier",
+          "value": "License :: OSI Approved :: GNU Lesser General Public License v2 or later (LGPLv2+)"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "LICENSE"
         }
       ]
     },
@@ -270,8 +328,13 @@
           "value": "installed dist-info"
         },
         {
-          "name": "dbre:license:metadata",
-          "value": "MIT"
+          "name": "dbre:license:declared-file",
+          "value": "LICENSE"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -291,6 +354,10 @@
         {
           "name": "dbre:inventory:evidence",
           "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "LICENSE.txt"
         }
       ],
       "licenses": [
@@ -315,6 +382,14 @@
         {
           "name": "dbre:inventory:evidence",
           "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:classifier",
+          "value": "License :: OSI Approved :: BSD License"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "LICENSE.txt"
         }
       ]
     },
@@ -334,6 +409,14 @@
         {
           "name": "dbre:inventory:evidence",
           "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "LICENSE"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "AUTHORS.md"
         }
       ]
     },
@@ -353,6 +436,18 @@
         {
           "name": "dbre:inventory:evidence",
           "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "LICENSE"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "LICENSE.APACHE"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "LICENSE.BSD"
         }
       ],
       "licenses": [
@@ -381,6 +476,10 @@
         {
           "name": "dbre:license:metadata",
           "value": "PSFL"
+        },
+        {
+          "name": "dbre:license:classifier",
+          "value": "License :: OSI Approved :: Python Software Foundation License"
         }
       ]
     },
@@ -404,6 +503,14 @@
         {
           "name": "dbre:license:metadata",
           "value": "======="
+        },
+        {
+          "name": "dbre:license:classifier",
+          "value": "License :: OSI Approved :: BSD License"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "LICENSE"
         }
       ]
     },
@@ -427,6 +534,14 @@
         {
           "name": "dbre:license:metadata",
           "value": "MIT License"
+        },
+        {
+          "name": "dbre:license:classifier",
+          "value": "License :: OSI Approved :: MIT License"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "LICENSE"
         }
       ]
     },
@@ -450,6 +565,14 @@
         {
           "name": "dbre:license:metadata",
           "value": "MIT License"
+        },
+        {
+          "name": "dbre:license:classifier",
+          "value": "License :: OSI Approved :: MIT License"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "LICENSE"
         }
       ]
     },
@@ -543,8 +666,13 @@
           "value": "installed dist-info"
         },
         {
-          "name": "dbre:license:metadata",
-          "value": "MIT"
+          "name": "dbre:license:declared-file",
+          "value": "LICENSE.txt"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -564,6 +692,10 @@
         {
           "name": "dbre:inventory:evidence",
           "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "LICENSE.md"
         }
       ],
       "licenses": [
@@ -588,6 +720,10 @@
         {
           "name": "dbre:inventory:evidence",
           "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "LICENSE.md"
         }
       ],
       "licenses": [
@@ -616,6 +752,14 @@
         {
           "name": "dbre:license:metadata",
           "value": "Apache License 2.0"
+        },
+        {
+          "name": "dbre:license:classifier",
+          "value": "License :: OSI Approved :: Apache Software License"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "LICENSE"
         }
       ]
     },
@@ -635,6 +779,10 @@
         {
           "name": "dbre:inventory:evidence",
           "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "LICENSE.md"
         }
       ],
       "licenses": [
@@ -659,6 +807,10 @@
         {
           "name": "dbre:inventory:evidence",
           "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "LICENSE"
         }
       ],
       "licenses": [
@@ -683,6 +835,14 @@
         {
           "name": "dbre:inventory:evidence",
           "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:classifier",
+          "value": "License :: OSI Approved :: MIT License"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "LICENSE"
         }
       ]
     },
@@ -702,6 +862,10 @@
         {
           "name": "dbre:inventory:evidence",
           "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "LICENSE"
         }
       ],
       "licenses": [
@@ -726,6 +890,10 @@
         {
           "name": "dbre:inventory:evidence",
           "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "LICENSE"
         }
       ],
       "licenses": [
@@ -750,6 +918,14 @@
         {
           "name": "dbre:inventory:evidence",
           "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:classifier",
+          "value": "License :: OSI Approved :: BSD License"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "LICENSE.txt"
         }
       ]
     },
@@ -769,6 +945,10 @@
         {
           "name": "dbre:inventory:evidence",
           "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "LICENSE"
         }
       ],
       "licenses": [
@@ -793,6 +973,18 @@
         {
           "name": "dbre:inventory:evidence",
           "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:classifier",
+          "value": "License :: OSI Approved :: MIT License"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "LICENSE"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "LICENSE.markdown-it"
         }
       ]
     },
@@ -812,6 +1004,10 @@
         {
           "name": "dbre:inventory:evidence",
           "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "LICENSE.txt"
         }
       ],
       "licenses": [
@@ -836,6 +1032,10 @@
         {
           "name": "dbre:inventory:evidence",
           "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:classifier",
+          "value": "License :: OSI Approved :: MIT License"
         }
       ]
     },
@@ -855,6 +1055,10 @@
         {
           "name": "dbre:inventory:evidence",
           "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "LICENSE"
         }
       ],
       "licenses": [
@@ -881,8 +1085,13 @@
           "value": "installed dist-info"
         },
         {
-          "name": "dbre:license:metadata",
-          "value": "MIT"
+          "name": "dbre:license:declared-file",
+          "value": "LICENSE"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -906,6 +1115,14 @@
         {
           "name": "dbre:license:metadata",
           "value": "MIT License"
+        },
+        {
+          "name": "dbre:license:classifier",
+          "value": "License :: OSI Approved :: MIT License"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "LICENSE"
         }
       ]
     },
@@ -925,6 +1142,10 @@
         {
           "name": "dbre:inventory:evidence",
           "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "COPYING"
         }
       ],
       "licenses": [
@@ -949,6 +1170,10 @@
         {
           "name": "dbre:inventory:evidence",
           "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "LICENSE"
         }
       ]
     },
@@ -972,6 +1197,18 @@
         {
           "name": "dbre:license:metadata",
           "value": "Other/Proprietary License"
+        },
+        {
+          "name": "dbre:license:classifier",
+          "value": "License :: Other/Proprietary License"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "mssql_python_odbc/licenses/MICROSOFT_ODBC_DRIVER_FOR_SQL_SERVER_LICENSE.txt"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "mssql_python_odbc/licenses/MICROSOFT_VISUAL_STUDIO_LICENSE.txt"
         }
       ]
     },
@@ -991,10 +1228,11 @@
         {
           "name": "dbre:inventory:evidence",
           "value": "installed dist-info"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "dbre:license:metadata",
-          "value": "MIT"
+          "expression": "MIT"
         }
       ]
     },
@@ -1016,8 +1254,13 @@
           "value": "installed dist-info"
         },
         {
-          "name": "dbre:license:metadata",
-          "value": "BSD-3-Clause"
+          "name": "dbre:license:declared-file",
+          "value": "LICENSE"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
         }
       ]
     },
@@ -1037,6 +1280,15 @@
         {
           "name": "dbre:inventory:evidence",
           "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:evidence",
+          "value": "licenses/python/odfpy-1.4.1/fonte"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "Apache-2.0 OR GPL-2.0-or-later"
         }
       ]
     },
@@ -1056,6 +1308,18 @@
         {
           "name": "dbre:inventory:evidence",
           "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "LICENSE.txt"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "THIRD_PARTY_LICENSES.txt"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "NOTICE.txt"
         }
       ],
       "licenses": [
@@ -1080,6 +1344,18 @@
         {
           "name": "dbre:inventory:evidence",
           "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "LICENSE"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "LICENSE.APACHE"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "LICENSE.BSD"
         }
       ],
       "licenses": [
@@ -1104,6 +1380,10 @@
         {
           "name": "dbre:inventory:evidence",
           "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "LICENSE"
         }
       ],
       "licenses": [
@@ -1130,8 +1410,13 @@
           "value": "installed dist-info"
         },
         {
-          "name": "dbre:license:metadata",
-          "value": "MIT"
+          "name": "dbre:license:declared-file",
+          "value": "LICENSE"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -1151,6 +1436,10 @@
         {
           "name": "dbre:inventory:evidence",
           "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "LICENSE"
         }
       ],
       "licenses": [
@@ -1175,6 +1464,94 @@
         {
           "name": "dbre:inventory:evidence",
           "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "AUTHORS.txt"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "LICENSE.txt"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "src/pip/_vendor/cachecontrol/LICENSE.txt"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "src/pip/_vendor/certifi/LICENSE"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "src/pip/_vendor/distlib/LICENSE.txt"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "src/pip/_vendor/distro/LICENSE"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "src/pip/_vendor/idna/LICENSE.md"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "src/pip/_vendor/msgpack/COPYING"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "src/pip/_vendor/packaging/LICENSE"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "src/pip/_vendor/packaging/LICENSE.APACHE"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "src/pip/_vendor/packaging/LICENSE.BSD"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "src/pip/_vendor/pkg_resources/LICENSE"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "src/pip/_vendor/platformdirs/LICENSE"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "src/pip/_vendor/pygments/LICENSE"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "src/pip/_vendor/pyproject_hooks/LICENSE"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "src/pip/_vendor/requests/LICENSE"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "src/pip/_vendor/resolvelib/LICENSE"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "src/pip/_vendor/rich/LICENSE"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "src/pip/_vendor/tomli/LICENSE"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "src/pip/_vendor/tomli_w/LICENSE"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "src/pip/_vendor/truststore/LICENSE"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "src/pip/_vendor/urllib3/LICENSE.txt"
         }
       ],
       "licenses": [
@@ -1199,6 +1576,10 @@
         {
           "name": "dbre:inventory:evidence",
           "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "LICENSE"
         }
       ],
       "licenses": [
@@ -1250,6 +1631,14 @@
         {
           "name": "dbre:license:metadata",
           "value": "LGPL with exceptions"
+        },
+        {
+          "name": "dbre:license:classifier",
+          "value": "License :: OSI Approved :: GNU Library or Lesser General Public License (LGPL)"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "LICENSE"
         }
       ]
     },
@@ -1269,6 +1658,10 @@
         {
           "name": "dbre:inventory:evidence",
           "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "LICENSE"
         }
       ],
       "licenses": [
@@ -1293,6 +1686,14 @@
         {
           "name": "dbre:inventory:evidence",
           "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "AUTHORS"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "LICENSE"
         }
       ],
       "licenses": [
@@ -1317,6 +1718,14 @@
         {
           "name": "dbre:inventory:evidence",
           "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "LICENSE"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "AUTHORS.rst"
         }
       ],
       "licenses": [
@@ -1341,6 +1750,10 @@
         {
           "name": "dbre:inventory:evidence",
           "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "LICENSE"
         }
       ],
       "licenses": [
@@ -1367,8 +1780,17 @@
           "value": "installed dist-info"
         },
         {
-          "name": "dbre:license:metadata",
-          "value": "Apache-2.0"
+          "name": "dbre:license:declared-file",
+          "value": "LICENSE"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "licenses/LICENSE.libsodium.txt"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
         }
       ]
     },
@@ -1388,6 +1810,10 @@
         {
           "name": "dbre:inventory:evidence",
           "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "LICENSE.txt"
         }
       ],
       "licenses": [
@@ -1439,6 +1865,18 @@
         {
           "name": "dbre:license:metadata",
           "value": "Dual License"
+        },
+        {
+          "name": "dbre:license:classifier",
+          "value": "License :: OSI Approved :: BSD License"
+        },
+        {
+          "name": "dbre:license:classifier",
+          "value": "License :: OSI Approved :: Apache Software License"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "LICENSE"
         }
       ]
     },
@@ -1458,6 +1896,10 @@
         {
           "name": "dbre:inventory:evidence",
           "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "LICENSE"
         }
       ],
       "licenses": [
@@ -1482,10 +1924,11 @@
         {
           "name": "dbre:inventory:evidence",
           "value": "installed dist-info"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "dbre:license:metadata",
-          "value": "BSD-3-Clause"
+          "expression": "BSD-3-Clause"
         }
       ]
     },
@@ -1507,8 +1950,13 @@
           "value": "installed dist-info"
         },
         {
-          "name": "dbre:license:metadata",
-          "value": "MIT"
+          "name": "dbre:license:declared-file",
+          "value": "LICENSE"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -1532,6 +1980,14 @@
         {
           "name": "dbre:license:metadata",
           "value": "BSD"
+        },
+        {
+          "name": "dbre:license:classifier",
+          "value": "License :: OSI Approved :: BSD License"
+        },
+        {
+          "name": "dbre:license:classifier",
+          "value": "License :: Other/Proprietary License"
         }
       ]
     },
@@ -1551,10 +2007,11 @@
         {
           "name": "dbre:inventory:evidence",
           "value": "installed dist-info"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "dbre:license:metadata",
-          "value": "MIT"
+          "expression": "MIT"
         }
       ]
     },
@@ -1576,8 +2033,17 @@
           "value": "installed dist-info"
         },
         {
-          "name": "dbre:license:metadata",
-          "value": "Apache-2.0"
+          "name": "dbre:license:declared-file",
+          "value": "LICENSE"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "NOTICE"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
         }
       ]
     },
@@ -1597,6 +2063,10 @@
         {
           "name": "dbre:inventory:evidence",
           "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "LICENSE"
         }
       ]
     },
@@ -1618,8 +2088,13 @@
           "value": "installed dist-info"
         },
         {
-          "name": "dbre:license:metadata",
-          "value": "MIT"
+          "name": "dbre:license:declared-file",
+          "value": "LICENSE"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -1639,6 +2114,10 @@
         {
           "name": "dbre:inventory:evidence",
           "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "LICENSE"
         }
       ],
       "licenses": [
@@ -1665,8 +2144,13 @@
           "value": "installed dist-info"
         },
         {
-          "name": "dbre:license:metadata",
-          "value": "MIT"
+          "name": "dbre:license:declared-file",
+          "value": "LICENSE"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -1686,6 +2170,10 @@
         {
           "name": "dbre:inventory:evidence",
           "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "LICENSE.md"
         }
       ],
       "licenses": [
@@ -1710,6 +2198,19 @@
         {
           "name": "dbre:inventory:evidence",
           "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:evidence",
+          "value": "licenses/python/sqlcipher3-0.6.5/licenses/LICENSE"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "LICENSE"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "Zlib"
         }
       ]
     },
@@ -1733,6 +2234,18 @@
         {
           "name": "dbre:license:metadata",
           "value": "Artistic License"
+        },
+        {
+          "name": "dbre:license:classifier",
+          "value": "License :: OSI Approved :: Artistic License"
+        },
+        {
+          "name": "dbre:license:classifier",
+          "value": "License :: OSI Approved :: GNU General Public License (GPL)"
+        },
+        {
+          "name": "dbre:license:classifier",
+          "value": "License :: OSI Approved :: GNU General Public License v2 or later (GPLv2+)"
         }
       ]
     },
@@ -1752,6 +2265,10 @@
         {
           "name": "dbre:inventory:evidence",
           "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "LICENSE"
         }
       ],
       "licenses": [
@@ -1778,8 +2295,17 @@
           "value": "installed dist-info"
         },
         {
-          "name": "dbre:license:metadata",
-          "value": "Apache-2.0"
+          "name": "dbre:license:declared-file",
+          "value": "LICENSE"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "licenses/LICENSE_APACHE"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
         }
       ]
     },
@@ -1799,6 +2325,10 @@
         {
           "name": "dbre:inventory:evidence",
           "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "LICENSE.txt"
         }
       ],
       "licenses": [
@@ -1825,8 +2355,21 @@
           "value": "installed dist-info"
         },
         {
-          "name": "dbre:license:metadata",
-          "value": "Apache-2.0"
+          "name": "dbre:license:declared-file",
+          "value": "LICENSE"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "COPYING"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "AUTHORS"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
         }
       ]
     },
@@ -1846,6 +2389,10 @@
         {
           "name": "dbre:inventory:evidence",
           "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "LICENSE.txt"
         }
       ],
       "licenses": [
@@ -1870,6 +2417,10 @@
         {
           "name": "dbre:inventory:evidence",
           "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:declared-file",
+          "value": "LICENSE.txt"
         }
       ],
       "licenses": [

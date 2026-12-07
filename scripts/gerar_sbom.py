@@ -15,6 +15,10 @@ ROOT = Path(__file__).resolve().parents[1]
 PROJECT = tomllib.loads((ROOT / 'pyproject.toml').read_text(encoding='utf-8'))['project']
 NATIVE_EXTENSIONS = frozenset({'.exe', '.dll', '.pyd', '.dylib', '.so', '.ttf', '.otf', '.ttc', '.frag', '.bin'})
 BUILD_ROOTS = ('flet-cli', 'flet-platform-assets', 'pip', 'setuptools', 'wheel')
+AUDITED_LICENSES = {
+    ('odfpy', '1.4.1'): ('Apache-2.0 OR GPL-2.0-or-later', 'licenses/python/odfpy-1.4.1/fonte'),
+    ('sqlcipher3', '0.6.5'): ('Zlib', 'licenses/python/sqlcipher3-0.6.5/licenses/LICENSE'),
+}
 
 
 def sha256(path):
@@ -52,14 +56,21 @@ def wheel_component(name, dist, wheel_hash=None):
             'bom-ref': 'pkg:pypi/' + name + '@' + version, 'purl': 'pkg:pypi/' + name + '@' + version,
             'externalReferences': [{'type': 'distribution', 'url': url}],
             'properties': [{'name': 'dbre:inventory:evidence', 'value': 'installed dist-info'}]}
-    declared = dist.metadata.get('License-Expression')
+    declared = dist.metadata.get('License-Expression') or dist.metadata.get('License', '').strip()
+    audited = AUDITED_LICENSES.get((name, version))
+    if not declared and audited:
+        declared, evidence = audited
+        comp['properties'].append({'name': 'dbre:license:evidence', 'value': evidence})
     if declared:
         try:
             comp['licenses'] = [{'expression': str(canonicalize_license_expression(declared))}]
         except InvalidLicenseExpression:
-            comp['properties'].append({'name': 'dbre:license:metadata', 'value': declared[:240]})
-    elif dist.metadata.get('License'):
-        comp['properties'].append({'name': 'dbre:license:metadata', 'value': dist.metadata['License'].splitlines()[0][:240]})
+            comp['properties'].append({'name': 'dbre:license:metadata', 'value': declared.splitlines()[0][:240]})
+    if 'licenses' not in comp:
+        comp['properties'].extend({'name': 'dbre:license:classifier', 'value': label}
+                                  for label in dist.metadata.get_all('Classifier', ()) if label.startswith('License ::'))
+    comp['properties'].extend({'name': 'dbre:license:declared-file', 'value': filename}
+                              for filename in dist.metadata.get_all('License-File', ()))
     if wheel_hash:
         comp['hashes'] = [{'alg': 'SHA-256', 'content': wheel_hash}]
     return comp

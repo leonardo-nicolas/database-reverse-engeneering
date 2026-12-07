@@ -2,7 +2,7 @@
 
 ## DBRE 1.3.0 · Windows x64
 
-O inventário do payload registra caminhos relativos, SHA-256, versão e arquitetura PE quando disponíveis e as bibliotecas importadas. Inclui o executável, Flutter, runtime e extensões nativas do Python, fontes e ativos. Cada stream das tabelas Binary e Icon do MSI foi extraído e tem hash próprio. [SBOM do payload](inventarios/dbre-1.3.0-windows-x64.cdx.json) · [Inventário dos streams MSI](inventarios/dbre-1.3.0-msi-streams.json)
+O inventário do payload registra caminhos relativos, SHA-256, versão e arquitetura PE quando disponíveis e as bibliotecas importadas. Inclui o executável, Flutter, runtime e extensões nativas do Python, fontes e ativos. Os 12 streams Binary e os dois Icon foram extraídos e têm hashes idênticos nas duas variantes finais do MSI. [SBOM do payload](inventarios/dbre-1.3.0-windows-x64.cdx.json) · [Inventário dos streams MSI](inventarios/dbre-1.3.0-msi-streams.json)
 
 O runtime traz CPython 3.14.10. O motor Flutter e os arquivos de avisos e fontes comparados coincidem com os da 1.2.1, cujo motor corresponde a Flutter 3.47.9 e Dart 3.13.7. Os três CRTs da raiz pertencem à série 14.51.36247.0. O comprovante de elegibilidade e as obrigações do distribuidor precisam ser resolvidos antes da publicação.
 

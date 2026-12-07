@@ -12,6 +12,9 @@
 | Microsoft Visual C++ Runtime | INDETERMINADO | Conferir identidade de cada cópia, grant de redistribuição aplicável ao distribuidor e obrigações para os destinatários. |
 | Certifi | APROVADO COM CONDIÇÕES | Preservar MPL e avisos e indicar como obter a forma fonte correspondente. |
 | SQLCipher Community | APROVADO COM CONDIÇÕES | Atribuição e texto original preservados. A revisão final deve conferir todos os avisos do wrapper e do provedor. |
+| Wrapper `sqlcipher3` 0.6.5 | APROVADO COM CONDIÇÕES | Licença Zlib. Preservar o texto do wrapper e os avisos próprios do motor e do provedor. |
+| Odfpy 1.4.1 | APROVADO COM CONDIÇÕES | `Apache-2.0 OR GPL-2.0-or-later`. Preservar a licença aplicável ao código e revisar os avisos OASIS dos schemas. |
+| pywin32-ctypes 0.2.3 | APROVADO COM CONDIÇÕES | BSD-3-Clause. Preservar o copyright, a licença e o disclaimer. |
 | OpenSSL | APROVADO COM CONDIÇÕES | Aplicar os termos e avisos da versão efetiva em cada runtime e extensão incorporada. |
 | Python | APROVADO COM CONDIÇÕES | Confirmar versão, licença PSF e avisos dos módulos nativos da distribuição. |
 | Flutter, Dart, plugins e fontes | APROVADO COM CONDIÇÕES | Verificar avisos, fontes correspondentes quando exigidas e recursos gráficos no artefato exato. |

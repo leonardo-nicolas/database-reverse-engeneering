@@ -13,7 +13,7 @@ O build usa uma área de staging explicitamente selecionada. As bibliotecas do n
 | Componentes instalados no laboratório | 23 distribuições verificadas em manifestos. [CycloneDX de drivers instalados](inventarios/dbre-1.3.0-drivers-laboratorio.cdx.json) |
 | Recursos internos do MSI | 12 streams Binary e dois Icon com tamanhos e SHA-256. [Inventário dos streams](inventarios/dbre-1.3.0-msi-streams.json) |
 
-Os cinco SBOMs foram validados contra o schema CycloneDX 1.6. Os drivers e o auxiliar CPython/pip pertencem à conta que fez a obtenção. A venv completa permanece fora da entrada Flet.
+Os cinco SBOMs foram validados contra o schema CycloneDX 1.6. O gerador preserva as expressões SPDX das distribuições legadas, as declarações ambíguas de metadados e a origem das licenças conferidas do wrapper `sqlcipher3` e de Odfpy. Os drivers e o auxiliar CPython/pip pertencem à conta que fez a obtenção. A venv completa permanece fora da entrada Flet.
 
 ## Histórico de dependências do DBRE 1.2.1
 
