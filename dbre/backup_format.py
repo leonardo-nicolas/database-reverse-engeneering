@@ -132,7 +132,7 @@ _HARD_SENSITIVE = re.compile(
     r'|\b(?:localhost|[a-z0-9-]+\.(?:local|internal|lan|corp|intranet))\b'
     r'|\b(?:[a-f0-9]{2}:){7,}[a-f0-9]{2}\b'
     r'|[\w.~%+-]+@[\w.-]+|[a-z]:[\\/]|\\{2}|(?:^|[\s(\x22\x27\x60])[~/][\w.~]'
-    r'|(?:^|[/\\])\.ssh(?:[/\\]|$)|\][ \t]*(?:\r?\n[ \t]*)?\('
+    r'|(?:^|[/\\])\.ssh(?:[/\\]|$)|\[[^\]\r\n]+\]\('
     r'|^[ \t]{0,3}\[[^\r\n\]]+\]:|<\s*(?:[!?]|/?(?:img|script|iframe|object|embed|link|style|svg|video|audio|source|form|input)\b)',
     re.IGNORECASE | re.MULTILINE,
 )
