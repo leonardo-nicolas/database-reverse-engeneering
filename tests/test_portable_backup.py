@@ -92,10 +92,13 @@ class FormatTests(unittest.TestCase):
             fmt.encode_backup(fmt.BackupData(prompts=(edited,)), approved_reviews=(model,))
         raw, _ = fmt.encode_backup(data, approved_reviews=(model,))
         self.assertEqual(fmt.decode_backup(raw), data)
-        blocked = fmt.PublicPrompt('Credencial', 'password: segredo fictício')
+        flagged = fmt.PublicPrompt('Exemplo de autenticação', 'password: segredo fictício')
+        flagged_data = fmt.BackupData(prompts=(flagged,))
         with self.assertRaises(fmt.BackupError) as failure:
-            fmt.encode_backup(fmt.BackupData(prompts=(blocked,)), approved_reviews=(blocked,))
-        self.assertEqual(failure.exception.code, 'SENSIVEL')
+            fmt.encode_backup(flagged_data)
+        self.assertEqual(failure.exception.code, 'REVISAO')
+        raw, _ = fmt.encode_backup(flagged_data, approved_reviews=(flagged,))
+        self.assertEqual(fmt.decode_backup(raw), flagged_data)
 
     def test_sql_gallery_slash_in_comments_is_reviewable(self):
         body = (
@@ -119,7 +122,7 @@ class FormatTests(unittest.TestCase):
         raw, _ = fmt.encode_backup(data, approved_reviews=(prompt,))
         self.assertEqual(fmt.decode_backup(raw), data)
 
-    def test_sensitive_markers_block_fields_even_with_valid_checksum(self):
+    def test_sensitive_markers_require_review_but_do_not_veto_literal_text(self):
         dangerous = (
             '-----BEGIN PUBLIC KEY-----\nCHAVE FICTÍCIA\n-----END PUBLIC KEY-----',
             '-----BEGIN OPENSSH PRIVATE KEY-----',
@@ -137,9 +140,29 @@ class FormatTests(unittest.TestCase):
                 prompt = {'title': 'Texto genérico', 'body': 'Use dados fictícios.'}
                 prompt[field] = text
                 raw = document({**FIXTURE.payload(), 'prompts': [prompt]})
-                with self.subTest(fixture=number, field=field), self.assertRaises(fmt.BackupError) as failure:
-                    fmt.decode_backup(raw)
-                self.assertIn(failure.exception.code, ('SENSIVEL', 'TEXTO'))
+                with self.subTest(fixture=number, field=field):
+                    item = fmt.PublicPrompt(prompt['title'], prompt['body'])
+                    with self.assertRaises(fmt.BackupError) as failure:
+                        fmt.validate_prompt(item.title, item.body)
+                    self.assertEqual(failure.exception.code, 'REVISAO')
+                    self.assertEqual(fmt.decode_backup(raw).prompts, (item,))
+                    data = fmt.BackupData(prompts=(item,))
+                    with self.assertRaises(fmt.BackupError):
+                        fmt.encode_backup(data)
+                    encoded, _ = fmt.encode_backup(data, approved_reviews=(item,))
+                    self.assertEqual(fmt.decode_backup(encoded), data)
+
+    def test_long_comment_and_sql_template_keep_literal_contents(self):
+        body = ('/*\n' + 'Modelo: PIS/COFINS; grupo/subgrupo; 1/0; Firebird < 4; Oracle < 12.2;\n' * 400
+                + '*/\nSELECT p.codigo FROM produtos p WHERE p.filial = {{IDFILIAL}};')
+        self.assertGreater(len(body), 16_000)
+        item = fmt.PublicPrompt('Galeria extensa', body)
+        data = fmt.BackupData(prompts=(item,))
+        with self.assertRaises(fmt.BackupError) as failure:
+            fmt.encode_backup(data)
+        self.assertEqual(failure.exception.code, 'REVISAO')
+        encoded, _ = fmt.encode_backup(data, approved_reviews=(item,))
+        self.assertEqual(fmt.decode_backup(encoded), data)
 
 
 class BackupVaultFixture:
@@ -320,12 +343,13 @@ class RealSqlcipherBackupTests(BackupVaultFixture, unittest.TestCase):
         plan = self.dest.analyze(path)
         self.assertEqual((plan.count('conflict'), plan.count('new')), (4, 1))
         choices = {i for i, item in enumerate(plan.items) if item.replacement is not None}
-        self.assertEqual(len(choices), 2)
+        self.assertEqual(len(choices), 3)
         result = self.dest.restore(plan, selection(plan) | choices, choices)
         current = self.target.get('stages')
-        self.assertEqual((result.applied, result.ignored_conflicts), (3, 2))
+        self.assertEqual((result.applied, result.ignored_conflicts), (4, 1))
         self.assertEqual(current[0], {'title': PUBLIC.title, 'body': PUBLIC.body, 'destino': 'preservar'})
         self.assertEqual([item['title'] for item in current[1:]], ['Instruções reservadas', 'Múltiplas', 'Múltiplas', 'Etapa nova'])
+        self.assertEqual(current[1]['body'], 'Use amostras públicas.')
         self.assertEqual(self.target.get('preferences'), {'theme': 'light', 'future': True})
         self.assert_code('PLANO_DESATUALIZADO', self.dest.restore, plan, choices, choices)
         fresh = self.dest.analyze(path)
@@ -391,7 +415,7 @@ class RealSqlcipherBackupTests(BackupVaultFixture, unittest.TestCase):
         self.assert_code('ARQUIVO_EXISTENTE', self.origin.export, self.output, 'publico', FIXTURE)
         self.assert_code('NOME_ARQUIVO', self.origin.export, self.output, '..\\profile', FIXTURE)
         rejected = fmt.BackupData(prompts=(fmt.PublicPrompt('Privado', 'password: CANARIO FORA DO TEMP'),))
-        self.assert_code('SENSIVEL', self.origin.export, self.output, 'rejeitado', rejected)
+        self.assert_code('REVISAO', self.origin.export, self.output, 'rejeitado', rejected)
         self.assertFalse(any(self.output.glob('rejeitado*')))
         observed = []
 
@@ -413,8 +437,8 @@ class RealSqlcipherBackupTests(BackupVaultFixture, unittest.TestCase):
         before = self.target.backup_settings_snapshot()
         self.assertEqual(self.dest.analyze(path).count('rejected'), 2)
         invalid = self.output / 'invalido.dbrebackup'
-        invalid.write_bytes(document({**FIXTURE.payload(), 'prompts': [{'title': 'Teste', 'body': 'enc:TOKEN-FICTICIO'}]}))
-        self.assert_code('SENSIVEL', self.dest.analyze, invalid)
+        invalid.write_bytes(document({**FIXTURE.payload(), 'prompts': [{'title': 'Teste', 'body': 'enc:TOKEN-FICTICIO', 'extra': True}]}))
+        self.assert_code('FORMATO', self.dest.analyze, invalid)
         self.assertEqual(self.target.backup_settings_snapshot(), before)
         self.target.close()
         readonly = backup.PortableBackup(self.open(self.target_dir, self.target_key, read_only=True))
@@ -462,17 +486,28 @@ class BackupTabTests(BackupVaultFixture, unittest.IsolatedAsyncioTestCase):
         self.assertEqual(body.value, model.body)
         authorize = find(tile, text='Autorizar backup deste prompt')
         self.assertFalse(authorize.disabled)
-        authorize.on_click(SimpleNamespace())
-        self.assertIs(find(tile, text='Revogar autorização'), authorize)
+        def authorize_current():
+            with patch('dbre.backup_ui.secrets.randbelow', return_value=234567):
+                authorize.on_click(SimpleNamespace())
+            answer = find(tile, label='Código de confirmação')
+            confirm = find(tile, text='Confirmar autorização')
+            answer.value = '000000'
+            confirm.on_click(None)
+            self.assertIs(find(tile, text='Autorizar backup deste prompt'), authorize)
+            answer.value = '334567'
+            confirm.on_click(None)
+            self.assertIs(find(tile, text='Revogar autorização'), authorize)
+
+        authorize_current()
         body.value = model.body + '\nSELECT 1;'
         body.on_change(SimpleNamespace())
         self.assertIs(find(tile, text='Autorizar backup deste prompt'), authorize)
         body.value = model.body
         body.on_change(SimpleNamespace())
-        authorize.on_click(SimpleNamespace())
+        authorize_current()
         authorize.on_click(SimpleNamespace())
         self.assertIs(find(tile, text='Autorizar backup deste prompt'), authorize)
-        authorize.on_click(SimpleNamespace())
+        authorize_current()
         with patch.object(ft, 'FilePicker', return_value=SimpleNamespace(
                 get_directory_path=AsyncMock(return_value=str(self.output)))):
             await find(panel, text='Escolher pasta e salvar').on_click(None)
@@ -493,23 +528,15 @@ class BackupTabTests(BackupVaultFixture, unittest.IsolatedAsyncioTestCase):
         self.target.put('preferences', {'theme': 'dark', 'host': 'destino-lab.invalid'})
         origin_page, panel = self.open_panel(self.source)
         await find(panel, text='Gerar backup').on_click(None)
-        self.assertFalse(any(marker in str(getattr(item, 'value', '')) for item in walk(panel)))
         first, second = [item for item in walk(panel) if isinstance(item, ft.ExpansionTile)]
         find(first, label='Revisei esta cópia e confirmo que é pública').value = True
-        self.assertEqual(find(second, label='Título público').value, '')
-        self.assertEqual(find(second, label='Instruções públicas em Markdown').value, '')
+        self.assertEqual(find(second, label='Título público').value, marker)
+        self.assertEqual(find(second, label='Instruções públicas em Markdown').value, f'password: {marker}')
         blocked = find(second, label='Revisei esta cópia e confirmo que é pública')
         self.assertTrue(blocked.disabled)
-        self.assertTrue(any(PUBLIC.title in str(getattr(item, 'value', '')) for item in walk(first)))
-        reveal = find(second, text='Exibir/ocultar original local')
-        reveal.on_click(None)
-        self.assertTrue(any(marker in str(getattr(item, 'value', '')) for item in walk(second)))
-        find(second, text='Usar original como cópia para revisar').on_click(SimpleNamespace())
-        self.assertEqual(find(second, label='Título público').value, marker)
-        self.assertTrue(blocked.disabled)
         self.assertFalse(blocked.value)
-        reveal.on_click(None)
-        # Even a simulated programmatic check cannot bypass validation.
+        self.assertFalse(find(second, text='Autorizar backup deste prompt').disabled)
+        # Simulated checkbox without a typed confirmation must still be refused.
         blocked.value = True
         with patch.object(ft, 'FilePicker') as picker:
             await find(panel, text='Escolher pasta e salvar').on_click(None)
@@ -544,10 +571,10 @@ class BackupTabTests(BackupVaultFixture, unittest.IsolatedAsyncioTestCase):
         self.assertEqual(find(target_dialog, label='Instruções (Markdown)').value, PUBLIC.body)
         self.assertEqual(origin_page.theme_mode, ft.ThemeMode.LIGHT)
 
-    async def test_rejected_preview_and_cancelled_picker_leave_cofre_intact(self):
+    async def test_invalid_structure_and_cancelled_picker_leave_cofre_intact(self):
         marker = 'CANARIO DA IMPORTAÇÃO'
         path = self.output / 'invalido.dbrebackup'
-        path.write_bytes(document({**FIXTURE.payload(), 'prompts': [{'title': marker, 'body': f'cookie: {marker}'}]}))
+        path.write_bytes(document({**FIXTURE.payload(), 'prompts': [{'title': marker, 'body': f'cookie: {marker}', 'extra': True}]}))
         _, panel = self.open_panel(self.target)
         baseline = self.target.backup_settings_snapshot()
         with patch.object(ft, 'FilePicker', return_value=SimpleNamespace(
@@ -556,7 +583,7 @@ class BackupTabTests(BackupVaultFixture, unittest.IsolatedAsyncioTestCase):
             await analyze.on_click(None)
             await analyze.on_click(None)
         labels = [node.value for node in walk(panel) if isinstance(node, ft.Text)]
-        self.assertTrue(any('potencialmente sensível' in label for label in labels))
+        self.assertTrue(any('campos não permitidos' in label for label in labels))
         self.assertTrue(all(marker not in label for label in labels))
         self.assertFalse(any(isinstance(node, ft.Button) and getattr(node.content, 'value', node.content)
                              == 'Restaurar backup' for node in walk(panel)))
