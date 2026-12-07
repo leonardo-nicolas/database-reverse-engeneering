@@ -669,14 +669,25 @@ class BackupTabTests(BackupVaultFixture, unittest.IsolatedAsyncioTestCase):
             self.assertTrue(any(isinstance(node, ft.ProgressBar) for node in walk(dialog)))
             raise fmt.BackupError('PERMISSAO')
 
-        with patch.object(panel.service, 'export', side_effect=fail_export), patch.object(
+        with patch.object(backup.PortableBackup, 'export', side_effect=fail_export) as export, patch.object(
                 ft, 'FilePicker', return_value=SimpleNamespace(
                     get_directory_path=AsyncMock(return_value=str(self.output)))):
             await find(panel, text='Escolher pasta e salvar').on_click(None)
+        export.assert_called_once()
         self.assertEqual(observed, ['Gerando backup...'])
         self.assertEqual(page.dialogs[-1].title.value, 'Backup não exportado')
         self.assertIn('PERMISSAO', page.dialogs[-1].content.value)
-        self.assertFalse((self.output / 'Assistente-Backup.dbrebackup').exists())
+        path = self.output / 'Assistente-Backup.dbrebackup'
+        self.assertFalse(path.exists())
+        self.assertFalse(find(panel, text='Gerar backup').disabled)
+        self.assertFalse(find(panel, text='Analisar arquivo').disabled)
+        self.assertFalse(any(node.visible for node in walk(panel) if isinstance(node, ft.ProgressBar)))
+        find(page.dialogs[-1], text='OK').on_click(None)
+        with patch.object(ft, 'FilePicker', return_value=SimpleNamespace(
+                get_directory_path=AsyncMock(return_value=str(self.output)))):
+            await find(panel, text='Escolher pasta e salvar').on_click(None)
+        self.assertEqual(page.dialogs[-1].title.value, 'Backup exportado com sucesso')
+        self.assertEqual(dict(fmt.decode_backup(path.read_bytes()).preferences), {'theme': 'dark'})
 
     async def test_invalid_structure_and_cancelled_picker_leave_cofre_intact(self):
         marker = 'CANARIO DA IMPORTAÇÃO'
