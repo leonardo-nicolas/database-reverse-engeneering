@@ -69,7 +69,7 @@ class FormatTests(unittest.TestCase):
             (document({**FIXTURE.payload(), 'history': [{'password': ''}]}), 'FORMATO'),
             (document({**FIXTURE.payload(), 'library_paths': {'ssh_key': ['relative.key']}}), 'FORMATO'),
             (document({**FIXTURE.payload(), 'preferences': {'grid_page_size': True}}), 'FORMATO'),
-            (document({**FIXTURE.payload(), 'preferences': {'host': '', 'theme': 'light'}}), 'FORMATO'),
+            (document({**FIXTURE.payload(), 'preferences': {'host': {'password': ''}, 'theme': 'light'}}), 'FORMATO'),
             (document({**FIXTURE.payload(), 'prompts': [{'title': 'Teste', 'body': 'Texto', 'password': ''}]}), 'FORMATO'),
             (document({**FIXTURE.payload(), 'prompts': [{'title': 'Teste', 'body': 'x' * (fmt.MAX_BODY + 1)}]}), 'TEXTO'),
             (document({**FIXTURE.payload(), 'prompts': [{'title': 'x', 'body': ''}] * (fmt.MAX_PROMPTS + 1)}), 'LIMITE'),
@@ -272,10 +272,15 @@ class RealSqlcipherBackupTests(BackupVaultFixture, unittest.TestCase):
                     forbidden_calls.append(stack.enter_context(patch.object(
                         credential, method, create=True, side_effect=AssertionError('Cofre nativo consultado.'))))
             read_review = self.origin.prepare_export()
-            self.assertEqual(dict(read_review.preferences), dict(FIXTURE.preferences))
+            self.assertEqual(dict(read_review.preferences), dict(FIXTURE.preferences) | {
+                'host': markers[12], 'cache': True, 'restore_last_connection': True,
+                'output': r'C:\personalizado\exports',
+            })
             self.assertCountEqual(read_review.odbc_drivers, FIXTURE.odbc_drivers)
             self.assertTrue(all(item.candidate is None for item in read_review.prompts[1:4]))
-            public_selection = fmt.BackupData(read_review.preferences, read_review.odbc_drivers,
+            # This fixture intentionally declines local settings; test the separate full backup below.
+            public_selection = fmt.BackupData(tuple(item for item in read_review.preferences
+                                                    if item[0] in dict(FIXTURE.preferences)), read_review.odbc_drivers,
                                               (read_review.prompts[0].candidate,))
             path = self.file(public_selection)
             plan = self.dest.analyze(path)
@@ -528,8 +533,11 @@ class BackupTabTests(BackupVaultFixture, unittest.IsolatedAsyncioTestCase):
             fmt.PublicPrompt('Produtos modelo', 'SELECT p.codigo FROM produtos p WHERE p.filial = {{IDFILIAL}};'),
             fmt.PublicPrompt('Comentários extensos', '/* PIS/COFINS; grupo/subgrupo; 1/0; Firebird < 4 */\n' * 500),
         )
-        preferences = dict(FIXTURE.preferences)
-        self.source.put('preferences', preferences | {'host': 'nao-exportar.invalid', 'output': 'Caminho local'})
+        preferences = dict(FIXTURE.preferences) | {
+            'host': 'modelo.invalid', 'output': 'Caminho local',
+            'cache': True, 'restore_last_connection': False,
+        }
+        self.source.put('preferences', preferences)
         self.source.put('library_paths', {'sqlserver_odbc': list(fmt.ODBC_DRIVERS),
                                           'oracle': ['Caminho local']})
         self.source.put('stages', [{'title': item.title, 'body': item.body} for item in models])
@@ -546,6 +554,7 @@ class BackupTabTests(BackupVaultFixture, unittest.IsolatedAsyncioTestCase):
             picker.assert_not_called()
         self.assertFalse((self.output / 'Assistente-Backup.dbrebackup').exists())
 
+        find(panel, text='Selecionar todas as preferências').on_click(None)
         with patch('dbre.backup_ui.secrets.randbelow', return_value=234567):
             find(panel, text='Autorizar todos os prompts válidos').on_click(None)
         dialog = page.dialogs[-1]
@@ -568,13 +577,19 @@ class BackupTabTests(BackupVaultFixture, unittest.IsolatedAsyncioTestCase):
         expected = fmt.BackupData(tuple(sorted(preferences.items())), fmt.ODBC_DRIVERS, models)
         self.assertEqual(fmt.decode_backup(path.read_bytes()), expected)
         self.assertEqual(self.source.backup_settings_snapshot(), original)
-        self.assertTrue(any('3 prompts' in str(getattr(node, 'value', '')) for node in walk(panel)))
+        self.assertEqual(page.dialogs[-1].title.value, 'Backup exportado com sucesso')
+        self.assertIn('7 preferências', page.dialogs[-1].content.value)
+        self.assertIn('3 prompts', page.dialogs[-1].content.value)
+        page.dialogs[-1].actions[0].on_click(None)
 
         target_page, target_panel = self.open_panel(self.target)
         with patch.object(ft, 'FilePicker', return_value=SimpleNamespace(
                 pick_files=AsyncMock(return_value=[SimpleNamespace(path=str(path))]))):
             await find(target_panel, text='Analisar arquivo').on_click(None)
         for tile in walk(target_panel):
+            if isinstance(tile, ft.Checkbox) and tile.label == 'Restaurar':
+                tile.value = True
+                tile.on_change(SimpleNamespace())
             if isinstance(tile, ft.ExpansionTile):
                 consent = find(tile, label='Confirmo que este prompt é público')
                 consent.value = True
@@ -582,6 +597,7 @@ class BackupTabTests(BackupVaultFixture, unittest.IsolatedAsyncioTestCase):
         find(target_panel, text='Restaurar backup').on_click(None)
         dialog = target_page.dialogs[-1]
         self.assertIn('Prompts · 3', dialog.content.value)
+        self.assertIn('Preferências · 7', dialog.content.value)
         await find(dialog, text='Confirmar restauração').on_click(None)
         restored = self.target.backup_settings_snapshot()
         self.assertEqual(restored['preferences'], preferences)
@@ -640,6 +656,27 @@ class BackupTabTests(BackupVaultFixture, unittest.IsolatedAsyncioTestCase):
         target_dialog = target_page.dialogs[-1]
         self.assertEqual(find(target_dialog, label='Instruções (Markdown)').value, PUBLIC.body)
         self.assertEqual(origin_page.theme_mode, ft.ThemeMode.LIGHT)
+
+    async def test_export_progress_and_failure_notice(self):
+        self.source.put('preferences', {'theme': 'dark'})
+        page, panel = self.open_panel(self.source)
+        await find(panel, text='Gerar backup').on_click(None)
+        observed = []
+
+        def fail_export(*args, **kwargs):
+            dialog = page.dialogs[-1]
+            observed.append(dialog.title.value)
+            self.assertTrue(any(isinstance(node, ft.ProgressBar) for node in walk(dialog)))
+            raise fmt.BackupError('PERMISSAO')
+
+        with patch.object(panel.service, 'export', side_effect=fail_export), patch.object(
+                ft, 'FilePicker', return_value=SimpleNamespace(
+                    get_directory_path=AsyncMock(return_value=str(self.output)))):
+            await find(panel, text='Escolher pasta e salvar').on_click(None)
+        self.assertEqual(observed, ['Gerando backup...'])
+        self.assertEqual(page.dialogs[-1].title.value, 'Backup não exportado')
+        self.assertIn('PERMISSAO', page.dialogs[-1].content.value)
+        self.assertFalse((self.output / 'Assistente-Backup.dbrebackup').exists())
 
     async def test_invalid_structure_and_cancelled_picker_leave_cofre_intact(self):
         marker = 'CANARIO DA IMPORTAÇÃO'
