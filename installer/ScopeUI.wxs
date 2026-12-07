@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Fragment>
+    <UI Id="DBRE_UI">
+      <TextStyle Id="WixUI_Font_Normal" FaceName="Tahoma" Size="8" />
+      <TextStyle Id="WixUI_Font_Bigger" FaceName="Tahoma" Size="12" />
+      <TextStyle Id="WixUI_Font_Title" FaceName="Tahoma" Size="9" Bold="yes" />
+      <Property Id="DefaultUIFont" Value="WixUI_Font_Normal" />
+      <Dialog Id="DBREScopeDlg" Width="370" Height="270" Title="[ProductName] - Instalação">
+        <Control Id="Brand" Type="Icon" X="324" Y="8" Width="32" Height="32" FixedSize="yes" IconSize="32" Text="DBREUIIcon" />
+        <Control Id="Title" Type="Text" X="18" Y="16" Width="292" Height="25" Text="{\WixUI_Font_Bigger}Para quem deseja instalar?" />
+        <Control Id="Description" Type="Text" X="18" Y="49" Width="334" Height="32" Text="Escolha o escopo. As configurações e o cofre de cada usuário ficam separados." />
+        <Control Id="User" Type="PushButton" X="18" Y="88" Width="334" Height="25" Default="yes" Text="Somente para mim (sem administrador)">
+          <Publish Property="MSIINSTALLPERUSER" Value="1" Order="1" />
+          <Publish Property="ALLUSERS" Value="{}" Order="2" />
+          <Publish Event="EndDialog" Value="Return" Order="3" />
+        </Control>
+        <Control Id="Machine" Type="PushButton" X="18" Y="122" Width="334" Height="25" Text="Todos os usuários (requer administrador)">
+          <Publish Property="MSIINSTALLPERUSER" Value="{}" Order="1" />
+          <Publish Property="ALLUSERS" Value="1" Order="2" />
+          <Publish Event="EndDialog" Value="Return" Order="3" />
+        </Control>
+        <Control Id="Desktop" Type="CheckBox" X="18" Y="165" Width="334" Height="20" Property="DBRE_DESKTOP" CheckBoxValue="1" Text="Criar atalho na área de trabalho" />
+        <Control Id="Note" Type="Text" X="18" Y="193" Width="334" Height="34" Text="Antes de instalar, revise a confirmação. Ao concluir, poderá escolher abrir o aplicativo e as notas de versão." />
+        <Control Id="Cancel" Type="PushButton" X="286" Y="242" Width="66" Height="18" Cancel="yes" Text="Cancelar">
+          <Publish Event="EndDialog" Value="Exit" />
+        </Control>
+      </Dialog>
+      <Dialog Id="DBREConfirmDlg" Width="370" Height="270" Title="[ProductName] - Confirmar" TrackDiskSpace="yes">
+        <Control Id="Brand" Type="Icon" X="324" Y="8" Width="32" Height="32" FixedSize="yes" IconSize="32" Text="DBREUIIcon" />
+        <Control Id="Title" Type="Text" X="18" Y="16" Width="292" Height="25" Text="{\WixUI_Font_Bigger}Pronto para instalar" />
+        <Control Id="UserText" Type="Text" X="18" Y="52" Width="334" Height="26" Hidden="yes" ShowCondition="NOT ALLUSERS" Text="Escopo: somente o usuário atual." />
+        <Control Id="MachineText" Type="Text" X="18" Y="52" Width="334" Height="26" Hidden="yes" ShowCondition="ALLUSERS = 1" Text="Escopo: todos os usuários. O Windows poderá solicitar elevação." />
+        <Control Id="Location" Type="Text" X="18" Y="86" Width="334" Height="54" Text="Diretório: [INSTALLFOLDER]" />
+        <Control Id="Note" Type="Text" X="18" Y="155" Width="334" Height="62" Text="O Python e as dependências fazem parte do pacote. Os dados pessoais e as credenciais não serão instalados, alterados ou removidos pelo MSI." />
+        <Control Id="InstallUser" Type="PushButton" X="212" Y="242" Width="68" Height="18" Hidden="yes" ShowCondition="NOT ALLUSERS" DefaultCondition="NOT ALLUSERS" Text="Instalar">
+          <Publish Event="EndDialog" Value="Return" Condition="OutOfDiskSpace &lt;&gt; 1" />
+          <Publish Event="SpawnDialog" Value="DBRENoSpaceDlg" Condition="OutOfDiskSpace = 1" />
+        </Control>
+        <Control Id="InstallMachine" Type="PushButton" X="212" Y="242" Width="68" Height="18" Hidden="yes" ShowCondition="ALLUSERS = 1" DefaultCondition="ALLUSERS = 1" ElevationShield="yes" Text="Instalar">
+          <Publish Event="EndDialog" Value="Return" Condition="OutOfDiskSpace &lt;&gt; 1" />
+          <Publish Event="SpawnDialog" Value="DBRENoSpaceDlg" Condition="OutOfDiskSpace = 1" />
+        </Control>
+        <Control Id="Cancel" Type="PushButton" X="286" Y="242" Width="66" Height="18" Cancel="yes" Text="Cancelar">
+          <Publish Event="EndDialog" Value="Exit" />
+        </Control>
+      </Dialog>
+      <?if $(var.HasLicense) = 1 ?>
+      <Dialog Id="DBRELicenseDlg" Width="370" Height="270" Title="[ProductName] - Licença">
+        <Control Id="Banner" Type="Bitmap" X="0" Y="0" Width="370" Height="44" TabSkip="no" Text="DBREBanner" />
+        <Control Id="Title" Type="Text" X="18" Y="12" Width="290" Height="21" Transparent="yes" Text="{\WixUI_Font_Bigger}Termos de licença" />
+        <Control Id="LicenseText" Type="ScrollableText" X="18" Y="53" Width="334" Height="145" Sunken="yes" TabSkip="no">
+          <Text SourceFile="$(var.LicenseRtf)" />
+        </Control>
+        <Control Id="Accept" Type="CheckBox" X="18" Y="205" Width="334" Height="23" Property="DBRE_ACCEPT_LICENSE" CheckBoxValue="1" Text="Li e aceito os termos de licença." />
+        <Control Id="BottomLine" Type="Line" X="0" Y="234" Width="370" Height="0" />
+        <Control Id="Next" Type="PushButton" X="212" Y="242" Width="68" Height="18" Default="yes" Disabled="yes" EnableCondition="DBRE_ACCEPT_LICENSE = 1" DisableCondition="NOT (DBRE_ACCEPT_LICENSE = 1)" Text="Avançar">
+          <Publish Event="EndDialog" Value="Return" Condition="DBRE_ACCEPT_LICENSE = 1" />
+        </Control>
+        <Control Id="Cancel" Type="PushButton" X="286" Y="242" Width="66" Height="18" Cancel="yes" Text="Cancelar">
+          <Publish Event="EndDialog" Value="Exit" />
+        </Control>
+      </Dialog>
+      <?endif?>
+      <Dialog Id="DBREResumeDlg" Width="370" Height="270" Title="[ProductName] - Continuar">
+        <Control Id="Banner" Type="Bitmap" X="0" Y="0" Width="370" Height="44" TabSkip="no" Text="DBREBanner" />
+        <Control Id="Title" Type="Text" X="18" Y="12" Width="290" Height="22" Transparent="yes" Text="{\WixUI_Font_Bigger}Continuar a instalação" />
+        <Control Id="Description" Type="Text" X="18" Y="66" Width="334" Height="60" Text="Confirme para continuar a operação anterior. Os dados pessoais não serão modificados." />
+        <Control Id="ContinueUser" Type="PushButton" X="198" Y="242" Width="82" Height="18" Hidden="yes" ShowCondition="NOT ALLUSERS" Text="Continuar">
+          <Publish Event="EndDialog" Value="Return" Condition="OutOfDiskSpace &lt;&gt; 1" />
+          <Publish Event="SpawnDialog" Value="DBRENoSpaceDlg" Condition="OutOfDiskSpace = 1" />
+        </Control>
+        <Control Id="ContinueMachine" Type="PushButton" X="198" Y="242" Width="82" Height="18" Hidden="yes" ShowCondition="ALLUSERS = 1" ElevationShield="yes" Text="Continuar">
+          <Publish Event="EndDialog" Value="Return" Condition="OutOfDiskSpace &lt;&gt; 1" />
+          <Publish Event="SpawnDialog" Value="DBRENoSpaceDlg" Condition="OutOfDiskSpace = 1" />
+        </Control>
+        <Control Id="Cancel" Type="PushButton" X="286" Y="242" Width="66" Height="18" Default="yes" Cancel="yes" Text="Cancelar">
+          <Publish Event="EndDialog" Value="Exit" />
+        </Control>
+      </Dialog>
+      <Dialog Id="DBREMaintenanceDlg" Width="370" Height="270" Title="[ProductName] - Manutenção">
+        <Control Id="Banner" Type="Bitmap" X="0" Y="0" Width="370" Height="44" TabSkip="no" Text="DBREBanner" />
+        <Control Id="Title" Type="Text" X="18" Y="12" Width="290" Height="22" Transparent="yes" Text="{\WixUI_Font_Bigger}Manutenção do aplicativo" />
+        <Control Id="Repair" Type="PushButton" X="18" Y="64" Width="334" Height="25" Text="Reparar a instalação" Default="yes" DisableCondition="ARPNOREPAIR">
+          <Publish Property="WixUI_InstallMode" Value="Repair" Order="1" />
+          <Publish Event="NewDialog" Value="DBRERepairDlg" Order="2" />
+        </Control>
+        <Control Id="RepairText" Type="Text" X="18" Y="94" Width="334" Height="27" Text="Restaura os arquivos instalados. Não altera o cofre pessoal." />
+        <Control Id="Remove" Type="PushButton" X="18" Y="131" Width="334" Height="25" Text="Desinstalar o aplicativo" DisableCondition="ARPNOREMOVE">
+          <Publish Property="WixUI_InstallMode" Value="Remove" Order="1" />
+          <Publish Event="NewDialog" Value="DBRERemoveDlg" Order="2" />
+        </Control>
+        <Control Id="RemoveText" Type="Text" X="18" Y="161" Width="334" Height="45" Text="Remove os binários e atalhos. As configurações, o SQLCipher, as credenciais e bibliotecas dos usuários serão preservados." />
+        <Control Id="Cancel" Type="PushButton" X="286" Y="242" Width="66" Height="18" Cancel="yes" Text="Cancelar">
+          <Publish Event="EndDialog" Value="Exit" />
+        </Control>
+      </Dialog>
+      <Dialog Id="DBRERepairDlg" Width="370" Height="270" Title="[ProductName] - Reparar">
+        <Control Id="Banner" Type="Bitmap" X="0" Y="0" Width="370" Height="44" TabSkip="no" Text="DBREBanner" />
+        <Control Id="Title" Type="Text" X="18" Y="12" Width="290" Height="22" Transparent="yes" Text="{\WixUI_Font_Bigger}Reparar instalação?" />
+        <Control Id="Description" Type="Text" X="18" Y="66" Width="334" Height="60" Text="O Windows Installer verificará e restaurará os arquivos do aplicativo. Os dados pessoais não serão modificados." />
+        <Control Id="RepairUser" Type="PushButton" X="198" Y="242" Width="82" Height="18" Hidden="yes" ShowCondition="NOT ALLUSERS" Text="Reparar">
+          <Publish Event="ReinstallMode" Value="ecmus" Order="1" Condition="OutOfDiskSpace &lt;&gt; 1" />
+          <Publish Event="Reinstall" Value="All" Order="2" Condition="OutOfDiskSpace &lt;&gt; 1" />
+          <Publish Event="EndDialog" Value="Return" Order="3" Condition="OutOfDiskSpace &lt;&gt; 1" />
+          <Publish Event="SpawnDialog" Value="DBRENoSpaceDlg" Order="4" Condition="OutOfDiskSpace = 1" />
+        </Control>
+        <Control Id="RepairMachine" Type="PushButton" X="198" Y="242" Width="82" Height="18" Hidden="yes" ShowCondition="ALLUSERS = 1" ElevationShield="yes" Text="Reparar">
+          <Publish Event="ReinstallMode" Value="ecmus" Order="1" Condition="OutOfDiskSpace &lt;&gt; 1" />
+          <Publish Event="Reinstall" Value="All" Order="2" Condition="OutOfDiskSpace &lt;&gt; 1" />
+          <Publish Event="EndDialog" Value="Return" Order="3" Condition="OutOfDiskSpace &lt;&gt; 1" />
+          <Publish Event="SpawnDialog" Value="DBRENoSpaceDlg" Order="4" Condition="OutOfDiskSpace = 1" />
+        </Control>
+        <Control Id="Back" Type="PushButton" X="126" Y="242" Width="66" Height="18" Text="Voltar">
+          <Publish Event="NewDialog" Value="DBREMaintenanceDlg" />
+        </Control>
+        <Control Id="Cancel" Type="PushButton" X="286" Y="242" Width="66" Height="18" Default="yes" Cancel="yes" Text="Cancelar">
+          <Publish Event="EndDialog" Value="Exit" />
+        </Control>
+      </Dialog>
+      <Dialog Id="DBRERemoveDlg" Width="370" Height="270" Title="[ProductName] - Desinstalar">
+        <Control Id="Bitmap" Type="Bitmap" X="0" Y="0" Width="370" Height="234" TabSkip="no" Text="DBRERemoveDialog" />
+        <Control Id="Title" Type="Text" X="135" Y="18" Width="220" Height="48" Transparent="yes" Text="{\WixUI_Font_Bigger}Deseja realmente desinstalar?" />
+        <Control Id="Description" Type="Text" X="135" Y="77" Width="220" Height="49" Transparent="yes" Text="O aplicativo e seus atalhos serão removidos deste escopo de instalação." />
+        <Control Id="ScopeUser" Type="Text" X="135" Y="125" Width="220" Height="17" Transparent="yes" Hidden="yes" ShowCondition="NOT ALLUSERS" Text="Escopo: somente o usuário atual." />
+        <Control Id="ScopeMachine" Type="Text" X="135" Y="125" Width="220" Height="17" Transparent="yes" Hidden="yes" ShowCondition="ALLUSERS = 1" Text="Escopo: todos os usuários." />
+        <Control Id="DataNote" Type="Text" X="135" Y="150" Width="220" Height="65" Transparent="yes" Text="O cofre SQLCipher, as credenciais, os prompts, os backups e as demais configurações pessoais serão preservados." />
+        <Control Id="BottomLine" Type="Line" X="0" Y="234" Width="370" Height="0" />
+        <Control Id="RemoveUser" Type="PushButton" X="184" Y="242" Width="96" Height="18" Hidden="yes" ShowCondition="NOT ALLUSERS" Text="Sim, desinstalar">
+          <Publish Property="DBRE_REMOVE_CONFIRMED" Value="1" Order="1" />
+          <Publish Property="WixUI_InstallMode" Value="Remove" Order="2" />
+          <Publish Event="Remove" Value="All" Order="3" />
+          <Publish Event="EndDialog" Value="Return" Order="4" />
+        </Control>
+        <Control Id="RemoveMachine" Type="PushButton" X="184" Y="242" Width="96" Height="18" Hidden="yes" ShowCondition="ALLUSERS = 1" ElevationShield="yes" Text="Sim, desinstalar">
+          <Publish Property="DBRE_REMOVE_CONFIRMED" Value="1" Order="1" />
+          <Publish Property="WixUI_InstallMode" Value="Remove" Order="2" />
+          <Publish Event="Remove" Value="All" Order="3" />
+          <Publish Event="EndDialog" Value="Return" Order="4" />
+        </Control>
+        <Control Id="Cancel" Type="PushButton" X="286" Y="242" Width="66" Height="18" Default="yes" Cancel="yes" Text="Não">
+          <Publish Event="EndDialog" Value="Exit" />
+        </Control>
+      </Dialog>
+      <!-- Unique IDs: never reference WiX library ProgressDlg or ExitDialog here. -->
+      <Dialog Id="DBREProgressDlg" Width="370" Height="270" Title="[ProductName] - Progresso" Modeless="yes">
+        <Control Id="Banner" Type="Bitmap" X="0" Y="0" Width="370" Height="44" TabSkip="no" Text="DBREBanner" HideCondition="REMOVE~=&quot;ALL&quot; OR WixUI_InstallMode = &quot;Remove&quot;" />
+        <Control Id="RemoveBanner" Type="Bitmap" X="0" Y="0" Width="370" Height="44" TabSkip="no" Text="DBRERemoveBanner" Hidden="yes" ShowCondition="REMOVE~=&quot;ALL&quot; OR WixUI_InstallMode = &quot;Remove&quot;" />
+        <Control Id="TitleInstall" Type="Text" X="18" Y="12" Width="290" Height="22" Transparent="yes" Text="{\WixUI_Font_Bigger}Instalando o aplicativo" Hidden="yes" ShowCondition="NOT Installed AND NOT (REMOVE~=&quot;ALL&quot; OR WixUI_InstallMode = &quot;Remove&quot;)" />
+        <Control Id="TitleRepair" Type="Text" X="18" Y="12" Width="290" Height="22" Transparent="yes" Text="{\WixUI_Font_Bigger}Processando manutenção" Hidden="yes" ShowCondition="Installed AND NOT (REMOVE~=&quot;ALL&quot; OR WixUI_InstallMode = &quot;Remove&quot;)" />
+        <Control Id="TitleRemove" Type="Text" X="18" Y="12" Width="290" Height="22" Transparent="yes" Text="{\WixUI_Font_Bigger}Desinstalando o aplicativo" Hidden="yes" ShowCondition="REMOVE~=&quot;ALL&quot; OR WixUI_InstallMode = &quot;Remove&quot;" />
+        <Control Id="Description" Type="Text" X="18" Y="62" Width="334" Height="33" Text="Aguarde a conclusão. O Windows Installer está processando os arquivos e componentes." />
+        <Control Id="Status" Type="Text" X="18" Y="105" Width="48" Height="20" Text="Status:" />
+        <Control Id="ActionText" Type="Text" X="66" Y="105" Width="286" Height="28" NoPrefix="yes">
+          <Subscribe Event="ActionText" Attribute="Text" />
+        </Control>
+        <Control Id="ProgressBar" Type="ProgressBar" X="18" Y="140" Width="334" Height="12" ProgressBlocks="yes" Text="Progresso">
+          <Subscribe Event="SetProgress" Attribute="Progress" />
+        </Control>
+        <Control Id="Note" Type="Text" X="18" Y="179" Width="334" Height="32" Text="Os dados pessoais e as credenciais não fazem parte desta operação." />
+        <Control Id="BottomLine" Type="Line" X="0" Y="234" Width="370" Height="0" />
+        <Control Id="Cancel" Type="PushButton" X="286" Y="242" Width="66" Height="18" Default="yes" Cancel="yes" Text="Cancelar">
+          <Publish Event="SpawnDialog" Value="CancelDlg" />
+        </Control>
+      </Dialog>
+      <Dialog Id="DBREExitDialog" Width="370" Height="270" Title="[ProductName] - Conclusão">
+        <Control Id="Bitmap" Type="Bitmap" X="0" Y="0" Width="370" Height="234" TabSkip="no" Text="DBREDialog" HideCondition="REMOVE~=&quot;ALL&quot; OR WixUI_InstallMode = &quot;Remove&quot;" />
+        <Control Id="RemoveBitmap" Type="Bitmap" X="0" Y="0" Width="370" Height="234" TabSkip="no" Text="DBRERemoveDialog" Hidden="yes" ShowCondition="REMOVE~=&quot;ALL&quot; OR WixUI_InstallMode = &quot;Remove&quot;" />
+        <Control Id="InstallTitle" Type="Text" X="135" Y="18" Width="220" Height="48" Transparent="yes" Text="{\WixUI_Font_Bigger}Instalação concluída" Hidden="yes" ShowCondition="NOT Installed AND NOT (REMOVE~=&quot;ALL&quot; OR WixUI_InstallMode = &quot;Remove&quot;)" />
+        <Control Id="RepairTitle" Type="Text" X="135" Y="18" Width="220" Height="48" Transparent="yes" Text="{\WixUI_Font_Bigger}Manutenção concluída" Hidden="yes" ShowCondition="Installed AND NOT (REMOVE~=&quot;ALL&quot; OR WixUI_InstallMode = &quot;Remove&quot;)" />
+        <Control Id="RemoveTitle" Type="Text" X="135" Y="18" Width="220" Height="48" Transparent="yes" Text="{\WixUI_Font_Bigger}Desinstalação concluída" Hidden="yes" ShowCondition="REMOVE~=&quot;ALL&quot; OR WixUI_InstallMode = &quot;Remove&quot;" />
+        <Control Id="Description" Type="Text" X="135" Y="72" Width="220" Height="53" Transparent="yes" Text="A operação foi concluída. Seus dados pessoais e credenciais permanecem separados dos arquivos do aplicativo." />
+        <Control Id="LaunchApp" Type="CheckBox" X="135" Y="136" Width="220" Height="25" Property="DBRE_OPEN_APP" CheckBoxValue="1" Hidden="yes" ShowCondition="NOT Installed AND NOT (REMOVE~=&quot;ALL&quot; OR WixUI_InstallMode = &quot;Remove&quot;)" Text="Abrir o Assistente de Engenharia Reversa" />
+        <Control Id="OpenNotes" Type="CheckBox" X="135" Y="165" Width="220" Height="22" Property="DBRE_OPEN_NOTES" CheckBoxValue="1" Hidden="yes" ShowCondition="NOT Installed AND NOT (REMOVE~=&quot;ALL&quot; OR WixUI_InstallMode = &quot;Remove&quot;)" Text="Abrir notas de versão" />
+        <Control Id="LaunchNote" Type="Text" X="135" Y="190" Width="220" Height="38" Transparent="yes" Hidden="yes" ShowCondition="NOT Installed AND NOT (REMOVE~=&quot;ALL&quot; OR WixUI_InstallMode = &quot;Remove&quot;)" Text="A abertura será solicitada ao shell do usuário, sem elevação. Se necessário, use o Menu Iniciar." />
+        <Control Id="BottomLine" Type="Line" X="0" Y="234" Width="370" Height="0" />
+        <Control Id="Finish" Type="PushButton" X="286" Y="242" Width="66" Height="18" Default="yes" Cancel="yes" Text="Concluir">
+          <Publish Property="WixUnelevatedShellExecTarget" Value="[#MainExe]" Order="1" Condition="DBRE_OPEN_APP = 1 AND NOT Installed AND NOT (REMOVE~=&quot;ALL&quot; OR WixUI_InstallMode = &quot;Remove&quot;)" />
+          <Publish Event="DoAction" Value="DBRELaunchApp" Order="2" Condition="DBRE_OPEN_APP = 1 AND NOT Installed AND NOT (REMOVE~=&quot;ALL&quot; OR WixUI_InstallMode = &quot;Remove&quot;)" />
+          <Publish Property="WixUnelevatedShellExecTarget" Value="[#DBREReleaseNotes]" Order="3" Condition="DBRE_OPEN_NOTES = 1 AND NOT Installed AND NOT (REMOVE~=&quot;ALL&quot; OR WixUI_InstallMode = &quot;Remove&quot;)" />
+          <Publish Event="DoAction" Value="DBREOpenNotes" Order="4" Condition="DBRE_OPEN_NOTES = 1 AND NOT Installed AND NOT (REMOVE~=&quot;ALL&quot; OR WixUI_InstallMode = &quot;Remove&quot;)" />
+          <Publish Event="EndDialog" Value="Return" Order="999" />
+        </Control>
+      </Dialog>
+      <DialogRef Id="ErrorDlg" />
+      <DialogRef Id="FatalError" />
+      <DialogRef Id="FilesInUse" />
+      <DialogRef Id="MsiRMFilesInUse" />
+      <DialogRef Id="PrepareDlg" />
+      <DialogRef Id="UserExit" />
+      <DialogRef Id="CancelDlg" />
+      <Dialog Id="DBREAdminExitDialog" Width="260" Height="100" Title="[ProductName]">
+        <Control Id="Description" Type="Text" X="15" Y="12" Width="230" Height="48" Text="A imagem de instalação administrativa está pronta." />
+        <Control Id="OK" Type="PushButton" X="184" Y="72" Width="61" Height="18" Default="yes" Cancel="yes" Text="OK">
+          <Publish Event="EndDialog" Value="Return" />
+        </Control>
+      </Dialog>
+      <Dialog Id="DBRENoSpaceDlg" Width="260" Height="100" Title="Espaço insuficiente">
+        <Control Id="Description" Type="Text" X="15" Y="12" Width="230" Height="48" Text="Não há espaço suficiente para concluir a operação com segurança. Libere espaço antes de continuar." />
+        <Control Id="OK" Type="PushButton" X="184" Y="72" Width="61" Height="18" Default="yes" Cancel="yes" Text="OK">
+          <Publish Event="EndDialog" Value="Return" />
+        </Control>
+      </Dialog>
+      <AdminUISequence>
+        <Show Dialog="DBREAdminExitDialog" OnExit="success" />
+      </AdminUISequence>
+      <InstallUISequence>
+        <!-- Preserve the V2 scope decision before costing and discovery. -->
+        <Show Dialog="DBREScopeDlg" Before="FindRelatedProducts" Condition="NOT Installed AND UILevel = 5 AND NOT DBRE_SCOPE_LOCK AND NOT (ALLUSERS = 1)" />
+        <?if $(var.HasLicense) = 1 ?>
+        <Show Dialog="DBRELicenseDlg" Before="LaunchConditions" Condition="NOT Installed AND UILevel = 5" />
+        <?endif?>
+        <Show Dialog="DBREConfirmDlg" Sequence="1230" Condition="NOT Installed AND UILevel = 5" />
+        <Show Dialog="DBREResumeDlg" Sequence="1240" Condition="Installed AND (RESUME OR Preselected) AND NOT REMOVE AND NOT REINSTALL AND NOT PATCH AND UILevel = 5" />
+        <Show Dialog="DBREMaintenanceDlg" Sequence="1250" Condition="Installed AND NOT REMOVE AND NOT REINSTALL AND NOT RESUME AND NOT Preselected AND NOT PATCH AND UILevel = 5" />
+        <Show Dialog="DBRERemoveDlg" Sequence="1260" Condition="Installed AND REMOVE~=&quot;ALL&quot; AND NOT DBRE_REMOVE_CONFIRMED AND NOT UPGRADINGPRODUCTCODE AND UILevel = 5" />
+        <Show Dialog="DBREProgressDlg" Before="ExecuteAction" />
+        <Show Dialog="DBREExitDialog" OnExit="success" />
+      </InstallUISequence>
+    </UI>
+  </Fragment>
+</Wix>

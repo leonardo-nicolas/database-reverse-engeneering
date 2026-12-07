@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WixLocalization Culture="pt-br" Codepage="1252" xmlns="http://wixtoolset.org/schemas/v4/wxl">
+  <!-- Native WiX dialogs still used by V3; custom dialogs have exact bounds. -->
+  <UI Dialog="UserExit" Control="BottomLine" Width="370" />
+  <UI Dialog="PrepareDlg" Control="BottomLine" Width="370" />
+  <UI Dialog="FatalError" Control="BottomLine" Width="370" />
+</WixLocalization>

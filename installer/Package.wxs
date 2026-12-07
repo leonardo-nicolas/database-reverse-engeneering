@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="Assistente de Engenharia Reversa" Manufacturer="DBRE"
+           Version="$(var.ReleaseVersion)" ProductCode="$(var.ReleaseProductCode)"
+           UpgradeCode="{759E383E-3588-47C2-B82C-0B03D9B27D43}"
+           Scope="perUserOrMachine" InstallerVersion="500" Language="1046" Compressed="yes">
+    <MajorUpgrade Schedule="afterInstallInitialize" DowngradeErrorMessage="Uma versão mais recente já está instalada neste escopo." />
+    <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
+    <Property Id="ARPNOMODIFY" Value="1" />
+    <Icon Id="DBREAppIcon.ico" SourceFile="$(var.BrandingDir)\app.ico" />
+    <Icon Id="DBRERemoveIcon.ico" SourceFile="$(var.BrandingDir)\app-remove.ico" />
+    <Property Id="ARPPRODUCTICON" Value="DBREAppIcon.ico" />
+    <WixVariable Id="WixUIBannerBmp" Value="$(var.BrandingDir)\banner.bmp" />
+    <WixVariable Id="WixUIDialogBmp" Value="$(var.BrandingDir)\dialog.bmp" />
+    <Binary Id="DBREUIIcon" SourceFile="$(var.BrandingDir)\app.ico" />
+    <Binary Id="DBREBanner" SourceFile="$(var.BrandingDir)\banner.bmp" />
+    <Binary Id="DBRERemoveBanner" SourceFile="$(var.BrandingDir)\banner-remove.bmp" />
+    <Binary Id="DBREDialog" SourceFile="$(var.BrandingDir)\dialog.bmp" />
+    <Binary Id="DBRERemoveDialog" SourceFile="$(var.BrandingDir)\dialog-remove.bmp" />
+    <!-- UI-only immediate actions; delegate to the interactive Windows shell without elevation. -->
+    <CustomAction Id="DBRELaunchApp" BinaryRef="Wix4UtilCA_$(sys.BUILDARCHSHORT)" DllEntry="WixUnelevatedShellExec" Execute="immediate" Return="ignore" />
+    <CustomAction Id="DBREOpenNotes" BinaryRef="Wix4UtilCA_$(sys.BUILDARCHSHORT)" DllEntry="WixUnelevatedShellExec" Execute="immediate" Return="ignore" />
+    <?if $(var.HasLicense) = 1 ?>
+    <Property Id="DBRE_ACCEPT_LICENSE" Secure="yes" />
+    <Launch Condition="Installed OR DBRE_ACCEPT_LICENSE = 1" Message="A aceitação da licença é necessária para instalar. Em instalação silenciosa, use DBRE_ACCEPT_LICENSE=1 somente após aceitar os termos." />
+    <?endif?>
+    <Property Id="DBRE_SCOPE_LOCK" Secure="yes" />
+    <Property Id="DBRE_DESKTOP" Secure="yes" />
+
+    <!-- The client may have cached per-user system folders before the scope dialog.
+         Read the real machine directories from the 64-bit HKLM view. -->
+    <Property Id="DBRE_MACHINE_PF" Secure="yes">
+      <RegistrySearch Id="FindMachineProgramFiles" Root="HKLM" Key="SOFTWARE\Microsoft\Windows\CurrentVersion" Name="ProgramFilesDir" Type="directory" Bitness="always64" />
+    </Property>
+    <Property Id="DBRE_MACHINE_MENU" Secure="yes">
+      <RegistrySearch Id="FindMachinePrograms" Root="HKLM" Key="SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Shell Folders" Name="Common Programs" Type="directory" Bitness="always64" />
+    </Property>
+    <Property Id="DBRE_MACHINE_DESKTOP" Secure="yes">
+      <RegistrySearch Id="FindMachineDesktop" Root="HKLM" Key="SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Shell Folders" Name="Common Desktop" Type="directory" Bitness="always64" />
+    </Property>
+    <Launch Condition="Installed OR NOT (ALLUSERS = 1) OR (DBRE_MACHINE_PF AND DBRE_MACHINE_MENU AND DBRE_MACHINE_DESKTOP)"
+            Message="Não foi possível localizar os diretórios globais do Windows. A instalação foi interrompida para evitar gravar no perfil de um usuário." />
+    <!-- Assign before costing in both sequences, including silent installs.
+         Never relocate an existing installation during repair/uninstall. -->
+    <SetProperty Id="INSTALLFOLDER" Action="DBRE_SetUserFolder" Value="[LocalAppDataFolder]Programs\AssistenteEngenhariaReversa-MSI" Before="CostInitialize" Sequence="both" Condition="NOT Installed AND NOT ALLUSERS" />
+    <SetProperty Id="INSTALLFOLDER" Action="DBRE_SetMachineFolder" Value="[DBRE_MACHINE_PF]AssistenteEngenhariaReversa-MSI" Before="CostInitialize" Sequence="both" Condition="NOT Installed AND ALLUSERS = 1 AND DBRE_MACHINE_PF" />
+    <SetProperty Id="ProgramMenuFolder" Action="DBRE_SetMachineMenu" Value="[DBRE_MACHINE_MENU]" Before="CostInitialize" Sequence="both" Condition="NOT Installed AND ALLUSERS = 1 AND DBRE_MACHINE_MENU" />
+    <SetProperty Id="DesktopFolder" Action="DBRE_SetMachineDesktop" Value="[DBRE_MACHINE_DESKTOP]" Before="CostInitialize" Sequence="both" Condition="NOT Installed AND ALLUSERS = 1 AND DBRE_MACHINE_DESKTOP" />
+
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="INSTALLFOLDER" Name="AssistenteEngenhariaReversa-MSI">
+        <Directory Id="PAYLOAD" Name="payload" />
+        <Component Id="DBREReleaseNotesComponent" Guid="*">
+          <File Id="DBREReleaseNotes" Source="$(var.NotesFile)" Name="RELEASE-NOTES.txt" KeyPath="yes" />
+        </Component>
+      </Directory>
+    </StandardDirectory>
+    <!-- Non-advertised shortcuts use HKCU key paths. Preserve the effective per-user
+         keys of the previous MSI and use separate markers for the machine scope. -->
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Component Id="StartMenuShortcut" Guid="{9A19D969-5E4C-47A6-BBD9-776AF607B832}" Condition="NOT ALLUSERS">
+        <Shortcut Id="StartMenuLink" Name="Assistente de Engenharia Reversa (MSI)" Target="[PAYLOAD]database_reverse_engineering.exe" WorkingDirectory="PAYLOAD" Advertise="no" Icon="DBREAppIcon.ico" IconIndex="0" />
+        <RegistryValue Root="HKCU" Key="Software\AssistenteEngenhariaReversa\InstallerMSI" Name="StartMenu" Type="integer" Value="1" KeyPath="yes" />
+      </Component>
+      <Component Id="DBREUninstallShortcut" Guid="{30B98230-EE4D-44C6-9A77-C3399BEE5D5E}" Condition="NOT ALLUSERS">
+        <Shortcut Id="DBREUninstallLink" Name="Desinstalar Assistente de Engenharia Reversa (MSI)" Target="[System64Folder]msiexec.exe" Arguments="/x [ProductCode] /qf" Advertise="no" Icon="DBRERemoveIcon.ico" IconIndex="0" />
+        <RegistryValue Root="HKCU" Key="Software\AssistenteEngenhariaReversa\InstallerMSI" Name="UninstallShortcut" Type="integer" Value="1" KeyPath="yes" />
+      </Component>
+      <Component Id="DBREMachineStartMenuShortcut" Guid="*" Condition="ALLUSERS = 1">
+        <Shortcut Id="DBREMachineStartMenuLink" Name="Assistente de Engenharia Reversa (MSI)" Target="[PAYLOAD]database_reverse_engineering.exe" WorkingDirectory="PAYLOAD" Advertise="no" Icon="DBREAppIcon.ico" IconIndex="0" />
+        <RegistryValue Root="HKCU" Key="Software\AssistenteEngenhariaReversa\InstallerMSI" Name="MachineStartMenu" Type="integer" Value="1" KeyPath="yes" />
+      </Component>
+      <Component Id="DBREMachineUninstallShortcut" Guid="*" Condition="ALLUSERS = 1">
+        <Shortcut Id="DBREMachineUninstallLink" Name="Desinstalar Assistente de Engenharia Reversa (MSI)" Target="[System64Folder]msiexec.exe" Arguments="/x [ProductCode] /qf" Advertise="no" Icon="DBRERemoveIcon.ico" IconIndex="0" />
+        <RegistryValue Root="HKCU" Key="Software\AssistenteEngenhariaReversa\InstallerMSI" Name="MachineUninstallShortcut" Type="integer" Value="1" KeyPath="yes" />
+      </Component>
+    </StandardDirectory>
+    <StandardDirectory Id="DesktopFolder">
+      <Component Id="DesktopShortcut" Guid="{1A70FB55-57EF-4F15-A388-8BBC7AE8D6D3}" Condition="NOT ALLUSERS">
+        <Shortcut Id="DesktopLink" Name="Assistente de Engenharia Reversa (MSI)" Target="[PAYLOAD]database_reverse_engineering.exe" WorkingDirectory="PAYLOAD" Advertise="no" Icon="DBREAppIcon.ico" IconIndex="0" />
+        <RegistryValue Root="HKCU" Key="Software\AssistenteEngenhariaReversa\InstallerMSI" Name="Desktop" Type="integer" Value="1" KeyPath="yes" />
+      </Component>
+      <Component Id="DBREMachineDesktopShortcut" Guid="*" Condition="ALLUSERS = 1">
+        <Shortcut Id="DBREMachineDesktopLink" Name="Assistente de Engenharia Reversa (MSI)" Target="[PAYLOAD]database_reverse_engineering.exe" WorkingDirectory="PAYLOAD" Advertise="no" Icon="DBREAppIcon.ico" IconIndex="0" />
+        <RegistryValue Root="HKCU" Key="Software\AssistenteEngenhariaReversa\InstallerMSI" Name="MachineDesktop" Type="integer" Value="1" KeyPath="yes" />
+      </Component>
+    </StandardDirectory>
+    <Feature Id="Main" Title="Aplicativo e runtime" Level="1" AllowAbsent="no">
+      <ComponentGroupRef Id="PayloadFiles" />
+      <ComponentRef Id="StartMenuShortcut" />
+      <ComponentRef Id="DBREUninstallShortcut" />
+      <ComponentRef Id="DBREMachineStartMenuShortcut" />
+      <ComponentRef Id="DBREMachineUninstallShortcut" />
+      <ComponentRef Id="DBREReleaseNotesComponent" />
+    </Feature>
+    <Feature Id="DesktopShortcutFeature" Title="Atalho na área de trabalho" Level="2">
+      <Level Value="1" Condition="DBRE_DESKTOP = 1" />
+      <ComponentRef Id="DesktopShortcut" />
+      <ComponentRef Id="DBREMachineDesktopShortcut" />
+    </Feature>
+    <UIRef Id="DBRE_UI" />
+    <UIRef Id="WixUI_Common" />
+    <UIRef Id="WixUI_ErrorProgressText" />
+  </Package>
+</Wix>
