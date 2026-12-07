@@ -105,12 +105,13 @@ class BackupPanel:
         preferences = [ft.Checkbox(label=_preference_text(*item), value=True) for item in review.preferences]
         drivers = [ft.Checkbox(label=name, value=True) for name in review.odbc_drivers]
         prompts = []
+        review_authorizations = {}
         prompt_tiles = []
         selected = ft.Text(size=13)
 
         def summarize(_=None):
             numbers = (sum(bool(choice.value) for choice in preferences), sum(bool(choice.value) for choice in drivers),
-                       sum(bool(approved.value) for _, _, approved in prompts))
+                       sum(bool(approved.value) for _, _, _, approved in prompts))
             selected.value = f'Selecionados · {numbers[0]} preferências, {numbers[1]} sugestões ODBC, {numbers[2]} prompts'
             if _ is not None:
                 self.page.update()
@@ -119,30 +120,84 @@ class BackupPanel:
             choice.on_change = summarize
         for stage in review.prompts:
             candidate = stage.candidate
+            if stage.rejection == 'REVISAO':
+                candidate = validate_prompt(stage.local_title, stage.local_body, allow_review=True)
             title = ft.TextField(label='Título público', value=candidate.title if candidate else '',
                                  max_length=MAX_TITLE)
             body = ft.TextField(label='Instruções públicas em Markdown', value=candidate.body if candidate else '',
                                 multiline=True, min_lines=3, max_lines=8, max_length=MAX_BODY)
             approved = ft.Checkbox(label='Revisei esta cópia e confirmo que é pública', value=False)
             validation = ft.Text(size=12, color=ft.Colors.ON_SURFACE_VARIANT)
-            approved.on_change = summarize
+            authorize = ft.Button('Autorizar backup deste prompt', icon=ft.Icons.CHECK_CIRCLE)
 
-            def check_copy(title=title, body=body, approved=approved, validation=validation):
+            def check_copy(title=title, body=body, approved=approved, validation=validation,
+                           authorize=authorize, position=stage.position):
                 try:
-                    validate_prompt(title.value, body.value)
+                    prompt = validate_prompt(title.value, body.value, allow_review=True)
+                    try:
+                        validate_prompt(prompt.title, prompt.body)
+                    except BackupError as exc:
+                        if exc.code != 'REVISAO':
+                            raise
+                        needs_review = True
+                    else:
+                        needs_review = False
                 except BackupError as exc:
+                    review_authorizations.pop(position, None)
                     approved.value = False
                     approved.disabled = True
+                    approved.visible = True
+                    authorize.disabled = True
                     validation.value = str(exc)
                 else:
-                    approved.disabled = False
-                    validation.value = 'Cópia elegível para revisão e confirmação.'
+                    authorized = review_authorizations.get(position) == prompt
+                    if not authorized:
+                        review_authorizations.pop(position, None)
+                    if needs_review:
+                        approved.value = authorized
+                        approved.visible = False
+                        approved.disabled = True
+                        validation.value = ('Autorizado para este backup.' if authorized else
+                            'Padrões ambíguos detectados. Confirme que este texto é público e não contém dados reais ou segredos. '
+                            'O arquivo de backup é legível sem senha.')
+                    else:
+                        approved.visible = True
+                        approved.disabled = False
+                        validation.value = ('Autorizado para este backup.' if approved.value else
+                                            'Cópia elegível para revisão e confirmação.')
+                    authorize.disabled = False
+                authorize.text = ('Revogar autorização' if approved.value else 'Autorizar backup deste prompt')
 
-            def edit(_, approved=approved, check_copy=check_copy):
+            def toggle_authorization(event, title=title, body=body, approved=approved,
+                                     position=stage.position, check_copy=check_copy):
+                if approved.value:
+                    review_authorizations.pop(position, None)
+                    approved.value = False
+                else:
+                    try:
+                        prompt = validate_prompt(title.value, body.value, allow_review=True)
+                    except BackupError as exc:
+                        self._message(str(exc))
+                        return
+                    review_authorizations[position] = prompt
+                    approved.value = True
+                check_copy()
+                summarize(event)
+
+            def edit(event, approved=approved, position=stage.position, check_copy=check_copy):
+                review_authorizations.pop(position, None)
                 approved.value = False
                 check_copy()
-                summarize(_)
+                summarize(event)
 
+            def checked(event, approved=approved, position=stage.position, check_copy=check_copy):
+                if not approved.value:
+                    review_authorizations.pop(position, None)
+                check_copy()
+                summarize(event)
+
+            authorize.on_click = toggle_authorization
+            approved.on_change = checked
             title.on_change = body.on_change = edit
             check_copy()
             extra = []
@@ -157,7 +212,7 @@ class BackupPanel:
                     original = ft.Column(visible=False)
 
                     def reveal(_, stage=stage, original=original, title=title, body=body,
-                               approved=approved, check_copy=check_copy):
+                               approved=approved, check_copy=check_copy, position=stage.position):
                         if original.visible:
                             original.visible = False
                             original.controls = []
@@ -170,6 +225,7 @@ class BackupPanel:
                                     return
                                 title.value = stage.local_title or ''
                                 body.value = stage.local_body or ''
+                                review_authorizations.pop(position, None)
                                 approved.value = False
                                 check_copy()
                                 summarize(event)
@@ -185,27 +241,32 @@ class BackupPanel:
                     extra = [ft.TextButton('Exibir/ocultar original local', on_click=reveal), original]
             prompt_tiles.append(ft.ExpansionTile(
                 title=ft.Text(heading),
-                controls=[ft.Text(explanation, size=12), *extra, title, body, validation, approved],
+                controls=[ft.Text(explanation, size=12), *extra, title, body, validation, approved, authorize],
                 maintain_state=True,
             ))
-            prompts.append((title, body, approved))
+            prompts.append((stage.position, title, body, approved))
         name = ft.TextField(label='Nome do arquivo', value='Assistente-Backup', max_length=100, width=330,
                             helper=f'Extensão .{EXTENSION}')
         summarize()
 
         async def save(_):
-            # Validate again before choosing a destination; consent never bypasses the policy.
+            # Consent is local, per prompt, and bound to the exact reviewed text.
+            authorized = []
             try:
-                for title, body, approved in prompts:
+                for position, title, body, approved in prompts:
                     if approved.value:
-                        validate_prompt(title.value, body.value)
+                        prompt = validate_prompt(title.value, body.value, allow_review=True)
+                        if review_authorizations.get(position) == prompt:
+                            authorized.append(prompt)
+                        else:
+                            validate_prompt(prompt.title, prompt.body)
             except BackupError as exc:
                 self._message(str(exc))
                 return
             data = BackupData(
                 tuple(item for item, choice in zip(review.preferences, preferences) if choice.value),
                 tuple(item for item, choice in zip(review.odbc_drivers, drivers) if choice.value),
-                tuple(PublicPrompt(title.value or '', body.value or '') for title, body, approved in prompts
+                tuple(PublicPrompt(title.value or '', body.value or '') for _, title, body, approved in prompts
                       if approved.value),
             )
             if not (data.preferences or data.odbc_drivers or data.prompts):
@@ -220,7 +281,8 @@ class BackupPanel:
                 if not destination or cancel.is_set():
                     raise BackupError('CANCELADO')
                 self._message('Validando e publicando o backup...')
-                await asyncio.to_thread(self.service.export, Path(destination), name.value, data, cancel)
+                await asyncio.to_thread(self.service.export, Path(destination), name.value, data, cancel,
+                                        approved_reviews=tuple(authorized))
                 return True
 
             if await self._perform('Selecione a pasta de destino...', write):
@@ -230,7 +292,7 @@ class BackupPanel:
             ft.Divider(),
             ft.Text('Seleção para exportação', weight=ft.FontWeight.W_600),
             ft.Text(f'{len(preferences)} preferências e {len(drivers)} sugestões ODBC elegíveis. '
-                    f'{review.omitted} valores omitidos na projeção local.', size=13),
+                    f'{review.omitted} valores omitidos ou sinalizados na projeção local.', size=13),
             *preferences, *drivers,
             ft.Text('Prompts personalizados', weight=ft.FontWeight.W_600),
             ft.Text(f'{len(review.prompts)} etapas salvas · '
@@ -290,8 +352,13 @@ class BackupPanel:
                           'conflict': 'A etapa local será preservada.'}[item.status]
                 choice = ft.Text(reason, size=12)
             if prompt:
+                warnings = []
+                try:
+                    validate_prompt(prompt.title, prompt.body)
+                except BackupError as exc:
+                    warnings.append(ft.Text(str(exc) + ' Confirme o conteúdo antes de restaurar.', size=12))
                 rows.append(ft.ExpansionTile(title=ft.Text(heading), maintain_state=True,
-                                             controls=[ft.Row([ft.Text(prompt.body, expand=True)]), choice]))
+                                             controls=[*warnings, ft.Row([ft.Text(prompt.body, expand=True)]), choice]))
             else:
                 rows.append(ft.Column([ft.Text(heading, weight=ft.FontWeight.W_500), choice], spacing=2))
 
