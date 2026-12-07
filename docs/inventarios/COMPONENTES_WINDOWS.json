@@ -1,0 +1,4190 @@
+{
+  "versao": "1.2.1",
+  "python": [
+    {
+      "id": "python:anyio@4.16.0",
+      "nome": "anyio",
+      "versao": "4.16.0",
+      "indice": "anyio",
+      "origem": "https://pypi.org/project/anyio/4.16.0/",
+      "tipo": "library",
+      "payload": true,
+      "escopo": "transitiva no runtime / cadeia de build",
+      "classificacao": "APROVADO COM CONDIÇÕES",
+      "spdx": "MIT",
+      "licenca": "MIT",
+      "textos": [
+        "python/anyio-4.16.0/licenses/LICENSE"
+      ],
+      "textos_custodia": [],
+      "requisitos": "Preservar o texto integral da licença e os avisos ou atribuições aplicáveis.",
+      "pendencias": "",
+      "metadados": "anyio-4.16.0.dist-info",
+      "license_expression_local": "MIT",
+      "license_file_local": [
+        "LICENSE"
+      ],
+      "record": "b8427677a6cfc0d7b14fe8d423f07b8f5f0076bf25647c2403482b32b8b1bf93",
+      "entradas_record": 53,
+      "tags_wheel": [
+        "py3-none-any"
+      ],
+      "depends_on": [
+        "idna",
+        "typing-extensions"
+      ],
+      "version_venv": "4.16.0",
+      "wheel": null
+    },
+    {
+      "id": "python:arrow@1.4.0",
+      "nome": "arrow",
+      "versao": "1.4.0",
+      "indice": "arrow",
+      "origem": "https://pypi.org/project/arrow/1.4.0/",
+      "tipo": "library",
+      "payload": false,
+      "escopo": "ausente do runtime / cadeia de build",
+      "classificacao": "NÃO APLICÁVEL",
+      "spdx": "Apache-2.0",
+      "licenca": "Apache-2.0",
+      "textos": [
+        "python/arrow-1.4.0/licenses/LICENSE"
+      ],
+      "textos_custodia": [],
+      "requisitos": "Preservar o texto integral da licença e os avisos ou atribuições aplicáveis.",
+      "pendencias": "",
+      "metadados": "arrow-1.4.0.dist-info",
+      "license_expression_local": "",
+      "license_file_local": [
+        "LICENSE"
+      ],
+      "record": "e49d69dfa056bf30dd848ccf97edeef996c1742c4673c1c933f785e888ffc3c6",
+      "entradas_record": 26,
+      "tags_wheel": [
+        "py3-none-any"
+      ],
+      "depends_on": [
+        "python-dateutil",
+        "tzdata"
+      ],
+      "version_venv": "1.4.0",
+      "wheel": null
+    },
+    {
+      "id": "python:azure-core@1.41.0",
+      "nome": "azure-core",
+      "versao": "1.41.0",
+      "indice": "azure-core",
+      "origem": "https://pypi.org/project/azure-core/1.41.0/",
+      "tipo": "library",
+      "payload": true,
+      "escopo": "transitiva no runtime",
+      "classificacao": "APROVADO COM CONDIÇÕES",
+      "spdx": "MIT",
+      "licenca": "MIT",
+      "textos": [
+        "python/azure-core-1.41.0/licenses/LICENSE"
+      ],
+      "textos_custodia": [],
+      "requisitos": "Preservar o texto integral da licença e os avisos ou atribuições aplicáveis.",
+      "pendencias": "",
+      "metadados": "azure_core-1.41.0.dist-info",
+      "license_expression_local": "MIT",
+      "license_file_local": [
+        "LICENSE"
+      ],
+      "record": "fe859ab363f000b9d5e2cb99f24c0c711f2b40dbcd1ffecc71a81653d52f9b5b",
+      "entradas_record": 80,
+      "tags_wheel": [
+        "py3-none-any"
+      ],
+      "depends_on": [
+        "requests",
+        "typing-extensions"
+      ],
+      "version_venv": "1.41.0",
+      "wheel": null
+    },
+    {
+      "id": "python:azure-identity@1.27.1",
+      "nome": "azure-identity",
+      "versao": "1.27.1",
+      "indice": "azure-identity",
+      "origem": "https://pypi.org/project/azure-identity/1.27.1/",
+      "tipo": "library",
+      "payload": true,
+      "escopo": "transitiva no runtime",
+      "classificacao": "APROVADO COM CONDIÇÕES",
+      "spdx": "MIT",
+      "licenca": "MIT",
+      "textos": [
+        "python/azure-identity-1.27.1/licenses/LICENSE"
+      ],
+      "textos_custodia": [],
+      "requisitos": "Preservar o texto integral da licença e os avisos ou atribuições aplicáveis.",
+      "pendencias": "",
+      "metadados": "azure_identity-1.27.1.dist-info",
+      "license_expression_local": "MIT",
+      "license_file_local": [
+        "LICENSE"
+      ],
+      "record": "ca69bbe5889755ef1d97301df784282879153f6930111bf3cd6f812ae3ed1b49",
+      "entradas_record": 95,
+      "tags_wheel": [
+        "py3-none-any"
+      ],
+      "depends_on": [
+        "azure-core",
+        "cryptography",
+        "msal",
+        "msal-extensions",
+        "typing-extensions"
+      ],
+      "version_venv": "1.27.1",
+      "wheel": null
+    },
+    {
+      "id": "python:bcrypt@5.1.0",
+      "nome": "bcrypt",
+      "versao": "5.1.0",
+      "indice": "bcrypt",
+      "origem": "https://pypi.org/project/bcrypt/5.1.0/",
+      "tipo": "library",
+      "payload": true,
+      "escopo": "transitiva no runtime",
+      "classificacao": "APROVADO COM CONDIÇÕES",
+      "spdx": "Apache-2.0",
+      "licenca": "Apache-2.0",
+      "textos": [
+        "python/bcrypt-5.1.0/licenses/LICENSE"
+      ],
+      "textos_custodia": [],
+      "requisitos": "Preservar o texto integral da licença e os avisos ou atribuições aplicáveis.",
+      "pendencias": "",
+      "metadados": "bcrypt-5.1.0.dist-info",
+      "license_expression_local": "",
+      "license_file_local": [
+        "LICENSE"
+      ],
+      "record": "07dda8f3019480d045609b3291568424582cd2db6d177a5e0c3885793ed6cc76",
+      "entradas_record": 8,
+      "tags_wheel": [
+        "cp39-abi3-win_amd64"
+      ],
+      "depends_on": [],
+      "version_venv": "5.1.0",
+      "wheel": null
+    },
+    {
+      "id": "python:beautifulsoup4@4.15.0",
+      "nome": "beautifulsoup4",
+      "versao": "4.15.0",
+      "indice": "beautifulsoup4",
+      "origem": "https://pypi.org/project/beautifulsoup4/4.15.0/",
+      "tipo": "library",
+      "payload": true,
+      "escopo": "direta no runtime",
+      "classificacao": "APROVADO COM CONDIÇÕES",
+      "spdx": "MIT",
+      "licenca": "MIT",
+      "textos": [
+        "python/beautifulsoup4-4.15.0/licenses/AUTHORS",
+        "python/beautifulsoup4-4.15.0/licenses/LICENSE"
+      ],
+      "textos_custodia": [],
+      "requisitos": "Preservar o texto integral da licença e os avisos ou atribuições aplicáveis.",
+      "pendencias": "",
+      "metadados": "beautifulsoup4-4.15.0.dist-info",
+      "license_expression_local": "",
+      "license_file_local": [
+        "AUTHORS",
+        "LICENSE"
+      ],
+      "record": "40d23ecec859bcf36ec568beb06e488bb6bfcabe9cbb7ed202339241a6def56a",
+      "entradas_record": 22,
+      "tags_wheel": [
+        "py3-none-any"
+      ],
+      "depends_on": [
+        "soupsieve",
+        "typing-extensions"
+      ],
+      "version_venv": "4.15.0",
+      "wheel": null
+    },
+    {
+      "id": "python:binaryornot@0.4.4",
+      "nome": "binaryornot",
+      "versao": "0.4.4",
+      "indice": "binaryornot",
+      "origem": "https://pypi.org/project/binaryornot/0.4.4/",
+      "tipo": "library",
+      "payload": false,
+      "escopo": "ausente do runtime / cadeia de build",
+      "classificacao": "NÃO APLICÁVEL",
+      "spdx": "BSD-3-Clause",
+      "licenca": "BSD-3-Clause",
+      "textos": [
+        "python/binaryornot-0.4.4/fonte/LICENSE",
+        "python/binaryornot-0.4.4/fonte/AUTHORS.rst"
+      ],
+      "textos_custodia": [],
+      "requisitos": "Usado pelo Cookiecutter na cadeia do Flet CLI. Texto recuperado do sdist.",
+      "pendencias": "Sem presença no artefato Windows.",
+      "metadados": "binaryornot-0.4.4.dist-info",
+      "license_expression_local": "",
+      "license_file_local": [],
+      "record": "1f325928b13e7cdcc4bab6b00d991d02529cf0bb40d7032f3b026204c86d34b1",
+      "entradas_record": 13,
+      "tags_wheel": [
+        "py2-none-any",
+        "py3-none-any"
+      ],
+      "depends_on": [
+        "chardet"
+      ],
+      "version_venv": "0.4.4",
+      "wheel": {
+        "file": "binaryornot-0.4.4-py2.py3-none-any.whl",
+        "sha256": "b8b71173c917bddcd2c16070412e369c3ed7f0528926f70cac18a6c97fd563e4",
+        "url": "https://files.pythonhosted.org/packages/24/7e/f7b6f453e6481d1e233540262ccbfcf89adcd43606f44a028d7f5fae5eb2/binaryornot-0.4.4-py2.py3-none-any.whl",
+        "verified": true,
+        "files": 9,
+        "venv": {
+          "equal": 8,
+          "different": [],
+          "absent": []
+        },
+        "payload": null
+      }
+    },
+    {
+      "id": "python:certifi@2026.11.20",
+      "nome": "certifi",
+      "versao": "2026.11.20",
+      "indice": "certifi",
+      "origem": "https://pypi.org/project/certifi/2026.11.20/",
+      "tipo": "library",
+      "payload": true,
+      "escopo": "transitiva no runtime / cadeia de build",
+      "classificacao": "APROVADO COM CONDIÇÕES",
+      "spdx": "MPL-2.0",
+      "licenca": "MPL-2.0",
+      "textos": [
+        "python/certifi-2026.11.20/licenses/LICENSE"
+      ],
+      "textos_custodia": [],
+      "requisitos": "MPL-2.0 para o bundle de CAs. Preservar licença e informar onde obter o código-fonte correspondente.",
+      "pendencias": "Disponibilizar a versão correspondente exata e a notificação ao destinatário.",
+      "metadados": "certifi-2026.11.20.dist-info",
+      "license_expression_local": "",
+      "license_file_local": [
+        "LICENSE"
+      ],
+      "record": "3eeada3314136d064e64ef152b87599c38c003cce552084476fb87711cbcae62",
+      "entradas_record": 12,
+      "tags_wheel": [
+        "py3-none-any"
+      ],
+      "depends_on": [],
+      "version_venv": "2026.11.20",
+      "wheel": {
+        "file": "certifi-2026.11.20-py3-none-any.whl",
+        "sha256": "7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f",
+        "url": "https://files.pythonhosted.org/packages/6d/39/5eec3296860b94ac20bb8ed807725b88f6adfab3f343df592afd975f5f86/certifi-2026.11.20-py3-none-any.whl",
+        "verified": true,
+        "files": 12,
+        "venv": {
+          "equal": 11,
+          "different": [],
+          "absent": []
+        },
+        "payload": {
+          "equal": 10,
+          "different": [],
+          "absent": [
+            "certifi/py.typed"
+          ]
+        }
+      }
+    },
+    {
+      "id": "python:cffi@2.1.1",
+      "nome": "cffi",
+      "versao": "2.1.1",
+      "indice": "cffi",
+      "origem": "https://pypi.org/project/cffi/2.1.1/",
+      "tipo": "library",
+      "payload": true,
+      "escopo": "transitiva no runtime",
+      "classificacao": "APROVADO COM CONDIÇÕES",
+      "spdx": "MIT-0",
+      "licenca": "MIT-0",
+      "textos": [
+        "python/cffi-2.1.1/licenses/LICENSE"
+      ],
+      "textos_custodia": [],
+      "requisitos": "Preservar o texto integral da licença e os avisos ou atribuições aplicáveis.",
+      "pendencias": "",
+      "metadados": "cffi-2.1.1.dist-info",
+      "license_expression_local": "MIT-0",
+      "license_file_local": [
+        "LICENSE"
+      ],
+      "record": "fb18352befe448117e11a0e8d7e41d22bc2589545647988df20a1afdc6d989b5",
+      "entradas_record": 28,
+      "tags_wheel": [
+        "cp314-cp314-win_amd64"
+      ],
+      "depends_on": [
+        "pycparser"
+      ],
+      "version_venv": "2.1.1",
+      "wheel": null
+    },
+    {
+      "id": "python:chardet@5.2.0",
+      "nome": "chardet",
+      "versao": "5.2.0",
+      "indice": "chardet",
+      "origem": "https://pypi.org/project/chardet/5.2.0/",
+      "tipo": "library",
+      "payload": false,
+      "escopo": "ausente do runtime / cadeia de build",
+      "classificacao": "NÃO APLICÁVEL",
+      "spdx": "LGPL-2.1-or-later",
+      "licenca": "LGPL-2.1-or-later",
+      "textos": [
+        "python/chardet-5.2.0/LICENSE"
+      ],
+      "textos_custodia": [],
+      "requisitos": "Chamada transitiva de binaryornot no build. A licença LGPL se aplica a eventual redistribuição dessa ferramenta.",
+      "pendencias": "Sem presença no artefato Windows.",
+      "metadados": "chardet-5.2.0.dist-info",
+      "license_expression_local": "",
+      "license_file_local": [
+        "LICENSE"
+      ],
+      "record": "e75e30e970f3c4d5dc65f3942d31e3495c6b5a0492e487ac0f3d670808833963",
+      "entradas_record": 106,
+      "tags_wheel": [
+        "py3-none-any"
+      ],
+      "depends_on": [],
+      "version_venv": "5.2.0",
+      "wheel": {
+        "file": "chardet-5.2.0-py3-none-any.whl",
+        "sha256": "e1cf59446890a00105fe7b7912492ea04b6e6f06d4b742b2c788469e34c82970",
+        "url": "https://files.pythonhosted.org/packages/38/6f/f5fbc992a329ee4e0f288c1fe0e2ad9485ed064cac731ed2fe47dcc38cbf/chardet-5.2.0-py3-none-any.whl",
+        "verified": true,
+        "files": 56,
+        "venv": {
+          "equal": 55,
+          "different": [],
+          "absent": []
+        },
+        "payload": null
+      }
+    },
+    {
+      "id": "python:charset-normalizer@3.5.3",
+      "nome": "charset-normalizer",
+      "versao": "3.5.3",
+      "indice": "charset-normalizer",
+      "origem": "https://pypi.org/project/charset-normalizer/3.5.3/",
+      "tipo": "library",
+      "payload": true,
+      "escopo": "transitiva no runtime / cadeia de build",
+      "classificacao": "APROVADO COM CONDIÇÕES",
+      "spdx": "MIT",
+      "licenca": "MIT",
+      "textos": [
+        "python/charset-normalizer-3.5.3/licenses/LICENSE"
+      ],
+      "textos_custodia": [],
+      "requisitos": "Preservar o texto integral da licença e os avisos ou atribuições aplicáveis.",
+      "pendencias": "",
+      "metadados": "charset_normalizer-3.5.3.dist-info",
+      "license_expression_local": "",
+      "license_file_local": [
+        "LICENSE"
+      ],
+      "record": "fb34a20984143eed483af032f727282c26ef88a304de3334272c4be1f784e893",
+      "entradas_record": 21,
+      "tags_wheel": [
+        "cp314-cp314-win_amd64"
+      ],
+      "depends_on": [],
+      "version_venv": "3.5.3",
+      "wheel": null
+    },
+    {
+      "id": "python:click@8.5.1",
+      "nome": "click",
+      "versao": "8.5.1",
+      "indice": "click",
+      "origem": "https://pypi.org/project/click/8.5.1/",
+      "tipo": "library",
+      "payload": false,
+      "escopo": "ausente do runtime / cadeia de build",
+      "classificacao": "NÃO APLICÁVEL",
+      "spdx": "BSD-3-Clause",
+      "licenca": "BSD-3-Clause",
+      "textos": [
+        "python/click-8.5.1/licenses/LICENSE.txt"
+      ],
+      "textos_custodia": [],
+      "requisitos": "Preservar o texto integral da licença e os avisos ou atribuições aplicáveis.",
+      "pendencias": "",
+      "metadados": "click-8.5.1.dist-info",
+      "license_expression_local": "BSD-3-Clause",
+      "license_file_local": [
+        "LICENSE.txt"
+      ],
+      "record": "3edb7ad6a26e181f57ab170c6bb0c7dc2474471470e8f08794c7fe390d275c79",
+      "entradas_record": 40,
+      "tags_wheel": [
+        "py3-none-any"
+      ],
+      "depends_on": [],
+      "version_venv": "8.5.1",
+      "wheel": null
+    },
+    {
+      "id": "python:colorama@0.4.6",
+      "nome": "colorama",
+      "versao": "0.4.6",
+      "indice": "colorama",
+      "origem": "https://pypi.org/project/colorama/0.4.6/",
+      "tipo": "library",
+      "payload": false,
+      "escopo": "ausente do runtime / cadeia de build",
+      "classificacao": "NÃO APLICÁVEL",
+      "spdx": "BSD-3-Clause",
+      "licenca": "BSD-3-Clause",
+      "textos": [
+        "python/colorama-0.4.6/licenses/LICENSE.txt"
+      ],
+      "textos_custodia": [],
+      "requisitos": "Preservar o texto integral da licença e os avisos ou atribuições aplicáveis.",
+      "pendencias": "",
+      "metadados": "colorama-0.4.6.dist-info",
+      "license_expression_local": "",
+      "license_file_local": [
+        "LICENSE.txt"
+      ],
+      "record": "805d5dd03822c32441330562f6eec1b1565a4dcf7296c8bc8321e975d4dda85f",
+      "entradas_record": 31,
+      "tags_wheel": [
+        "py2-none-any",
+        "py3-none-any"
+      ],
+      "depends_on": [],
+      "version_venv": "0.4.6",
+      "wheel": null
+    },
+    {
+      "id": "python:cookiecutter@2.7.1",
+      "nome": "cookiecutter",
+      "versao": "2.7.1",
+      "indice": "cookiecutter",
+      "origem": "https://pypi.org/project/cookiecutter/2.7.1/",
+      "tipo": "library",
+      "payload": false,
+      "escopo": "ausente do runtime / cadeia de build",
+      "classificacao": "NÃO APLICÁVEL",
+      "spdx": "BSD-3-Clause",
+      "licenca": "BSD-3-Clause",
+      "textos": [
+        "python/cookiecutter-2.7.1/licenses/AUTHORS.md",
+        "python/cookiecutter-2.7.1/licenses/LICENSE"
+      ],
+      "textos_custodia": [],
+      "requisitos": "Preservar o texto integral da licença e os avisos ou atribuições aplicáveis.",
+      "pendencias": "",
+      "metadados": "cookiecutter-2.7.1.dist-info",
+      "license_expression_local": "",
+      "license_file_local": [
+        "LICENSE",
+        "AUTHORS.md"
+      ],
+      "record": "2ca2fef5f91ab43fd4c05952141dff1934d4a0be59212b1f14d14f3c0743ae57",
+      "entradas_record": 44,
+      "tags_wheel": [
+        "py3-none-any"
+      ],
+      "depends_on": [
+        "arrow",
+        "binaryornot",
+        "click",
+        "jinja2",
+        "python-slugify",
+        "pyyaml",
+        "requests",
+        "rich"
+      ],
+      "version_venv": "2.7.1",
+      "wheel": null
+    },
+    {
+      "id": "python:cryptography@50.0.2",
+      "nome": "cryptography",
+      "versao": "50.0.2",
+      "indice": "cryptography",
+      "origem": "https://pypi.org/project/cryptography/50.0.2/",
+      "tipo": "library",
+      "payload": true,
+      "escopo": "direta no runtime",
+      "classificacao": "APROVADO COM CONDIÇÕES",
+      "spdx": "Apache-2.0 OR BSD-3-Clause",
+      "licenca": "Apache-2.0 OR BSD-3-Clause",
+      "textos": [
+        "python/cryptography-50.0.2/licenses/LICENSE",
+        "python/cryptography-50.0.2/licenses/LICENSE.APACHE",
+        "python/cryptography-50.0.2/licenses/LICENSE.BSD"
+      ],
+      "textos_custodia": [],
+      "requisitos": "Preservar a licença aplicável e as atribuições Rust e de OpenSSL incorporadas.",
+      "pendencias": "OpenSSL 4.0.3 real foi separado no inventário. Consolidar avisos da cadeia incorporada.",
+      "metadados": "cryptography-50.0.2.dist-info",
+      "license_expression_local": "Apache-2.0 OR BSD-3-Clause",
+      "license_file_local": [
+        "LICENSE",
+        "LICENSE.APACHE",
+        "LICENSE.BSD"
+      ],
+      "record": "a6246f6e3104567597cb9dbf8a5b35666dcc3af934b077f5c5082b6bff24c760",
+      "entradas_record": 89,
+      "tags_wheel": [
+        "cp311-abi3-win_amd64"
+      ],
+      "depends_on": [
+        "cffi"
+      ],
+      "version_venv": "50.0.2",
+      "wheel": {
+        "file": "cryptography-50.0.2-cp311-abi3-win_amd64.whl",
+        "sha256": "7afa5a6602a9f29af1f3a2965f831bae7c9d5d597b7cbb716d41ab3b7d89879c",
+        "url": "https://files.pythonhosted.org/packages/9a/4f/adfc442765721292fff86d314ce385d3249d22db42295c0dd057727b60f3/cryptography-50.0.2-cp311-abi3-win_amd64.whl",
+        "verified": true,
+        "files": 120,
+        "venv": {
+          "equal": 119,
+          "different": [],
+          "absent": []
+        },
+        "payload": {
+          "equal": 86,
+          "different": [],
+          "absent": [
+            "cryptography/hazmat/bindings/_rust/__init__.pyi",
+            "cryptography/hazmat/bindings/_rust/_openssl.pyi",
+            "cryptography/hazmat/bindings/_rust/asn1.pyi",
+            "cryptography/hazmat/bindings/_rust/cobblestone.pyi",
+            "cryptography/hazmat/bindings/_rust/declarative_asn1.pyi",
+            "cryptography/hazmat/bindings/_rust/exceptions.pyi",
+            "cryptography/hazmat/bindings/_rust/ocsp.pyi",
+            "cryptography/hazmat/bindings/_rust/openssl/__init__.pyi",
+            "cryptography/hazmat/bindings/_rust/openssl/aead.pyi",
+            "cryptography/hazmat/bindings/_rust/openssl/ciphers.pyi",
+            "cryptography/hazmat/bindings/_rust/openssl/cmac.pyi",
+            "cryptography/hazmat/bindings/_rust/openssl/dh.pyi",
+            "cryptography/hazmat/bindings/_rust/openssl/dsa.pyi",
+            "cryptography/hazmat/bindings/_rust/openssl/ec.pyi",
+            "cryptography/hazmat/bindings/_rust/openssl/ed25519.pyi",
+            "cryptography/hazmat/bindings/_rust/openssl/ed448.pyi",
+            "cryptography/hazmat/bindings/_rust/openssl/hashes.pyi",
+            "cryptography/hazmat/bindings/_rust/openssl/hmac.pyi",
+            "cryptography/hazmat/bindings/_rust/openssl/hpke.pyi",
+            "cryptography/hazmat/bindings/_rust/openssl/kdf.pyi",
+            "cryptography/hazmat/bindings/_rust/openssl/keys.pyi",
+            "cryptography/hazmat/bindings/_rust/openssl/keywrap.pyi",
+            "cryptography/hazmat/bindings/_rust/openssl/mldsa.pyi",
+            "cryptography/hazmat/bindings/_rust/openssl/mlkem.pyi",
+            "cryptography/hazmat/bindings/_rust/openssl/poly1305.pyi",
+            "cryptography/hazmat/bindings/_rust/openssl/rsa.pyi",
+            "cryptography/hazmat/bindings/_rust/openssl/x25519.pyi",
+            "cryptography/hazmat/bindings/_rust/openssl/x448.pyi",
+            "cryptography/hazmat/bindings/_rust/pkcs12.pyi",
+            "cryptography/hazmat/bindings/_rust/pkcs7.pyi",
+            "cryptography/hazmat/bindings/_rust/test_support.pyi",
+            "cryptography/hazmat/bindings/_rust/x509.pyi",
+            "cryptography/py.typed"
+          ]
+        }
+      }
+    },
+    {
+      "id": "python:defusedxml@0.7.1",
+      "nome": "defusedxml",
+      "versao": "0.7.1",
+      "indice": "defusedxml",
+      "origem": "https://pypi.org/project/defusedxml/0.7.1/",
+      "tipo": "library",
+      "payload": true,
+      "escopo": "transitiva no runtime",
+      "classificacao": "APROVADO COM CONDIÇÕES",
+      "spdx": "PSF-2.0",
+      "licenca": "PSF-2.0",
+      "textos": [
+        "python/defusedxml-0.7.1/LICENSE"
+      ],
+      "textos_custodia": [],
+      "requisitos": "Preservar o texto integral da licença e os avisos ou atribuições aplicáveis.",
+      "pendencias": "",
+      "metadados": "defusedxml-0.7.1.dist-info",
+      "license_expression_local": "",
+      "license_file_local": [],
+      "record": "130916bbed82201f11b1ae7506516ae5ad37da935bfcbe2b52b277d2a0df1e9c",
+      "entradas_record": 17,
+      "tags_wheel": [
+        "py2-none-any",
+        "py3-none-any"
+      ],
+      "depends_on": [],
+      "version_venv": "0.7.1",
+      "wheel": null
+    },
+    {
+      "id": "python:fdb@2.0.4",
+      "nome": "fdb",
+      "versao": "2.0.4",
+      "indice": "fdb",
+      "origem": "https://pypi.org/project/fdb/2.0.4/",
+      "tipo": "library",
+      "payload": true,
+      "escopo": "direta no runtime",
+      "classificacao": "APROVADO COM CONDIÇÕES",
+      "spdx": null,
+      "licenca": "Licença permissiva própria FDB/KInterbasDB",
+      "textos": [
+        "python/fdb-2.0.4/licenses/LICENSE"
+      ],
+      "textos_custodia": [],
+      "requisitos": "Preservar os créditos e o aviso permissivo FDB/KInterbasDB nas cópias e documentação de apoio.",
+      "pendencias": "fbclient externo tem termos próprios.",
+      "metadados": "fdb-2.0.4.dist-info",
+      "license_expression_local": "",
+      "license_file_local": [
+        "LICENSE"
+      ],
+      "record": "db9dc8728dd90ef181f3347884acfb7622faf33a3f122a4dc5700aba0413691c",
+      "entradas_record": 17,
+      "tags_wheel": [
+        "py2-none-any",
+        "py3-none-any"
+      ],
+      "depends_on": [],
+      "version_venv": "2.0.4",
+      "wheel": {
+        "file": "fdb-2.0.4-py2.py3-none-any.whl",
+        "sha256": "f679e16bcf894dbeba5769542b29545b1967d4d802d6d3e23196629dc5b92bfa",
+        "url": "https://files.pythonhosted.org/packages/34/3b/5e456e45618862d7c3fabd7e2738c852102a2e17995e5f3749fda6f017fe/fdb-2.0.4-py2.py3-none-any.whl",
+        "verified": true,
+        "files": 15,
+        "venv": {
+          "equal": 14,
+          "different": [],
+          "absent": []
+        },
+        "payload": {
+          "equal": 14,
+          "different": [],
+          "absent": []
+        }
+      }
+    },
+    {
+      "id": "python:firebird-base@2.0.4",
+      "nome": "firebird-base",
+      "versao": "2.0.4",
+      "indice": "firebird-base",
+      "origem": "https://pypi.org/project/firebird-base/2.0.4/",
+      "tipo": "library",
+      "payload": true,
+      "escopo": "transitiva no runtime",
+      "classificacao": "APROVADO COM CONDIÇÕES",
+      "spdx": "MIT",
+      "licenca": "MIT",
+      "textos": [
+        "python/firebird-base-2.0.4/licenses/LICENSE"
+      ],
+      "textos_custodia": [],
+      "requisitos": "Preservar o texto integral da licença e os avisos ou atribuições aplicáveis.",
+      "pendencias": "",
+      "metadados": "firebird_base-2.0.4.dist-info",
+      "license_expression_local": "",
+      "license_file_local": [
+        "LICENSE"
+      ],
+      "record": "53ca3a47b332aa584f0a5c2301b50f8d551e026174203ae609c2bb9cd3850be1",
+      "entradas_record": 19,
+      "tags_wheel": [
+        "py3-none-any"
+      ],
+      "depends_on": [
+        "protobuf"
+      ],
+      "version_venv": "2.0.4",
+      "wheel": null
+    },
+    {
+      "id": "python:firebird-driver@2.1.2",
+      "nome": "firebird-driver",
+      "versao": "2.1.2",
+      "indice": "firebird-driver",
+      "origem": "https://pypi.org/project/firebird-driver/2.1.2/",
+      "tipo": "library",
+      "payload": true,
+      "escopo": "direta no runtime",
+      "classificacao": "APROVADO COM CONDIÇÕES",
+      "spdx": "MIT",
+      "licenca": "MIT",
+      "textos": [
+        "python/firebird-driver-2.1.2/licenses/LICENSE"
+      ],
+      "textos_custodia": [],
+      "requisitos": "Preservar o texto integral da licença e os avisos ou atribuições aplicáveis.",
+      "pendencias": "",
+      "metadados": "firebird_driver-2.1.2.dist-info",
+      "license_expression_local": "",
+      "license_file_local": [
+        "LICENSE"
+      ],
+      "record": "15f0a702179b77cfc4c8e4779af6de9eb432eea1eae31d249c5a6bf17afe5287",
+      "entradas_record": 14,
+      "tags_wheel": [
+        "py3-none-any"
+      ],
+      "depends_on": [
+        "firebird-base",
+        "python-dateutil"
+      ],
+      "version_venv": "2.1.2",
+      "wheel": null
+    },
+    {
+      "id": "python:flet@1.1.4",
+      "nome": "flet",
+      "versao": "1.1.4",
+      "indice": "flet",
+      "origem": "https://pypi.org/project/flet/1.1.4/",
+      "tipo": "library",
+      "payload": true,
+      "escopo": "direta no runtime / cadeia de build",
+      "classificacao": "APROVADO COM CONDIÇÕES",
+      "spdx": "Apache-2.0",
+      "licenca": "Apache-2.0",
+      "textos": [
+        "nativos/flet-1.1.4/flet-1.1.4-LICENSE.txt"
+      ],
+      "textos_custodia": [],
+      "requisitos": "Preservar Apache-2.0 e os avisos de dependências. A expressão consta do METADATA.",
+      "pendencias": "Wheel Python não contém o texto integral próprio. Acompanhar o artefato com o texto upstream confirmado.",
+      "metadados": "flet-1.1.4.dist-info",
+      "license_expression_local": "Apache-2.0",
+      "license_file_local": [],
+      "record": "20dc5c75f4c288e853c39379b50de59020cd33164ab383e31e41a3aa2e3096ee",
+      "entradas_record": 291,
+      "tags_wheel": [
+        "py3-none-any"
+      ],
+      "depends_on": [
+        "flet-cli",
+        "httpx",
+        "msgpack",
+        "oauthlib",
+        "repath"
+      ],
+      "version_venv": "1.1.4",
+      "wheel": {
+        "file": "flet-1.1.4-py3-none-any.whl",
+        "sha256": "5b561830fe4170fca52868865f4f4206a0c57340ccdc1e5424bebcff5e7beca0",
+        "url": "https://files.pythonhosted.org/packages/2c/df/2c008cbf8a2998c59c7d7e3ed4f2f8f0640ea3a9a9f0eb6a1ac57cca2e71/flet-1.1.4-py3-none-any.whl",
+        "verified": true,
+        "files": 292,
+        "venv": {
+          "equal": 291,
+          "different": [],
+          "absent": []
+        },
+        "payload": {
+          "equal": 288,
+          "different": [],
+          "absent": [
+            "flet/py.typed",
+            "flet/controls/cupertino/cupertino_icons.pyi",
+            "flet/controls/material/icons.pyi"
+          ]
+        }
+      }
+    },
+    {
+      "id": "python:flet-cli@1.1.4",
+      "nome": "flet-cli",
+      "versao": "1.1.4",
+      "indice": "flet-cli",
+      "origem": "https://pypi.org/project/flet-cli/1.1.4/",
+      "tipo": "library",
+      "payload": false,
+      "escopo": "ausente do runtime / cadeia de build",
+      "classificacao": "NÃO APLICÁVEL",
+      "spdx": "Apache-2.0",
+      "licenca": "Apache-2.0",
+      "textos": [
+        "nativos/flet-1.1.4/flet-1.1.4-LICENSE.txt"
+      ],
+      "textos_custodia": [],
+      "requisitos": "Flet CLI de compilação. A expressão Apache-2.0 consta do METADATA.",
+      "pendencias": "Sem presença no artefato Windows.",
+      "metadados": "flet_cli-1.1.4.dist-info",
+      "license_expression_local": "Apache-2.0",
+      "license_file_local": [],
+      "record": "19885339625c909ea162a629d440abf735ebb0e69d6ec44b728bc466688c3755",
+      "entradas_record": 109,
+      "tags_wheel": [
+        "py3-none-any"
+      ],
+      "depends_on": [
+        "binaryornot",
+        "chardet",
+        "cookiecutter",
+        "flet",
+        "flet-platform-assets",
+        "packaging",
+        "qrcode",
+        "rich",
+        "watchdog"
+      ],
+      "version_venv": "1.1.4",
+      "wheel": {
+        "file": "flet_cli-1.1.4-py3-none-any.whl",
+        "sha256": "546c28a6a1cdf58b37cf381e864fcf19047ac0cc1cf3b083b1af8cc967d3cbf3",
+        "url": "https://files.pythonhosted.org/packages/ee/73/6061b9d35539de3f7fb77f7a31a1539324cffe729f1b517ffccbe52fc69e/flet_cli-1.1.4-py3-none-any.whl",
+        "verified": true,
+        "files": 57,
+        "venv": {
+          "equal": 56,
+          "different": [],
+          "absent": []
+        },
+        "payload": null
+      }
+    },
+    {
+      "id": "python:flet-platform-assets@1.1.4",
+      "nome": "flet-platform-assets",
+      "versao": "1.1.4",
+      "indice": "flet-platform-assets",
+      "origem": "https://pypi.org/project/flet-platform-assets/1.1.4/",
+      "tipo": "library",
+      "payload": false,
+      "escopo": "ausente do runtime / cadeia de build",
+      "classificacao": "NÃO APLICÁVEL",
+      "spdx": "Apache-2.0",
+      "licenca": "Apache-2.0",
+      "textos": [
+        "nativos/flet-1.1.4/flet-1.1.4-LICENSE.txt"
+      ],
+      "textos_custodia": [],
+      "requisitos": "Ferramenta de preparação de assets. A expressão Apache-2.0 consta do METADATA.",
+      "pendencias": "Wheel ausente. Revisar separadamente a licença dos ativos gerados que sejam entregues.",
+      "metadados": "flet_platform_assets-1.1.4.dist-info",
+      "license_expression_local": "Apache-2.0",
+      "license_file_local": [],
+      "record": "db43378d5b63c181f43cb0feddf4f06e6047786a06d738d17186a4aa3460329b",
+      "entradas_record": 20,
+      "tags_wheel": [
+        "py3-none-any"
+      ],
+      "depends_on": [
+        "pillow",
+        "resvg-py"
+      ],
+      "version_venv": "1.1.4",
+      "wheel": {
+        "file": "flet_platform_assets-1.1.4-py3-none-any.whl",
+        "sha256": "1e530be947d2f0e870bc3bf8780afba600227bbcdc4e34eb2b0012e5fd8af688",
+        "url": "https://files.pythonhosted.org/packages/c2/f2/b97a3a183c750c3dc24bf2b596f3cde9bca0a7eb4f448294e167254d0400/flet_platform_assets-1.1.4-py3-none-any.whl",
+        "verified": true,
+        "files": 12,
+        "venv": {
+          "equal": 11,
+          "different": [],
+          "absent": []
+        },
+        "payload": null
+      }
+    },
+    {
+      "id": "python:h11@0.16.0",
+      "nome": "h11",
+      "versao": "0.16.0",
+      "indice": "h11",
+      "origem": "https://pypi.org/project/h11/0.16.0/",
+      "tipo": "library",
+      "payload": true,
+      "escopo": "transitiva no runtime / cadeia de build",
+      "classificacao": "APROVADO COM CONDIÇÕES",
+      "spdx": "MIT",
+      "licenca": "MIT",
+      "textos": [
+        "python/h11-0.16.0/licenses/LICENSE.txt"
+      ],
+      "textos_custodia": [],
+      "requisitos": "Preservar o texto integral da licença e os avisos ou atribuições aplicáveis.",
+      "pendencias": "",
+      "metadados": "h11-0.16.0.dist-info",
+      "license_expression_local": "",
+      "license_file_local": [
+        "LICENSE.txt"
+      ],
+      "record": "5a4f60650b70bb24d89c5a74f5251971a9abe50b5ef826a2b6704a6e2c070af2",
+      "entradas_record": 17,
+      "tags_wheel": [
+        "py3-none-any"
+      ],
+      "depends_on": [],
+      "version_venv": "0.16.0",
+      "wheel": null
+    },
+    {
+      "id": "python:httpcore@1.0.9",
+      "nome": "httpcore",
+      "versao": "1.0.9",
+      "indice": "httpcore",
+      "origem": "https://pypi.org/project/httpcore/1.0.9/",
+      "tipo": "library",
+      "payload": true,
+      "escopo": "transitiva no runtime / cadeia de build",
+      "classificacao": "APROVADO COM CONDIÇÕES",
+      "spdx": "BSD-3-Clause",
+      "licenca": "BSD-3-Clause",
+      "textos": [
+        "python/httpcore-1.0.9/licenses/LICENSE.md"
+      ],
+      "textos_custodia": [],
+      "requisitos": "Preservar o texto integral da licença e os avisos ou atribuições aplicáveis.",
+      "pendencias": "",
+      "metadados": "httpcore-1.0.9.dist-info",
+      "license_expression_local": "BSD-3-Clause",
+      "license_file_local": [
+        "LICENSE.md"
+      ],
+      "record": "63deb33ed95fd1f97a147c82d39f9c2a7ecf644d1e003560e91079f0c50a5f3b",
+      "entradas_record": 36,
+      "tags_wheel": [
+        "py3-none-any"
+      ],
+      "depends_on": [
+        "certifi",
+        "h11"
+      ],
+      "version_venv": "1.0.9",
+      "wheel": null
+    },
+    {
+      "id": "python:httpx@0.29.0",
+      "nome": "httpx",
+      "versao": "0.29.0",
+      "indice": "httpx",
+      "origem": "https://pypi.org/project/httpx/0.29.0/",
+      "tipo": "library",
+      "payload": true,
+      "escopo": "transitiva no runtime / cadeia de build",
+      "classificacao": "APROVADO COM CONDIÇÕES",
+      "spdx": "BSD-3-Clause",
+      "licenca": "BSD-3-Clause",
+      "textos": [
+        "python/httpx-0.29.0/licenses/LICENSE.md"
+      ],
+      "textos_custodia": [],
+      "requisitos": "Preservar o texto integral da licença e os avisos ou atribuições aplicáveis.",
+      "pendencias": "",
+      "metadados": "httpx-0.29.0.dist-info",
+      "license_expression_local": "BSD-3-Clause",
+      "license_file_local": [
+        "LICENSE.md"
+      ],
+      "record": "225585d9aab8e4cbf50de14711870f7ef5457172cef4fc17bf40ca0d3186ea88",
+      "entradas_record": 29,
+      "tags_wheel": [
+        "py3-none-any"
+      ],
+      "depends_on": [
+        "anyio",
+        "certifi",
+        "httpcore",
+        "idna"
+      ],
+      "version_venv": "0.29.0",
+      "wheel": null
+    },
+    {
+      "id": "python:ibm-db@3.4.0",
+      "nome": "ibm_db",
+      "versao": "3.4.0",
+      "indice": "ibm-db",
+      "origem": "https://pypi.org/project/ibm-db/3.4.0/",
+      "tipo": "library",
+      "payload": true,
+      "escopo": "direta no runtime",
+      "classificacao": "NÃO REDISTRIBUÍVEL",
+      "spdx": "Apache-2.0",
+      "licenca": "Apache-2.0",
+      "textos": [
+        "python/ibm-db-3.4.0/licenses/LICENSE"
+      ],
+      "textos_custodia": [
+        "python/ibm-db-3.4.0/clidriver/license/odbc_notices.rtf"
+      ],
+      "requisitos": "Apache-2.0 para o adaptador Python. O pacote Windows inclui IBM CLI sujeito a um REDIST limitado.",
+      "pendencias": "A cópia integral contém binários sem previsão na lista IBM. Obter autorização ou preparar alternativa após decisão do titular.",
+      "metadados": "ibm_db-3.4.0.dist-info",
+      "license_expression_local": "",
+      "license_file_local": [
+        "LICENSE"
+      ],
+      "record": "c82c20ca4b24ea2b65ba7f53374b1c5c30376e02af65bb67830252a812a276e8",
+      "entradas_record": 379,
+      "tags_wheel": [
+        "cp314-cp314-win_amd64"
+      ],
+      "depends_on": [],
+      "version_venv": "3.4.0",
+      "wheel": {
+        "file": "ibm_db-3.4.0-cp314-cp314-win_amd64.whl",
+        "sha256": "79c377a2d943f9ded2dcec5eece5a64a3c08a225a303819b051cf389046d42aa",
+        "url": "https://files.pythonhosted.org/packages/c4/7e/aa91ee8b16ca962b12cc82e9b787c6f33c74625b77bc25ffba0169ceed54/ibm_db-3.4.0-cp314-cp314-win_amd64.whl",
+        "verified": true,
+        "files": 390,
+        "venv": {
+          "equal": 389,
+          "different": [],
+          "absent": []
+        },
+        "payload": {
+          "equal": 376,
+          "different": [],
+          "absent": [
+            "clidriver/db2/db2diag.log",
+            "clidriver/include/sql.h",
+            "clidriver/include/sqlca.h",
+            "clidriver/include/sqlcli.h",
+            "clidriver/include/sqlcli1.h",
+            "clidriver/include/sqlda.h",
+            "clidriver/include/sqlenv.h",
+            "clidriver/include/sqlext.h",
+            "clidriver/include/sqlstate.h",
+            "clidriver/include/sqlsystm.h",
+            "clidriver/include/sqltypes.h",
+            "clidriver/include/sqlucode.h",
+            "clidriver/include/sqlunx.h"
+          ]
+        }
+      }
+    },
+    {
+      "id": "python:idna@3.21",
+      "nome": "idna",
+      "versao": "3.21",
+      "indice": "idna",
+      "origem": "https://pypi.org/project/idna/3.21/",
+      "tipo": "library",
+      "payload": true,
+      "escopo": "transitiva no runtime / cadeia de build",
+      "classificacao": "APROVADO COM CONDIÇÕES",
+      "spdx": "BSD-3-Clause",
+      "licenca": "BSD-3-Clause",
+      "textos": [
+        "python/idna-3.21/licenses/LICENSE.md"
+      ],
+      "textos_custodia": [],
+      "requisitos": "Preservar o texto integral da licença e os avisos ou atribuições aplicáveis.",
+      "pendencias": "",
+      "metadados": "idna-3.21.dist-info",
+      "license_expression_local": "BSD-3-Clause",
+      "license_file_local": [
+        "LICENSE.md"
+      ],
+      "record": "4e63f420952b6ab6389a098e7a638946d5a8cdc8c2d941ebfba84f1c1abe9258",
+      "entradas_record": 16,
+      "tags_wheel": [
+        "py3-none-any"
+      ],
+      "depends_on": [],
+      "version_venv": "3.21",
+      "wheel": null
+    },
+    {
+      "id": "python:invoke@3.0.3",
+      "nome": "invoke",
+      "versao": "3.0.3",
+      "indice": "invoke",
+      "origem": "https://pypi.org/project/invoke/3.0.3/",
+      "tipo": "library",
+      "payload": true,
+      "escopo": "transitiva no runtime",
+      "classificacao": "APROVADO COM CONDIÇÕES",
+      "spdx": "BSD-2-Clause",
+      "licenca": "BSD-2-Clause",
+      "textos": [
+        "python/invoke-3.0.3/licenses/LICENSE"
+      ],
+      "textos_custodia": [],
+      "requisitos": "Preservar o texto integral da licença e os avisos ou atribuições aplicáveis.",
+      "pendencias": "",
+      "metadados": "invoke-3.0.3.dist-info",
+      "license_expression_local": "BSD-2-Clause",
+      "license_file_local": [
+        "LICENSE"
+      ],
+      "record": "a855519d5375aeac07c26f3ea922604e0a7a1d19c4d56af5d76962a356b5c296",
+      "entradas_record": 57,
+      "tags_wheel": [
+        "py3-none-any"
+      ],
+      "depends_on": [],
+      "version_venv": "3.0.3",
+      "wheel": null
+    },
+    {
+      "id": "python:jaraco-classes@3.4.0",
+      "nome": "jaraco.classes",
+      "versao": "3.4.0",
+      "indice": "jaraco-classes",
+      "origem": "https://pypi.org/project/jaraco-classes/3.4.0/",
+      "tipo": "library",
+      "payload": true,
+      "escopo": "transitiva no runtime",
+      "classificacao": "APROVADO COM CONDIÇÕES",
+      "spdx": "MIT",
+      "licenca": "MIT",
+      "textos": [
+        "python/jaraco-classes-3.4.0/LICENSE"
+      ],
+      "textos_custodia": [],
+      "requisitos": "Preservar o texto integral da licença e os avisos ou atribuições aplicáveis.",
+      "pendencias": "",
+      "metadados": "jaraco.classes-3.4.0.dist-info",
+      "license_expression_local": "",
+      "license_file_local": [
+        "LICENSE"
+      ],
+      "record": "1df182768c9b839f4b8b651acb0ba6654843a8f16a096febe46ca067cbde8e86",
+      "entradas_record": 10,
+      "tags_wheel": [
+        "py3-none-any"
+      ],
+      "depends_on": [
+        "more-itertools"
+      ],
+      "version_venv": "3.4.0",
+      "wheel": null
+    },
+    {
+      "id": "python:jaraco-context@6.1.2",
+      "nome": "jaraco.context",
+      "versao": "6.1.2",
+      "indice": "jaraco-context",
+      "origem": "https://pypi.org/project/jaraco-context/6.1.2/",
+      "tipo": "library",
+      "payload": true,
+      "escopo": "transitiva no runtime",
+      "classificacao": "APROVADO COM CONDIÇÕES",
+      "spdx": "MIT",
+      "licenca": "MIT",
+      "textos": [
+        "python/jaraco-context-6.1.2/licenses/LICENSE"
+      ],
+      "textos_custodia": [],
+      "requisitos": "Preservar o texto integral da licença e os avisos ou atribuições aplicáveis.",
+      "pendencias": "",
+      "metadados": "jaraco_context-6.1.2.dist-info",
+      "license_expression_local": "MIT",
+      "license_file_local": [
+        "LICENSE"
+      ],
+      "record": "d524f698f82d956368dfbdf894c43b9ebed4647bf0e35366fc96829533c33673",
+      "entradas_record": 7,
+      "tags_wheel": [
+        "py3-none-any"
+      ],
+      "depends_on": [],
+      "version_venv": "6.1.2",
+      "wheel": null
+    },
+    {
+      "id": "python:jaraco-functools@4.6.0",
+      "nome": "jaraco.functools",
+      "versao": "4.6.0",
+      "indice": "jaraco-functools",
+      "origem": "https://pypi.org/project/jaraco-functools/4.6.0/",
+      "tipo": "library",
+      "payload": true,
+      "escopo": "transitiva no runtime",
+      "classificacao": "APROVADO COM CONDIÇÕES",
+      "spdx": "MIT",
+      "licenca": "MIT",
+      "textos": [
+        "python/jaraco-functools-4.6.0/licenses/LICENSE"
+      ],
+      "textos_custodia": [],
+      "requisitos": "Preservar o texto integral da licença e os avisos ou atribuições aplicáveis.",
+      "pendencias": "",
+      "metadados": "jaraco_functools-4.6.0.dist-info",
+      "license_expression_local": "MIT",
+      "license_file_local": [
+        "LICENSE"
+      ],
+      "record": "31845b90d20eb5144e445a40502418b40fd43fdddf98185b63cee597d6ff06fe",
+      "entradas_record": 9,
+      "tags_wheel": [
+        "py3-none-any"
+      ],
+      "depends_on": [
+        "more-itertools"
+      ],
+      "version_venv": "4.6.0",
+      "wheel": null
+    },
+    {
+      "id": "python:jinja2@3.1.6",
+      "nome": "Jinja2",
+      "versao": "3.1.6",
+      "indice": "jinja2",
+      "origem": "https://pypi.org/project/jinja2/3.1.6/",
+      "tipo": "library",
+      "payload": false,
+      "escopo": "ausente do runtime / cadeia de build",
+      "classificacao": "NÃO APLICÁVEL",
+      "spdx": "BSD-3-Clause",
+      "licenca": "BSD-3-Clause",
+      "textos": [
+        "python/jinja2-3.1.6/licenses/LICENSE.txt"
+      ],
+      "textos_custodia": [],
+      "requisitos": "Preservar o texto integral da licença e os avisos ou atribuições aplicáveis.",
+      "pendencias": "",
+      "metadados": "jinja2-3.1.6.dist-info",
+      "license_expression_local": "",
+      "license_file_local": [
+        "LICENSE.txt"
+      ],
+      "record": "4ddffbd80fa3bc35f998f1f6b304de059fd9feaa7df1c3e7fbd25d021f0e2b6d",
+      "entradas_record": 57,
+      "tags_wheel": [
+        "py3-none-any"
+      ],
+      "depends_on": [
+        "markupsafe"
+      ],
+      "version_venv": "3.1.6",
+      "wheel": null
+    },
+    {
+      "id": "python:keyring@25.7.0",
+      "nome": "keyring",
+      "versao": "25.7.0",
+      "indice": "keyring",
+      "origem": "https://pypi.org/project/keyring/25.7.0/",
+      "tipo": "library",
+      "payload": true,
+      "escopo": "direta no runtime",
+      "classificacao": "APROVADO COM CONDIÇÕES",
+      "spdx": "MIT",
+      "licenca": "MIT",
+      "textos": [
+        "python/keyring-25.7.0/licenses/LICENSE"
+      ],
+      "textos_custodia": [],
+      "requisitos": "Preservar o texto integral da licença e os avisos ou atribuições aplicáveis.",
+      "pendencias": "",
+      "metadados": "keyring-25.7.0.dist-info",
+      "license_expression_local": "MIT",
+      "license_file_local": [
+        "LICENSE"
+      ],
+      "record": "15dd595c7214581faac32d992834c8b9ff8bcb3e13ba8cff244409fa30e34b4a",
+      "entradas_record": 38,
+      "tags_wheel": [
+        "py3-none-any"
+      ],
+      "depends_on": [
+        "jaraco-classes",
+        "jaraco-context",
+        "jaraco-functools",
+        "pywin32-ctypes"
+      ],
+      "version_venv": "25.7.0",
+      "wheel": null
+    },
+    {
+      "id": "python:markdown-it-py@4.3.0",
+      "nome": "markdown-it-py",
+      "versao": "4.3.0",
+      "indice": "markdown-it-py",
+      "origem": "https://pypi.org/project/markdown-it-py/4.3.0/",
+      "tipo": "library",
+      "payload": false,
+      "escopo": "ausente do runtime / cadeia de build",
+      "classificacao": "NÃO APLICÁVEL",
+      "spdx": "MIT",
+      "licenca": "MIT",
+      "textos": [
+        "python/markdown-it-py-4.3.0/licenses/LICENSE",
+        "python/markdown-it-py-4.3.0/licenses/LICENSE.markdown-it"
+      ],
+      "textos_custodia": [],
+      "requisitos": "Preservar o texto integral da licença e os avisos ou atribuições aplicáveis.",
+      "pendencias": "",
+      "metadados": "markdown_it_py-4.3.0.dist-info",
+      "license_expression_local": "",
+      "license_file_local": [
+        "LICENSE",
+        "LICENSE.markdown-it"
+      ],
+      "record": "1d2bf6766097eccf726e118aac208438982a2358af2d317df3e4de80d5a44283",
+      "entradas_record": 141,
+      "tags_wheel": [
+        "py3-none-any"
+      ],
+      "depends_on": [
+        "mdurl"
+      ],
+      "version_venv": "4.3.0",
+      "wheel": null
+    },
+    {
+      "id": "python:markupsafe@3.0.4",
+      "nome": "MarkupSafe",
+      "versao": "3.0.4",
+      "indice": "markupsafe",
+      "origem": "https://pypi.org/project/markupsafe/3.0.4/",
+      "tipo": "library",
+      "payload": false,
+      "escopo": "ausente do runtime / cadeia de build",
+      "classificacao": "NÃO APLICÁVEL",
+      "spdx": "BSD-3-Clause",
+      "licenca": "BSD-3-Clause",
+      "textos": [
+        "python/markupsafe-3.0.4/licenses/LICENSE.txt"
+      ],
+      "textos_custodia": [],
+      "requisitos": "Preservar o texto integral da licença e os avisos ou atribuições aplicáveis.",
+      "pendencias": "",
+      "metadados": "markupsafe-3.0.4.dist-info",
+      "license_expression_local": "BSD-3-Clause",
+      "license_file_local": [
+        "LICENSE.txt"
+      ],
+      "record": "a70fe4aa60f9e3aad4dd25a9ab0b447212cd90bf0c48af898523f8743b4061fa",
+      "entradas_record": 14,
+      "tags_wheel": [
+        "cp314-cp314-win_amd64"
+      ],
+      "depends_on": [],
+      "version_venv": "3.0.4",
+      "wheel": null
+    },
+    {
+      "id": "python:mdurl@0.1.2",
+      "nome": "mdurl",
+      "versao": "0.1.2",
+      "indice": "mdurl",
+      "origem": "https://pypi.org/project/mdurl/0.1.2/",
+      "tipo": "library",
+      "payload": false,
+      "escopo": "ausente do runtime / cadeia de build",
+      "classificacao": "NÃO APLICÁVEL",
+      "spdx": "MIT",
+      "licenca": "MIT",
+      "textos": [
+        "python/mdurl-0.1.2/LICENSE"
+      ],
+      "textos_custodia": [],
+      "requisitos": "Preservar o texto integral da licença e os avisos ou atribuições aplicáveis.",
+      "pendencias": "",
+      "metadados": "mdurl-0.1.2.dist-info",
+      "license_expression_local": "",
+      "license_file_local": [],
+      "record": "98f0175d7806e89ad6822f74336acb491f06d128fbb1748188892a561f19de70",
+      "entradas_record": 18,
+      "tags_wheel": [
+        "py3-none-any"
+      ],
+      "depends_on": [],
+      "version_venv": "0.1.2",
+      "wheel": null
+    },
+    {
+      "id": "python:more-itertools@11.2.1",
+      "nome": "more-itertools",
+      "versao": "11.2.1",
+      "indice": "more-itertools",
+      "origem": "https://pypi.org/project/more-itertools/11.2.1/",
+      "tipo": "library",
+      "payload": true,
+      "escopo": "transitiva no runtime",
+      "classificacao": "APROVADO COM CONDIÇÕES",
+      "spdx": "MIT",
+      "licenca": "MIT",
+      "textos": [
+        "python/more-itertools-11.2.1/licenses/LICENSE"
+      ],
+      "textos_custodia": [],
+      "requisitos": "Preservar o texto integral da licença e os avisos ou atribuições aplicáveis.",
+      "pendencias": "",
+      "metadados": "more_itertools-11.2.1.dist-info",
+      "license_expression_local": "MIT",
+      "license_file_local": [
+        "LICENSE"
+      ],
+      "record": "953b6b83f0208f4d8919704f5a5f77fad3f56e4f7d0d09a9e60067db26f02bd3",
+      "entradas_record": 8,
+      "tags_wheel": [
+        "py3-none-any"
+      ],
+      "depends_on": [],
+      "version_venv": "11.2.1",
+      "wheel": null
+    },
+    {
+      "id": "python:msal@1.39.0",
+      "nome": "msal",
+      "versao": "1.39.0",
+      "indice": "msal",
+      "origem": "https://pypi.org/project/msal/1.39.0/",
+      "tipo": "library",
+      "payload": true,
+      "escopo": "transitiva no runtime",
+      "classificacao": "APROVADO COM CONDIÇÕES",
+      "spdx": "MIT",
+      "licenca": "MIT",
+      "textos": [
+        "python/msal-1.39.0/LICENSE"
+      ],
+      "textos_custodia": [],
+      "requisitos": "Preservar o texto integral da licença e os avisos ou atribuições aplicáveis.",
+      "pendencias": "",
+      "metadados": "msal-1.39.0.dist-info",
+      "license_expression_local": "",
+      "license_file_local": [
+        "LICENSE"
+      ],
+      "record": "6398d15284f3c0967169d9ecfe68b3f4a0c6d03dacadf2dd5babde185b2a8ece",
+      "entradas_record": 30,
+      "tags_wheel": [
+        "py3-none-any"
+      ],
+      "depends_on": [
+        "cryptography",
+        "pyjwt",
+        "requests"
+      ],
+      "version_venv": "1.39.0",
+      "wheel": null
+    },
+    {
+      "id": "python:msal-extensions@1.3.1",
+      "nome": "msal-extensions",
+      "versao": "1.3.1",
+      "indice": "msal-extensions",
+      "origem": "https://pypi.org/project/msal-extensions/1.3.1/",
+      "tipo": "library",
+      "payload": true,
+      "escopo": "transitiva no runtime",
+      "classificacao": "APROVADO COM CONDIÇÕES",
+      "spdx": "MIT",
+      "licenca": "MIT",
+      "textos": [
+        "python/msal-extensions-1.3.1/LICENSE"
+      ],
+      "textos_custodia": [],
+      "requisitos": "Preservar o texto integral da licença e os avisos ou atribuições aplicáveis.",
+      "pendencias": "",
+      "metadados": "msal_extensions-1.3.1.dist-info",
+      "license_expression_local": "",
+      "license_file_local": [
+        "LICENSE"
+      ],
+      "record": "eec75f5fc4db46cda62b85ade150856b57aaa6924b4faf2d8863bfebe17ef2cc",
+      "entradas_record": 14,
+      "tags_wheel": [
+        "py3-none-any"
+      ],
+      "depends_on": [
+        "msal"
+      ],
+      "version_venv": "1.3.1",
+      "wheel": null
+    },
+    {
+      "id": "python:msgpack@1.2.4",
+      "nome": "msgpack",
+      "versao": "1.2.4",
+      "indice": "msgpack",
+      "origem": "https://pypi.org/project/msgpack/1.2.4/",
+      "tipo": "library",
+      "payload": true,
+      "escopo": "transitiva no runtime / cadeia de build",
+      "classificacao": "APROVADO COM CONDIÇÕES",
+      "spdx": "Apache-2.0",
+      "licenca": "Apache-2.0",
+      "textos": [
+        "python/msgpack-1.2.4/licenses/COPYING"
+      ],
+      "textos_custodia": [],
+      "requisitos": "Preservar o texto integral da licença e os avisos ou atribuições aplicáveis.",
+      "pendencias": "",
+      "metadados": "msgpack-1.2.4.dist-info",
+      "license_expression_local": "Apache-2.0",
+      "license_file_local": [
+        "COPYING"
+      ],
+      "record": "55c3654fd55346e603f1c914749a2eab9d3960a5385b10c035ace0965245f76b",
+      "entradas_record": 11,
+      "tags_wheel": [
+        "cp314-cp314-win_amd64"
+      ],
+      "depends_on": [],
+      "version_venv": "1.2.4",
+      "wheel": null
+    },
+    {
+      "id": "python:mssql-python@1.19.0",
+      "nome": "mssql-python",
+      "versao": "1.19.0",
+      "indice": "mssql-python",
+      "origem": "https://pypi.org/project/mssql-python/1.19.0/",
+      "tipo": "library",
+      "payload": true,
+      "escopo": "direta no runtime",
+      "classificacao": "INDETERMINADO",
+      "spdx": "MIT",
+      "licenca": "MIT",
+      "textos": [
+        "python/mssql-python-1.19.0/licenses/LICENSE"
+      ],
+      "textos_custodia": [],
+      "requisitos": "MIT para o adaptador e sua extensão própria. O wheel inclui CRT vinculado a termos Microsoft.",
+      "pendencias": "A aprovação do conjunto depende do CRT e dos pacotes acompanhantes.",
+      "metadados": "mssql_python-1.19.0.dist-info",
+      "license_expression_local": "",
+      "license_file_local": [
+        "LICENSE"
+      ],
+      "record": "4b9239967ac1eb339c879ae59308edd562245196779024ad961d33598b8e9b8c",
+      "entradas_record": 60,
+      "tags_wheel": [
+        "cp314-cp314-win_amd64"
+      ],
+      "depends_on": [
+        "azure-identity",
+        "mssql-python-odbc",
+        "mssql-python-rs"
+      ],
+      "version_venv": "1.19.0",
+      "wheel": {
+        "file": "mssql_python-1.19.0-cp314-cp314-win_amd64.whl",
+        "sha256": "63fa9432ee8c0bf039f6cff3d2a3ff083d75513561cb16eec51e950e64ec7761",
+        "url": "https://files.pythonhosted.org/packages/82/4e/797b9688f6fa234ad3ac823a2e9c131f61c0d7cede0ac02b9784a6a919ab/mssql_python-1.19.0-cp314-cp314-win_amd64.whl",
+        "verified": true,
+        "files": 62,
+        "venv": {
+          "equal": 61,
+          "different": [],
+          "absent": []
+        },
+        "payload": {
+          "equal": 57,
+          "different": [],
+          "absent": [
+            "mssql_python/_ddbc_types.pyi",
+            "mssql_python/_pycore_types.pyi",
+            "mssql_python/mssql_python.pyi",
+            "mssql_python/py.typed"
+          ]
+        }
+      }
+    },
+    {
+      "id": "python:mssql-python-odbc@18.6.2.2",
+      "nome": "mssql-python-odbc",
+      "versao": "18.6.2.2",
+      "indice": "mssql-python-odbc",
+      "origem": "https://pypi.org/project/mssql-python-odbc/18.6.2.2/",
+      "tipo": "library",
+      "payload": true,
+      "escopo": "transitiva no runtime",
+      "classificacao": "INDETERMINADO",
+      "spdx": null,
+      "licenca": "Termos proprietários Microsoft ODBC e Visual Studio",
+      "textos": [],
+      "textos_custodia": [
+        "python/mssql-python-odbc-18.6.2.2/licenses/mssql_python_odbc/licenses/MICROSOFT_ODBC_DRIVER_FOR_SQL_SERVER_LICENSE.txt",
+        "python/mssql-python-odbc-18.6.2.2/licenses/mssql_python_odbc/licenses/MICROSOFT_VISUAL_STUDIO_LICENSE.txt",
+        "python/mssql-python-odbc-18.6.2.2/mssql_python_odbc/libs/windows/x64/MICROSOFT_ODBC_DRIVER_FOR_SQL_SERVER_LICENSE.txt",
+        "python/mssql-python-odbc-18.6.2.2/mssql_python_odbc/libs/windows/x64/MICROSOFT_VISUAL_STUDIO_LICENSE.txt",
+        "python/mssql-python-odbc-18.6.2.2/mssql_python_odbc/libs/windows/x64/vcredist/MICROSOFT_VISUAL_STUDIO_LICENSE.txt"
+      ],
+      "requisitos": "EULA ODBC e termos Microsoft separados. O REDIST oficial autoriza o pacote ODBC integral sob as condições da EULA.",
+      "pendencias": "O artefato copia DLLs avulsas do wheel. Confirmar esse formato e a cobertura de mssql-auth e CRT.",
+      "metadados": "mssql_python_odbc-18.6.2.2.dist-info",
+      "license_expression_local": "",
+      "license_file_local": [
+        "mssql_python_odbc/licenses/MICROSOFT_ODBC_DRIVER_FOR_SQL_SERVER_LICENSE.txt",
+        "mssql_python_odbc/licenses/MICROSOFT_VISUAL_STUDIO_LICENSE.txt"
+      ],
+      "record": "db07d3c0dbb0367c0bf9e72392bcf3064ee4c0ba6bc52a0f6ddb77681e6bb33c",
+      "entradas_record": 17,
+      "tags_wheel": [
+        "py3-none-win_amd64"
+      ],
+      "depends_on": [],
+      "version_venv": "18.6.2.2",
+      "wheel": {
+        "file": "mssql_python_odbc-18.6.2.2-py3-none-win_amd64.whl",
+        "sha256": "dd4926c85ae3eee4bf630758b9500581951acf3481f7a15d6d28ee529763fe99",
+        "url": "https://files.pythonhosted.org/packages/5b/4b/8f40d34423d4808f76dd731e6e11bac6f5366b570ef1775ffbf777217c8b/mssql_python_odbc-18.6.2.2-py3-none-win_amd64.whl",
+        "verified": true,
+        "files": 16,
+        "venv": {
+          "equal": 15,
+          "different": [],
+          "absent": []
+        },
+        "payload": {
+          "equal": 15,
+          "different": [],
+          "absent": []
+        }
+      }
+    },
+    {
+      "id": "python:mssql-python-rs@0.5.0",
+      "nome": "mssql-python-rs",
+      "versao": "0.5.0",
+      "indice": "mssql-python-rs",
+      "origem": "https://pypi.org/project/mssql-python-rs/0.5.0/",
+      "tipo": "library",
+      "payload": true,
+      "escopo": "transitiva no runtime",
+      "classificacao": "INDETERMINADO",
+      "spdx": "MIT",
+      "licenca": "MIT",
+      "textos": [
+        "nativos/mssql-python-rs-0.5.0/mssql-rs-ref-650bae6080787075030152c5986af48c0e8627be-LICENSE"
+      ],
+      "textos_custodia": [],
+      "requisitos": "O mantenedor identifica o código próprio como MIT. O wheel inclui extensão e provider Rust.",
+      "pendencias": "O wheel não traz texto MIT nem inventário de crates/avisos para o build fechado. Completar proveniência e textos antes de redistribuir.",
+      "metadados": "mssql_python_rs-0.5.0.dist-info",
+      "license_expression_local": "",
+      "license_file_local": [],
+      "record": "da53cfb8a0b3e956c120b6de356f4c59f04c3209e773e6df6026f00849418917",
+      "entradas_record": 8,
+      "tags_wheel": [
+        "cp310-abi3-win_amd64"
+      ],
+      "depends_on": [],
+      "version_venv": "0.5.0",
+      "wheel": {
+        "file": "mssql_python_rs-0.5.0-cp310-abi3-win_amd64.whl",
+        "sha256": "d9d1a7b1e3496edce97275cf5a6b821ef107c1fa65c746889ff15487b9c91727",
+        "url": "https://files.pythonhosted.org/packages/54/fb/cff60f6d816d754c8ea3f9acac95e053697c12c93a37b5434f9160da1ee7/mssql_python_rs-0.5.0-cp310-abi3-win_amd64.whl",
+        "verified": true,
+        "files": 7,
+        "venv": {
+          "equal": 6,
+          "different": [],
+          "absent": []
+        },
+        "payload": {
+          "equal": 6,
+          "different": [],
+          "absent": []
+        }
+      }
+    },
+    {
+      "id": "python:oauthlib@4.0.1",
+      "nome": "oauthlib",
+      "versao": "4.0.1",
+      "indice": "oauthlib",
+      "origem": "https://pypi.org/project/oauthlib/4.0.1/",
+      "tipo": "library",
+      "payload": true,
+      "escopo": "transitiva no runtime / cadeia de build",
+      "classificacao": "APROVADO COM CONDIÇÕES",
+      "spdx": "BSD-3-Clause",
+      "licenca": "BSD-3-Clause",
+      "textos": [
+        "python/oauthlib-4.0.1/licenses/LICENSE"
+      ],
+      "textos_custodia": [],
+      "requisitos": "Preservar o texto integral da licença e os avisos ou atribuições aplicáveis.",
+      "pendencias": "",
+      "metadados": "oauthlib-4.0.1.dist-info",
+      "license_expression_local": "",
+      "license_file_local": [
+        "LICENSE"
+      ],
+      "record": "9e3601c72cab5e16d9545b846ee25250f3d4f2afb86b56139c8a40e1ec30131a",
+      "entradas_record": 81,
+      "tags_wheel": [
+        "py3-none-any"
+      ],
+      "depends_on": [],
+      "version_venv": "4.0.1",
+      "wheel": null
+    },
+    {
+      "id": "python:odfpy@1.4.1",
+      "nome": "odfpy",
+      "versao": "1.4.1",
+      "indice": "odfpy",
+      "origem": "https://pypi.org/project/odfpy/1.4.1/",
+      "tipo": "library",
+      "payload": true,
+      "escopo": "direta no runtime",
+      "classificacao": "APROVADO COM CONDIÇÕES",
+      "spdx": "Apache-2.0 OR GPL-2.0-or-later",
+      "licenca": "Apache-2.0 OR GPL-2.0-or-later",
+      "textos": [
+        "python/odfpy-1.4.1/fonte/APACHE-LICENSE-2.0.txt",
+        "python/odfpy-1.4.1/fonte/GPL-LICENSE-2.txt"
+      ],
+      "textos_custodia": [],
+      "requisitos": "O README da fonte oferece GPL-2.0-or-later ou Apache-2.0. A trilha proposta usa Apache-2.0 para o código, com avisos OASIS próprios dos schemas.",
+      "pendencias": "O payload não trouxe os textos. Integrar os originais e verificar os avisos dos elementos derivados dos schemas.",
+      "metadados": "odfpy-1.4.1.dist-info",
+      "license_expression_local": "",
+      "license_file_local": [],
+      "record": "459a20308c51a283c6c094a3b019914dfde9e360c8f466e11a7dc99ec4c2496a",
+      "entradas_record": 40,
+      "tags_wheel": [
+        "py2-none-any",
+        "py3-none-any"
+      ],
+      "depends_on": [
+        "defusedxml"
+      ],
+      "version_venv": "1.4.1",
+      "wheel": null
+    },
+    {
+      "id": "python:oracledb@3.4.2",
+      "nome": "oracledb",
+      "versao": "3.4.2",
+      "indice": "oracledb",
+      "origem": "https://pypi.org/project/oracledb/3.4.2/",
+      "tipo": "library",
+      "payload": true,
+      "escopo": "direta no runtime",
+      "classificacao": "APROVADO COM CONDIÇÕES",
+      "spdx": "UPL-1.0 OR Apache-2.0",
+      "licenca": "UPL-1.0 OR Apache-2.0",
+      "textos": [
+        "python/oracledb-3.4.2/licenses/LICENSE.txt",
+        "python/oracledb-3.4.2/licenses/NOTICE.txt"
+      ],
+      "textos_custodia": [],
+      "requisitos": "Oracle Python driver UPL-1.0 ou Apache-2.0. Manter LICENSE e NOTICE, inclusive avisos de código incorporado.",
+      "pendencias": "Oracle Instant Client é externo e sujeito a contrato próprio.",
+      "metadados": "oracledb-3.4.2.dist-info",
+      "license_expression_local": "UPL-1.0 OR Apache-2.0",
+      "license_file_local": [
+        "LICENSE.txt",
+        "THIRD_PARTY_LICENSES.txt",
+        "NOTICE.txt"
+      ],
+      "record": "7100a59d8f70d17a8067150ba03765e2de106ef1bec3b3354c575742f8f94cfc",
+      "entradas_record": 47,
+      "tags_wheel": [
+        "cp314-cp314-win_amd64"
+      ],
+      "depends_on": [
+        "cryptography",
+        "typing-extensions"
+      ],
+      "version_venv": "3.4.2",
+      "wheel": {
+        "file": "oracledb-3.4.2-cp314-cp314-win_amd64.whl",
+        "sha256": "5d7befb014174c5ae11c3a08f5ed6668a25ab2335d8e7104dca70d54d54a5b3a",
+        "url": "https://files.pythonhosted.org/packages/48/22/a37354f19786774e5e4041338043b516db060aacfdfcd5aca8bb92c2539a/oracledb-3.4.2-cp314-cp314-win_amd64.whl",
+        "verified": true,
+        "files": 46,
+        "venv": {
+          "equal": 45,
+          "different": [],
+          "absent": []
+        },
+        "payload": {
+          "equal": 44,
+          "different": [],
+          "absent": [
+            "oracledb/py.typed"
+          ]
+        }
+      }
+    },
+    {
+      "id": "python:packaging@26.4",
+      "nome": "packaging",
+      "versao": "26.4",
+      "indice": "packaging",
+      "origem": "https://pypi.org/project/packaging/26.4/",
+      "tipo": "library",
+      "payload": true,
+      "escopo": "direta no runtime / cadeia de build",
+      "classificacao": "APROVADO COM CONDIÇÕES",
+      "spdx": "Apache-2.0 OR BSD-2-Clause",
+      "licenca": "Apache-2.0 OR BSD-2-Clause",
+      "textos": [
+        "python/packaging-26.4/licenses/LICENSE",
+        "python/packaging-26.4/licenses/LICENSE.APACHE",
+        "python/packaging-26.4/licenses/LICENSE.BSD"
+      ],
+      "textos_custodia": [],
+      "requisitos": "Preservar o texto integral da licença e os avisos ou atribuições aplicáveis.",
+      "pendencias": "",
+      "metadados": "packaging-26.4.dist-info",
+      "license_expression_local": "Apache-2.0 OR BSD-2-Clause",
+      "license_file_local": [
+        "LICENSE",
+        "LICENSE.APACHE",
+        "LICENSE.BSD"
+      ],
+      "record": "968f3280bf5ddbff1c5ef28a6912a2823af541501744df2446f14fe2e29f501d",
+      "entradas_record": 30,
+      "tags_wheel": [
+        "py3-none-any"
+      ],
+      "depends_on": [],
+      "version_venv": "26.4",
+      "wheel": null
+    },
+    {
+      "id": "python:paramiko@4.0.0",
+      "nome": "paramiko",
+      "versao": "4.0.0",
+      "indice": "paramiko",
+      "origem": "https://pypi.org/project/paramiko/4.0.0/",
+      "tipo": "library",
+      "payload": true,
+      "escopo": "direta no runtime",
+      "classificacao": "APROVADO COM CONDIÇÕES",
+      "spdx": "LGPL-2.1-or-later",
+      "licenca": "LGPL-2.1-or-later",
+      "textos": [
+        "python/paramiko-4.0.0/licenses/LICENSE"
+      ],
+      "textos_custodia": [],
+      "requisitos": "Cabeçalhos do código confirmam LGPL-2.1-or-later. Disponibilizar fonte correspondente e permitir substituição e depuração das modificações da biblioteca.",
+      "pendencias": "Verificar a substituição para a release final e publicar a rota da fonte.",
+      "metadados": "paramiko-4.0.0.dist-info",
+      "license_expression_local": "LGPL-2.1",
+      "license_file_local": [
+        "LICENSE"
+      ],
+      "record": "15fec0590e35fc491f5d07fecaf06df782591e458255f35737a86025dc06a25a",
+      "entradas_record": 51,
+      "tags_wheel": [
+        "py3-none-any"
+      ],
+      "depends_on": [
+        "bcrypt",
+        "cryptography",
+        "invoke",
+        "pynacl"
+      ],
+      "version_venv": "4.0.0",
+      "wheel": {
+        "file": "paramiko-4.0.0-py3-none-any.whl",
+        "sha256": "0e20e00ac666503bf0b4eda3b6d833465a2b7aff2e2b3d79a8bba5ef144ee3b9",
+        "url": "https://files.pythonhosted.org/packages/a9/90/a744336f5af32c433bd09af7854599682a383b37cfd78f7de263de6ad6cb/paramiko-4.0.0-py3-none-any.whl",
+        "verified": true,
+        "files": 49,
+        "venv": {
+          "equal": 48,
+          "different": [],
+          "absent": []
+        },
+        "payload": {
+          "equal": 48,
+          "different": [],
+          "absent": []
+        }
+      }
+    },
+    {
+      "id": "python:pefile@2024.8.26",
+      "nome": "pefile",
+      "versao": "2024.8.26",
+      "indice": "pefile",
+      "origem": "https://pypi.org/project/pefile/2024.8.26/",
+      "tipo": "library",
+      "payload": true,
+      "escopo": "direta no runtime",
+      "classificacao": "APROVADO COM CONDIÇÕES",
+      "spdx": "MIT",
+      "licenca": "MIT",
+      "textos": [
+        "python/pefile-2024.8.26/LICENSE"
+      ],
+      "textos_custodia": [],
+      "requisitos": "Preservar o texto integral da licença e os avisos ou atribuições aplicáveis.",
+      "pendencias": "",
+      "metadados": "pefile-2024.8.26.dist-info",
+      "license_expression_local": "",
+      "license_file_local": [
+        "LICENSE"
+      ],
+      "record": "135ebbb8af1e78414395ce141b7221ee9ded99c61aea6dab65ea8b5d951764ba",
+      "entradas_record": 13,
+      "tags_wheel": [
+        "py3-none-any"
+      ],
+      "depends_on": [],
+      "version_venv": "2024.8.26",
+      "wheel": null
+    },
+    {
+      "id": "python:pillow@13.0.0",
+      "nome": "pillow",
+      "versao": "13.0.0",
+      "indice": "pillow",
+      "origem": "https://pypi.org/project/pillow/13.0.0/",
+      "tipo": "library",
+      "payload": false,
+      "escopo": "ausente do runtime / cadeia de build",
+      "classificacao": "NÃO APLICÁVEL",
+      "spdx": "MIT-CMU",
+      "licenca": "MIT-CMU",
+      "textos": [
+        "python/pillow-13.0.0/licenses/LICENSE"
+      ],
+      "textos_custodia": [],
+      "requisitos": "MIT-CMU para Pillow, com termos próprios para bibliotecas de formato/em imagem.",
+      "pendencias": "Ferramenta de ativos no ambiente. Wheel ausente do payload.",
+      "metadados": "pillow-13.0.0.dist-info",
+      "license_expression_local": "MIT-CMU",
+      "license_file_local": [
+        "LICENSE"
+      ],
+      "record": "9405779aa18b7b1f4b4c5565745490a1f3fd2eefda1b60d74ef31c33fe576395",
+      "entradas_record": 218,
+      "tags_wheel": [
+        "cp314-cp314-win_amd64"
+      ],
+      "depends_on": [],
+      "version_venv": "13.0.0",
+      "wheel": null
+    },
+    {
+      "id": "python:pip@26.3",
+      "nome": "pip",
+      "versao": "26.3",
+      "indice": "pip",
+      "origem": "https://pypi.org/project/pip/26.3/",
+      "tipo": "library",
+      "payload": false,
+      "escopo": "ausente do runtime / cadeia de build",
+      "classificacao": "NÃO APLICÁVEL",
+      "spdx": "MIT",
+      "licenca": "MIT",
+      "textos": [
+        "python/pip-26.3/licenses/AUTHORS.txt",
+        "python/pip-26.3/licenses/LICENSE.txt",
+        "python/pip-26.3/licenses/src/pip/_vendor/cachecontrol/LICENSE.txt",
+        "python/pip-26.3/licenses/src/pip/_vendor/certifi/LICENSE",
+        "python/pip-26.3/licenses/src/pip/_vendor/distlib/LICENSE.txt",
+        "python/pip-26.3/licenses/src/pip/_vendor/distro/LICENSE",
+        "python/pip-26.3/licenses/src/pip/_vendor/idna/LICENSE.md",
+        "python/pip-26.3/licenses/src/pip/_vendor/msgpack/COPYING",
+        "python/pip-26.3/licenses/src/pip/_vendor/packaging/LICENSE",
+        "python/pip-26.3/licenses/src/pip/_vendor/packaging/LICENSE.APACHE",
+        "python/pip-26.3/licenses/src/pip/_vendor/packaging/LICENSE.BSD",
+        "python/pip-26.3/licenses/src/pip/_vendor/pkg_resources/LICENSE",
+        "python/pip-26.3/licenses/src/pip/_vendor/platformdirs/LICENSE",
+        "python/pip-26.3/licenses/src/pip/_vendor/pygments/LICENSE",
+        "python/pip-26.3/licenses/src/pip/_vendor/pyproject_hooks/LICENSE",
+        "python/pip-26.3/licenses/src/pip/_vendor/requests/LICENSE",
+        "python/pip-26.3/licenses/src/pip/_vendor/resolvelib/LICENSE",
+        "python/pip-26.3/licenses/src/pip/_vendor/rich/LICENSE",
+        "python/pip-26.3/licenses/src/pip/_vendor/tomli/LICENSE",
+        "python/pip-26.3/licenses/src/pip/_vendor/tomli_w/LICENSE",
+        "python/pip-26.3/licenses/src/pip/_vendor/truststore/LICENSE",
+        "python/pip-26.3/licenses/src/pip/_vendor/urllib3/LICENSE.txt",
+        "python/pip-26.3/pip/_vendor/cachecontrol/LICENSE.txt",
+        "python/pip-26.3/pip/_vendor/certifi/LICENSE",
+        "python/pip-26.3/pip/_vendor/distlib/LICENSE.txt",
+        "python/pip-26.3/pip/_vendor/distro/LICENSE",
+        "python/pip-26.3/pip/_vendor/idna/LICENSE.md",
+        "python/pip-26.3/pip/_vendor/msgpack/COPYING",
+        "python/pip-26.3/pip/_vendor/packaging/LICENSE",
+        "python/pip-26.3/pip/_vendor/packaging/LICENSE.APACHE",
+        "python/pip-26.3/pip/_vendor/packaging/LICENSE.BSD",
+        "python/pip-26.3/pip/_vendor/pkg_resources/LICENSE",
+        "python/pip-26.3/pip/_vendor/platformdirs/LICENSE",
+        "python/pip-26.3/pip/_vendor/pygments/LICENSE",
+        "python/pip-26.3/pip/_vendor/pyproject_hooks/LICENSE",
+        "python/pip-26.3/pip/_vendor/requests/LICENSE",
+        "python/pip-26.3/pip/_vendor/resolvelib/LICENSE",
+        "python/pip-26.3/pip/_vendor/rich/LICENSE",
+        "python/pip-26.3/pip/_vendor/tomli/LICENSE",
+        "python/pip-26.3/pip/_vendor/tomli_w/LICENSE",
+        "python/pip-26.3/pip/_vendor/truststore/LICENSE",
+        "python/pip-26.3/pip/_vendor/urllib3/LICENSE.txt"
+      ],
+      "textos_custodia": [],
+      "requisitos": "MIT do pip e avisos dos componentes vendorizados preservados nos textos do próprio wheel.",
+      "pendencias": "Ferramenta do ambiente. Ausente do payload.",
+      "metadados": "pip-26.3.dist-info",
+      "license_expression_local": "MIT",
+      "license_file_local": [
+        "AUTHORS.txt",
+        "LICENSE.txt",
+        "src/pip/_vendor/cachecontrol/LICENSE.txt",
+        "src/pip/_vendor/certifi/LICENSE",
+        "src/pip/_vendor/distlib/LICENSE.txt",
+        "src/pip/_vendor/distro/LICENSE",
+        "src/pip/_vendor/idna/LICENSE.md",
+        "src/pip/_vendor/msgpack/COPYING",
+        "src/pip/_vendor/packaging/LICENSE",
+        "src/pip/_vendor/packaging/LICENSE.APACHE",
+        "src/pip/_vendor/packaging/LICENSE.BSD",
+        "src/pip/_vendor/pkg_resources/LICENSE",
+        "src/pip/_vendor/platformdirs/LICENSE",
+        "src/pip/_vendor/pygments/LICENSE",
+        "src/pip/_vendor/pyproject_hooks/LICENSE",
+        "src/pip/_vendor/requests/LICENSE",
+        "src/pip/_vendor/resolvelib/LICENSE",
+        "src/pip/_vendor/rich/LICENSE",
+        "src/pip/_vendor/tomli/LICENSE",
+        "src/pip/_vendor/tomli_w/LICENSE",
+        "src/pip/_vendor/truststore/LICENSE",
+        "src/pip/_vendor/urllib3/LICENSE.txt"
+      ],
+      "record": "3c2b4c68002f9a1733f3651c78b1176f381a5e9d3c3d50ab9f3529868e84c54a",
+      "entradas_record": 956,
+      "tags_wheel": [
+        "py3-none-any"
+      ],
+      "depends_on": [],
+      "version_venv": "26.3",
+      "wheel": null
+    },
+    {
+      "id": "python:platformdirs@4.14.9",
+      "nome": "platformdirs",
+      "versao": "4.14.9",
+      "indice": "platformdirs",
+      "origem": "https://pypi.org/project/platformdirs/4.14.9/",
+      "tipo": "library",
+      "payload": true,
+      "escopo": "direta no runtime",
+      "classificacao": "APROVADO COM CONDIÇÕES",
+      "spdx": "MIT",
+      "licenca": "MIT",
+      "textos": [
+        "python/platformdirs-4.14.9/licenses/LICENSE"
+      ],
+      "textos_custodia": [],
+      "requisitos": "Preservar o texto integral da licença e os avisos ou atribuições aplicáveis.",
+      "pendencias": "",
+      "metadados": "platformdirs-4.14.9.dist-info",
+      "license_expression_local": "MIT",
+      "license_file_local": [
+        "LICENSE"
+      ],
+      "record": "1cd218eecc1394ecee192c7a24e0cbb07b64004bd1991ff61dbbc105765ab5ae",
+      "entradas_record": 23,
+      "tags_wheel": [
+        "py3-none-any"
+      ],
+      "depends_on": [],
+      "version_venv": "4.14.9",
+      "wheel": null
+    },
+    {
+      "id": "python:protobuf@5.29.6",
+      "nome": "protobuf",
+      "versao": "5.29.6",
+      "indice": "protobuf",
+      "origem": "https://pypi.org/project/protobuf/5.29.6/",
+      "tipo": "library",
+      "payload": true,
+      "escopo": "transitiva no runtime",
+      "classificacao": "APROVADO COM CONDIÇÕES",
+      "spdx": "BSD-3-Clause",
+      "licenca": "BSD-3-Clause",
+      "textos": [
+        "python/protobuf-5.29.6/LICENSE"
+      ],
+      "textos_custodia": [],
+      "requisitos": "Preservar o texto integral da licença e os avisos ou atribuições aplicáveis.",
+      "pendencias": "",
+      "metadados": "protobuf-5.29.6.dist-info",
+      "license_expression_local": "",
+      "license_file_local": [],
+      "record": "37545fe25049888a486f7bb87c4c898ba3f3e99d2db09582f55a338cfc701b83",
+      "entradas_record": 61,
+      "tags_wheel": [
+        "cp310-abi3-win_amd64"
+      ],
+      "depends_on": [],
+      "version_venv": "5.29.6",
+      "wheel": null
+    },
+    {
+      "id": "python:psycopg2-binary@2.9.13",
+      "nome": "psycopg2-binary",
+      "versao": "2.9.13",
+      "indice": "psycopg2-binary",
+      "origem": "https://pypi.org/project/psycopg2-binary/2.9.13/",
+      "tipo": "library",
+      "payload": true,
+      "escopo": "direta no runtime",
+      "classificacao": "APROVADO COM CONDIÇÕES",
+      "spdx": "LGPL-3.0-or-later",
+      "licenca": "LGPL-3.0-or-later",
+      "textos": [
+        "python/psycopg2-binary-2.9.13/licenses/LICENSE",
+        "python/psycopg2-binary-2.9.13/fonte/AUTHORS",
+        "python/psycopg2-binary-2.9.13/fonte/doc/COPYING.LESSER"
+      ],
+      "textos_custodia": [],
+      "requisitos": "LGPL-3.0-or-later com exceção de ligação OpenSSL e licença alternativa para arquivos explicitamente indicados. Entregar LGPL/GPL, fontes correspondentes e meios de substituição.",
+      "pendencias": "Acompanhar libpq e OpenSSL 3.6.3 com seus próprios textos. Validar o mecanismo no MSI final.",
+      "metadados": "psycopg2_binary-2.9.13.dist-info",
+      "license_expression_local": "",
+      "license_file_local": [
+        "LICENSE"
+      ],
+      "record": "d961ea4105f4a90bf580a4d9855cbea2655cc7cc2b44cafc3022e1285d37a4d8",
+      "entradas_record": 23,
+      "tags_wheel": [
+        "cp314-cp314-win_amd64"
+      ],
+      "depends_on": [],
+      "version_venv": "2.9.13",
+      "wheel": {
+        "file": "psycopg2_binary-2.9.13-cp314-cp314-win_amd64.whl",
+        "sha256": "f3088eb80f58ed933c62d87128741d31e786edc862e23266d3c286763d646de0",
+        "url": "https://files.pythonhosted.org/packages/bc/af/3b8220633eaf955e95ea7be67d76e81a0d1cd3c76362ea504b91ffa079db/psycopg2_binary-2.9.13-cp314-cp314-win_amd64.whl",
+        "verified": true,
+        "files": 21,
+        "venv": {
+          "equal": 20,
+          "different": [],
+          "absent": []
+        },
+        "payload": {
+          "equal": 20,
+          "different": [],
+          "absent": []
+        }
+      }
+    },
+    {
+      "id": "python:pycparser@3.12",
+      "nome": "pycparser",
+      "versao": "3.12",
+      "indice": "pycparser",
+      "origem": "https://pypi.org/project/pycparser/3.12/",
+      "tipo": "library",
+      "payload": true,
+      "escopo": "transitiva no runtime",
+      "classificacao": "APROVADO COM CONDIÇÕES",
+      "spdx": "BSD-3-Clause",
+      "licenca": "BSD-3-Clause",
+      "textos": [
+        "python/pycparser-3.12/licenses/LICENSE"
+      ],
+      "textos_custodia": [],
+      "requisitos": "Preservar o texto integral da licença e os avisos ou atribuições aplicáveis.",
+      "pendencias": "",
+      "metadados": "pycparser-3.12.dist-info",
+      "license_expression_local": "BSD-3-Clause",
+      "license_file_local": [
+        "LICENSE"
+      ],
+      "record": "52fa72541056cba91919ac55ef98525537ac6ab95b3719e22117a9195df5f208",
+      "entradas_record": 14,
+      "tags_wheel": [
+        "py3-none-any"
+      ],
+      "depends_on": [],
+      "version_venv": "3.12",
+      "wheel": null
+    },
+    {
+      "id": "python:pygments@2.21.0",
+      "nome": "Pygments",
+      "versao": "2.21.0",
+      "indice": "pygments",
+      "origem": "https://pypi.org/project/pygments/2.21.0/",
+      "tipo": "library",
+      "payload": false,
+      "escopo": "ausente do runtime / cadeia de build",
+      "classificacao": "NÃO APLICÁVEL",
+      "spdx": "BSD-2-Clause",
+      "licenca": "BSD-2-Clause",
+      "textos": [
+        "python/pygments-2.21.0/licenses/AUTHORS",
+        "python/pygments-2.21.0/licenses/LICENSE"
+      ],
+      "textos_custodia": [],
+      "requisitos": "Preservar o texto integral da licença e os avisos ou atribuições aplicáveis.",
+      "pendencias": "",
+      "metadados": "pygments-2.21.0.dist-info",
+      "license_expression_local": "BSD-2-Clause",
+      "license_file_local": [
+        "AUTHORS",
+        "LICENSE"
+      ],
+      "record": "eed8c21ce27c08fc8698a7887f5a5f608d2abda3202d0f8d94f8cffaefff5188",
+      "entradas_record": 693,
+      "tags_wheel": [
+        "py3-none-any"
+      ],
+      "depends_on": [],
+      "version_venv": "2.21.0",
+      "wheel": null
+    },
+    {
+      "id": "python:pyjwt@2.15.1",
+      "nome": "PyJWT",
+      "versao": "2.15.1",
+      "indice": "pyjwt",
+      "origem": "https://pypi.org/project/pyjwt/2.15.1/",
+      "tipo": "library",
+      "payload": true,
+      "escopo": "transitiva no runtime",
+      "classificacao": "APROVADO COM CONDIÇÕES",
+      "spdx": "MIT",
+      "licenca": "MIT",
+      "textos": [
+        "python/pyjwt-2.15.1/licenses/AUTHORS.rst",
+        "python/pyjwt-2.15.1/licenses/LICENSE"
+      ],
+      "textos_custodia": [],
+      "requisitos": "Preservar o texto integral da licença e os avisos ou atribuições aplicáveis.",
+      "pendencias": "",
+      "metadados": "pyjwt-2.15.1.dist-info",
+      "license_expression_local": "MIT",
+      "license_file_local": [
+        "LICENSE",
+        "AUTHORS.rst"
+      ],
+      "record": "57ff02318801800c9c01a1a945cfa092fdd42ce2bf5199df2eea21314ab19dfc",
+      "entradas_record": 19,
+      "tags_wheel": [
+        "py3-none-any"
+      ],
+      "depends_on": [
+        "cryptography"
+      ],
+      "version_venv": "2.15.1",
+      "wheel": null
+    },
+    {
+      "id": "python:pymysql@1.2.4",
+      "nome": "PyMySQL",
+      "versao": "1.2.4",
+      "indice": "pymysql",
+      "origem": "https://pypi.org/project/pymysql/1.2.4/",
+      "tipo": "library",
+      "payload": true,
+      "escopo": "direta no runtime",
+      "classificacao": "APROVADO COM CONDIÇÕES",
+      "spdx": "MIT",
+      "licenca": "MIT",
+      "textos": [
+        "python/pymysql-1.2.4/licenses/LICENSE"
+      ],
+      "textos_custodia": [],
+      "requisitos": "Preservar o texto integral da licença e os avisos ou atribuições aplicáveis.",
+      "pendencias": "",
+      "metadados": "pymysql-1.2.4.dist-info",
+      "license_expression_local": "MIT",
+      "license_file_local": [
+        "LICENSE"
+      ],
+      "record": "52ded90d52121765084809b8d36f8206d1beac4d24968ee0d1f05eb523ea0356",
+      "entradas_record": 25,
+      "tags_wheel": [
+        "py3-none-any"
+      ],
+      "depends_on": [],
+      "version_venv": "1.2.4",
+      "wheel": null
+    },
+    {
+      "id": "python:pynacl@1.6.2",
+      "nome": "PyNaCl",
+      "versao": "1.6.2",
+      "indice": "pynacl",
+      "origem": "https://pypi.org/project/pynacl/1.6.2/",
+      "tipo": "library",
+      "payload": true,
+      "escopo": "transitiva no runtime",
+      "classificacao": "APROVADO COM CONDIÇÕES",
+      "spdx": "Apache-2.0",
+      "licenca": "Apache-2.0",
+      "textos": [
+        "python/pynacl-1.6.2/licenses/LICENSE",
+        "python/pynacl-1.6.2/licenses/licenses/LICENSE.libsodium.txt"
+      ],
+      "textos_custodia": [],
+      "requisitos": "Apache-2.0 na interface Python e termos próprios para libsodium incorporado. Preservar os dois avisos do wheel.",
+      "pendencias": "Fixar a versão de libsodium correspondente antes de declarar a cadeia fechada.",
+      "metadados": "pynacl-1.6.2.dist-info",
+      "license_expression_local": "",
+      "license_file_local": [
+        "LICENSE",
+        "licenses/LICENSE.libsodium.txt"
+      ],
+      "record": "f7c2eb0aab53846170dcd5b06e27518d42e1a5ab974b333de780897c430c3895",
+      "entradas_record": 38,
+      "tags_wheel": [
+        "cp38-abi3-win_amd64"
+      ],
+      "depends_on": [
+        "cffi"
+      ],
+      "version_venv": "1.6.2",
+      "wheel": {
+        "file": "pynacl-1.6.2-cp38-abi3-win_amd64.whl",
+        "sha256": "62985f233210dee6548c223301b6c25440852e13d59a8b81490203c3227c5ba0",
+        "url": "https://files.pythonhosted.org/packages/41/ad/334600e8cacc7d86587fe5f565480fde569dfb487389c8e1be56ac21d8ac/pynacl-1.6.2-cp38-abi3-win_amd64.whl",
+        "verified": true,
+        "files": 38,
+        "venv": {
+          "equal": 37,
+          "different": [],
+          "absent": []
+        },
+        "payload": {
+          "equal": 36,
+          "different": [],
+          "absent": [
+            "nacl/py.typed"
+          ]
+        }
+      }
+    },
+    {
+      "id": "python:pyodbc@5.5.0",
+      "nome": "pyodbc",
+      "versao": "5.5.0",
+      "indice": "pyodbc",
+      "origem": "https://pypi.org/project/pyodbc/5.5.0/",
+      "tipo": "library",
+      "payload": true,
+      "escopo": "direta no runtime",
+      "classificacao": "INDETERMINADO",
+      "spdx": "MIT-0",
+      "licenca": "MIT-0",
+      "textos": [
+        "python/pyodbc-5.5.0/licenses/LICENSE.txt"
+      ],
+      "textos_custodia": [],
+      "requisitos": "MIT-0 para o adaptador. O wheel contém cópia de msvcp140 com nome modificado pelo empacotador.",
+      "pendencias": "Confirmar autorização aplicável à cópia exata e preservar os avisos. Driver ODBC do sistema é externo ao adaptador.",
+      "metadados": "pyodbc-5.5.0.dist-info",
+      "license_expression_local": "MIT-0",
+      "license_file_local": [
+        "LICENSE.txt"
+      ],
+      "record": "7a5c027130cec88858581d0701d859ffc9a473a66f217aa6893ffced147151f8",
+      "entradas_record": 10,
+      "tags_wheel": [
+        "cp314-cp314-win_amd64"
+      ],
+      "depends_on": [],
+      "version_venv": "5.5.0",
+      "wheel": {
+        "file": "pyodbc-5.5.0-cp314-cp314-win_amd64.whl",
+        "sha256": "cea9085022ba27e12f8f45a4449353f1f3a6f888a99397d22f2497b701060a4d",
+        "url": "https://files.pythonhosted.org/packages/91/25/7e10c9bc4bdc4f45b8b39831e7bbcea81caaaef12745f590c38b3966117d/pyodbc-5.5.0-cp314-cp314-win_amd64.whl",
+        "verified": true,
+        "files": 9,
+        "venv": {
+          "equal": 7,
+          "different": [],
+          "absent": [
+            "pyodbc-5.5.0.data/platlib/msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll"
+          ]
+        },
+        "payload": {
+          "equal": 6,
+          "different": [],
+          "absent": [
+            "pyodbc.pyi",
+            "pyodbc-5.5.0.data/platlib/msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll"
+          ]
+        }
+      }
+    },
+    {
+      "id": "python:pysocks@1.7.1",
+      "nome": "PySocks",
+      "versao": "1.7.1",
+      "indice": "pysocks",
+      "origem": "https://pypi.org/project/pysocks/1.7.1/",
+      "tipo": "library",
+      "payload": true,
+      "escopo": "direta no runtime",
+      "classificacao": "APROVADO COM CONDIÇÕES",
+      "spdx": "BSD-3-Clause",
+      "licenca": "BSD-3-Clause",
+      "textos": [
+        "python/pysocks-1.7.1/LICENSE"
+      ],
+      "textos_custodia": [],
+      "requisitos": "Preservar o texto integral da licença e os avisos ou atribuições aplicáveis.",
+      "pendencias": "",
+      "metadados": "PySocks-1.7.1.dist-info",
+      "license_expression_local": "",
+      "license_file_local": [],
+      "record": "2455c0efdba913fb60fb8caa6e52875235e007e6e7410ce7cb99d41eb92a8c2e",
+      "entradas_record": 9,
+      "tags_wheel": [
+        "py3-none-any"
+      ],
+      "depends_on": [],
+      "version_venv": "1.7.1",
+      "wheel": null
+    },
+    {
+      "id": "python:python-dateutil@2.9.0.post0",
+      "nome": "python-dateutil",
+      "versao": "2.9.0.post0",
+      "indice": "python-dateutil",
+      "origem": "https://pypi.org/project/python-dateutil/2.9.0.post0/",
+      "tipo": "library",
+      "payload": true,
+      "escopo": "transitiva no runtime / cadeia de build",
+      "classificacao": "APROVADO COM CONDIÇÕES",
+      "spdx": "BSD-3-Clause",
+      "licenca": "BSD-3-Clause com Apache-2.0 adicional para contribuições indicadas",
+      "textos": [
+        "python/python-dateutil-2.9.0.post0/LICENSE"
+      ],
+      "textos_custodia": [],
+      "requisitos": "O LICENSE aplica BSD a todo o código e declara Apache-2.0 adicional para as contribuições descritas. Preservar os dois avisos e a documentação dos dados de fuso.",
+      "pendencias": "O zoneinfo deste wheel é distinto da distribuição tzdata instalada apenas na venv.",
+      "metadados": "python_dateutil-2.9.0.post0.dist-info",
+      "license_expression_local": "",
+      "license_file_local": [
+        "LICENSE"
+      ],
+      "record": "41c13205fbdecdb16bcd046a2577b2fbea244a729eda0224e7bdcb6b19287c4b",
+      "entradas_record": 26,
+      "tags_wheel": [
+        "py2-none-any",
+        "py3-none-any"
+      ],
+      "depends_on": [
+        "six"
+      ],
+      "version_venv": "2.9.0.post0",
+      "wheel": null
+    },
+    {
+      "id": "python:python-slugify@9.2.0",
+      "nome": "python-slugify",
+      "versao": "9.2.0",
+      "indice": "python-slugify",
+      "origem": "https://pypi.org/project/python-slugify/9.2.0/",
+      "tipo": "library",
+      "payload": false,
+      "escopo": "ausente do runtime / cadeia de build",
+      "classificacao": "NÃO APLICÁVEL",
+      "spdx": "MIT",
+      "licenca": "MIT",
+      "textos": [
+        "python/python-slugify-9.2.0/licenses/LICENSE"
+      ],
+      "textos_custodia": [],
+      "requisitos": "Preservar o texto integral da licença e os avisos ou atribuições aplicáveis.",
+      "pendencias": "",
+      "metadados": "python_slugify-9.2.0.dist-info",
+      "license_expression_local": "MIT",
+      "license_file_local": [
+        "LICENSE"
+      ],
+      "record": "b802ae79a3601590ee57a4ae2e56c27c99ded0d3eb3eb9f86e819c63d6c1cc01",
+      "entradas_record": 20,
+      "tags_wheel": [
+        "py3-none-any"
+      ],
+      "depends_on": [
+        "text-unidecode"
+      ],
+      "version_venv": "9.2.0",
+      "wheel": null
+    },
+    {
+      "id": "python:pywin32-ctypes@0.2.3",
+      "nome": "pywin32-ctypes",
+      "versao": "0.2.3",
+      "indice": "pywin32-ctypes",
+      "origem": "https://pypi.org/project/pywin32-ctypes/0.2.3/",
+      "tipo": "library",
+      "payload": true,
+      "escopo": "transitiva no runtime",
+      "classificacao": "APROVADO COM CONDIÇÕES",
+      "spdx": "BSD-3-Clause",
+      "licenca": "BSD-3-Clause",
+      "textos": [
+        "python/pywin32-ctypes-0.2.3/LICENSE.txt"
+      ],
+      "textos_custodia": [],
+      "requisitos": "Preservar o texto integral da licença e os avisos ou atribuições aplicáveis.",
+      "pendencias": "",
+      "metadados": "pywin32_ctypes-0.2.3.dist-info",
+      "license_expression_local": "",
+      "license_file_local": [],
+      "record": "c77bfd16df6e1b1ed671fd46b24996b4bb48254dc3ee61695f2a1a80db8fab82",
+      "entradas_record": 40,
+      "tags_wheel": [
+        "py3-none-any"
+      ],
+      "depends_on": [],
+      "version_venv": "0.2.3",
+      "wheel": null
+    },
+    {
+      "id": "python:pyyaml@6.0.4",
+      "nome": "PyYAML",
+      "versao": "6.0.4",
+      "indice": "pyyaml",
+      "origem": "https://pypi.org/project/pyyaml/6.0.4/",
+      "tipo": "library",
+      "payload": false,
+      "escopo": "ausente do runtime / cadeia de build",
+      "classificacao": "NÃO APLICÁVEL",
+      "spdx": "MIT",
+      "licenca": "MIT",
+      "textos": [
+        "python/pyyaml-6.0.4/licenses/LICENSE"
+      ],
+      "textos_custodia": [],
+      "requisitos": "Preservar o texto integral da licença e os avisos ou atribuições aplicáveis.",
+      "pendencias": "",
+      "metadados": "pyyaml-6.0.4.dist-info",
+      "license_expression_local": "",
+      "license_file_local": [
+        "LICENSE"
+      ],
+      "record": "3068ad6ff53894cbee205540989ce3b97f1cb54e9b89b944dbd5a2f7794593d1",
+      "entradas_record": 43,
+      "tags_wheel": [
+        "cp314-cp314-win_amd64"
+      ],
+      "depends_on": [],
+      "version_venv": "6.0.4",
+      "wheel": null
+    },
+    {
+      "id": "python:qrcode@8.2",
+      "nome": "qrcode",
+      "versao": "8.2",
+      "indice": "qrcode",
+      "origem": "https://pypi.org/project/qrcode/8.2/",
+      "tipo": "library",
+      "payload": false,
+      "escopo": "ausente do runtime / cadeia de build",
+      "classificacao": "NÃO APLICÁVEL",
+      "spdx": "BSD-3-Clause",
+      "licenca": "BSD-3-Clause",
+      "textos": [
+        "python/qrcode-8.2/LICENSE"
+      ],
+      "textos_custodia": [],
+      "requisitos": "Usado no Flet CLI. BSD-3-Clause, com opcionais de imagem analisados separadamente.",
+      "pendencias": "Nenhum wheel qrcode na distribuição Windows.",
+      "metadados": "qrcode-8.2.dist-info",
+      "license_expression_local": "",
+      "license_file_local": [],
+      "record": "dd0bb4d422f8206af00a9d85f002cd981d1f52a8d06e01694a26a36880a557cf",
+      "entradas_record": 74,
+      "tags_wheel": [
+        "py3-none-any"
+      ],
+      "depends_on": [
+        "colorama"
+      ],
+      "version_venv": "8.2",
+      "wheel": {
+        "file": "qrcode-8.2-py3-none-any.whl",
+        "sha256": "16e64e0716c14960108e85d853062c9e8bba5ca8252c0b4d0231b9df4060ff4f",
+        "url": "https://files.pythonhosted.org/packages/dd/b8/d2d6d731733f51684bbf76bf34dab3b70a9148e8f2cef2bb544fccec681a/qrcode-8.2-py3-none-any.whl",
+        "verified": true,
+        "files": 39,
+        "venv": {
+          "equal": 38,
+          "different": [],
+          "absent": []
+        },
+        "payload": null
+      }
+    },
+    {
+      "id": "python:repath@0.9.0",
+      "nome": "repath",
+      "versao": "0.9.0",
+      "indice": "repath",
+      "origem": "https://pypi.org/project/repath/0.9.0/",
+      "tipo": "library",
+      "payload": true,
+      "escopo": "transitiva no runtime / cadeia de build",
+      "classificacao": "APROVADO COM CONDIÇÕES",
+      "spdx": "MIT",
+      "licenca": "MIT",
+      "textos": [
+        "python/repath-0.9.0/LICENSE"
+      ],
+      "textos_custodia": [],
+      "requisitos": "Preservar o texto integral da licença e os avisos ou atribuições aplicáveis.",
+      "pendencias": "",
+      "metadados": "repath-0.9.0.dist-info",
+      "license_expression_local": "",
+      "license_file_local": [],
+      "record": "b457d630dfc459effa22ad07d0e57589265f325dcb0edd08dbda92b58b603926",
+      "entradas_record": 7,
+      "tags_wheel": [
+        "py3-none-any"
+      ],
+      "depends_on": [
+        "six"
+      ],
+      "version_venv": "0.9.0",
+      "wheel": null
+    },
+    {
+      "id": "python:requests@2.34.2",
+      "nome": "requests",
+      "versao": "2.34.2",
+      "indice": "requests",
+      "origem": "https://pypi.org/project/requests/2.34.2/",
+      "tipo": "library",
+      "payload": true,
+      "escopo": "direta no runtime / cadeia de build",
+      "classificacao": "APROVADO COM CONDIÇÕES",
+      "spdx": "Apache-2.0",
+      "licenca": "Apache-2.0",
+      "textos": [
+        "python/requests-2.34.2/licenses/LICENSE",
+        "python/requests-2.34.2/licenses/NOTICE"
+      ],
+      "textos_custodia": [],
+      "requisitos": "Preservar o texto integral da licença e os avisos ou atribuições aplicáveis.",
+      "pendencias": "",
+      "metadados": "requests-2.34.2.dist-info",
+      "license_expression_local": "",
+      "license_file_local": [
+        "LICENSE",
+        "NOTICE"
+      ],
+      "record": "a2f84fb42efb3ef8571285a33c4c419e2ed3a20950004aef8e745c3b6a791c5c",
+      "entradas_record": 27,
+      "tags_wheel": [
+        "py3-none-any"
+      ],
+      "depends_on": [
+        "certifi",
+        "charset-normalizer",
+        "idna",
+        "urllib3"
+      ],
+      "version_venv": "2.34.2",
+      "wheel": null
+    },
+    {
+      "id": "python:resvg-py@0.5.0",
+      "nome": "resvg_py",
+      "versao": "0.5.0",
+      "indice": "resvg-py",
+      "origem": "https://pypi.org/project/resvg-py/0.5.0/",
+      "tipo": "library",
+      "payload": false,
+      "escopo": "ausente do runtime / cadeia de build",
+      "classificacao": "NÃO APLICÁVEL",
+      "spdx": "MIT",
+      "licenca": "MIT",
+      "textos": [
+        "python/resvg-py-0.5.0/licenses/LICENSE"
+      ],
+      "textos_custodia": [],
+      "requisitos": "MIT no binding da ferramenta. Dependências Rust e fontes com termos próprios.",
+      "pendencias": "Ferramenta de renderização. Binário ausente no Flet e no CAB.",
+      "metadados": "resvg_py-0.5.0.dist-info",
+      "license_expression_local": "",
+      "license_file_local": [
+        "LICENSE"
+      ],
+      "record": "4f207501003baeee4825f6b01e6e60baa26a0dac9d1027f763047682694e69a3",
+      "entradas_record": 11,
+      "tags_wheel": [
+        "cp310-abi3-win_amd64"
+      ],
+      "depends_on": [],
+      "version_venv": "0.5.0",
+      "wheel": {
+        "file": "resvg_py-0.5.0-cp310-abi3-win_amd64.whl",
+        "sha256": "1f6b8956c4143dbfe107bcd35799d0dfd778a40a8cd537893c0bf489898a6c3c",
+        "url": "https://files.pythonhosted.org/packages/fe/53/aa8f92ce6eb2f97095d8b6359a1613c5a5ee0aa9b1a33434df9294362979/resvg_py-0.5.0-cp310-abi3-win_amd64.whl",
+        "verified": true,
+        "files": 9,
+        "venv": {
+          "equal": 8,
+          "different": [],
+          "absent": []
+        },
+        "payload": null
+      }
+    },
+    {
+      "id": "python:rich@15.0.0",
+      "nome": "rich",
+      "versao": "15.0.0",
+      "indice": "rich",
+      "origem": "https://pypi.org/project/rich/15.0.0/",
+      "tipo": "library",
+      "payload": false,
+      "escopo": "ausente do runtime / cadeia de build",
+      "classificacao": "NÃO APLICÁVEL",
+      "spdx": "MIT",
+      "licenca": "MIT",
+      "textos": [
+        "python/rich-15.0.0/licenses/LICENSE"
+      ],
+      "textos_custodia": [],
+      "requisitos": "Preservar o texto integral da licença e os avisos ou atribuições aplicáveis.",
+      "pendencias": "",
+      "metadados": "rich-15.0.0.dist-info",
+      "license_expression_local": "",
+      "license_file_local": [
+        "LICENSE"
+      ],
+      "record": "f72119f673e3b306f8d0ea70d481aebcc742ffb25da397a790b8c605268506d0",
+      "entradas_record": 206,
+      "tags_wheel": [
+        "py3-none-any"
+      ],
+      "depends_on": [
+        "markdown-it-py",
+        "pygments"
+      ],
+      "version_venv": "15.0.0",
+      "wheel": null
+    },
+    {
+      "id": "python:setuptools@84.2.1",
+      "nome": "setuptools",
+      "versao": "84.2.1",
+      "indice": "setuptools",
+      "origem": "https://pypi.org/project/setuptools/84.2.1/",
+      "tipo": "library",
+      "payload": false,
+      "escopo": "ausente do runtime / cadeia de build",
+      "classificacao": "NÃO APLICÁVEL",
+      "spdx": "MIT",
+      "licenca": "MIT",
+      "textos": [
+        "python/setuptools-84.2.1/licenses/LICENSE",
+        "python/setuptools-84.2.1/setuptools/_vendor/autocommand-2.2.2.dist-info/LICENSE",
+        "python/setuptools-84.2.1/setuptools/_vendor/backports.tarfile-1.2.0.dist-info/LICENSE",
+        "python/setuptools-84.2.1/setuptools/_vendor/importlib_metadata-8.7.1.dist-info/licenses/LICENSE",
+        "python/setuptools-84.2.1/setuptools/_vendor/jaraco.text-4.0.0.dist-info/LICENSE",
+        "python/setuptools-84.2.1/setuptools/_vendor/jaraco_context-6.1.0.dist-info/licenses/LICENSE",
+        "python/setuptools-84.2.1/setuptools/_vendor/jaraco_functools-4.4.0.dist-info/licenses/LICENSE",
+        "python/setuptools-84.2.1/setuptools/_vendor/more_itertools-10.8.0.dist-info/licenses/LICENSE",
+        "python/setuptools-84.2.1/setuptools/_vendor/packaging-26.3.dist-info/licenses/LICENSE",
+        "python/setuptools-84.2.1/setuptools/_vendor/packaging-26.3.dist-info/licenses/LICENSE.APACHE",
+        "python/setuptools-84.2.1/setuptools/_vendor/packaging-26.3.dist-info/licenses/LICENSE.BSD",
+        "python/setuptools-84.2.1/setuptools/_vendor/platformdirs-4.4.0.dist-info/licenses/LICENSE",
+        "python/setuptools-84.2.1/setuptools/_vendor/tomli-2.4.0.dist-info/licenses/LICENSE",
+        "python/setuptools-84.2.1/setuptools/_vendor/wheel-0.46.3.dist-info/licenses/LICENSE.txt",
+        "python/setuptools-84.2.1/setuptools/_vendor/zipp-3.23.0.dist-info/licenses/LICENSE",
+        "python/setuptools-84.2.1/setuptools/config/NOTICE",
+        "python/setuptools-84.2.1/setuptools/config/_validate_pyproject/NOTICE"
+      ],
+      "textos_custodia": [],
+      "requisitos": "Backend declarado. MIT para a ferramenta e avisos próprios dos pacotes vendorizados.",
+      "pendencias": "Ausente do payload Windows.",
+      "metadados": "setuptools-84.2.1.dist-info",
+      "license_expression_local": "MIT",
+      "license_file_local": [
+        "LICENSE"
+      ],
+      "record": "3d74a4d93446ad31b4e1d225efe9868204c681f7f9f1aba81e7a36ab55591690",
+      "entradas_record": 579,
+      "tags_wheel": [
+        "py3-none-any"
+      ],
+      "depends_on": [],
+      "version_venv": "84.2.1",
+      "wheel": null
+    },
+    {
+      "id": "python:six@1.17.0",
+      "nome": "six",
+      "versao": "1.17.0",
+      "indice": "six",
+      "origem": "https://pypi.org/project/six/1.17.0/",
+      "tipo": "library",
+      "payload": true,
+      "escopo": "transitiva no runtime / cadeia de build",
+      "classificacao": "APROVADO COM CONDIÇÕES",
+      "spdx": "MIT",
+      "licenca": "MIT",
+      "textos": [
+        "python/six-1.17.0/LICENSE"
+      ],
+      "textos_custodia": [],
+      "requisitos": "Preservar o texto integral da licença e os avisos ou atribuições aplicáveis.",
+      "pendencias": "",
+      "metadados": "six-1.17.0.dist-info",
+      "license_expression_local": "",
+      "license_file_local": [
+        "LICENSE"
+      ],
+      "record": "d98bd65baaeedd3470962df6988f18f64be1cc4e506f0b9e3213d7dc693eef71",
+      "entradas_record": 7,
+      "tags_wheel": [
+        "py2-none-any",
+        "py3-none-any"
+      ],
+      "depends_on": [],
+      "version_venv": "1.17.0",
+      "wheel": null
+    },
+    {
+      "id": "python:soupsieve@4.1.4",
+      "nome": "soupsieve",
+      "versao": "4.1.4",
+      "indice": "soupsieve",
+      "origem": "https://pypi.org/project/soupsieve/4.1.4/",
+      "tipo": "library",
+      "payload": true,
+      "escopo": "transitiva no runtime",
+      "classificacao": "APROVADO COM CONDIÇÕES",
+      "spdx": "MIT",
+      "licenca": "MIT",
+      "textos": [
+        "python/soupsieve-4.1.4/licenses/LICENSE.md"
+      ],
+      "textos_custodia": [],
+      "requisitos": "Preservar o texto integral da licença e os avisos ou atribuições aplicáveis.",
+      "pendencias": "",
+      "metadados": "soupsieve-4.1.4.dist-info",
+      "license_expression_local": "MIT",
+      "license_file_local": [
+        "LICENSE.md"
+      ],
+      "record": "cd25d6203d6558b491200eea14a86da6b61adeafef642e34669f038e5278f179",
+      "entradas_record": 13,
+      "tags_wheel": [
+        "py3-none-any"
+      ],
+      "depends_on": [],
+      "version_venv": "4.1.4",
+      "wheel": null
+    },
+    {
+      "id": "python:sqlcipher3@0.6.5",
+      "nome": "sqlcipher3",
+      "versao": "0.6.5",
+      "indice": "sqlcipher3",
+      "origem": "https://pypi.org/project/sqlcipher3/0.6.5/",
+      "tipo": "library",
+      "payload": true,
+      "escopo": "direta no runtime",
+      "classificacao": "APROVADO COM CONDIÇÕES",
+      "spdx": "Zlib",
+      "licenca": "Zlib",
+      "textos": [
+        "python/sqlcipher3-0.6.5/licenses/LICENSE"
+      ],
+      "textos_custodia": [],
+      "requisitos": "O LICENSE do wrapper usa Zlib. A extensão incorpora SQLCipher Community e OpenSSL, licenciados separadamente.",
+      "pendencias": "Entregar textos e atribuição da Zetetic e os avisos do provedor criptográfico.",
+      "metadados": "sqlcipher3-0.6.5.dist-info",
+      "license_expression_local": "",
+      "license_file_local": [
+        "LICENSE"
+      ],
+      "record": "d7a4a8d6f1e5876cdd56aed387523a38e9004455a8e03ed31a9b9fd47c5808c6",
+      "entradas_record": 10,
+      "tags_wheel": [
+        "cp314-cp314-win_amd64"
+      ],
+      "depends_on": [],
+      "version_venv": "0.6.5",
+      "wheel": {
+        "file": "sqlcipher3-0.6.5-cp314-cp314-win_amd64.whl",
+        "sha256": "3e59cf9a4b197e82e96de0f88ae402e9c19c61f649d2f581eb8fbbb42e08a9ef",
+        "url": "https://files.pythonhosted.org/packages/94/5a/c0671928484bd390efe15da1552ad2c9656a6bda09221f0982b6d0a6917b/sqlcipher3-0.6.5-cp314-cp314-win_amd64.whl",
+        "verified": true,
+        "files": 8,
+        "venv": {
+          "equal": 7,
+          "different": [],
+          "absent": []
+        },
+        "payload": {
+          "equal": 7,
+          "different": [],
+          "absent": []
+        }
+      }
+    },
+    {
+      "id": "python:text-unidecode@1.3",
+      "nome": "text-unidecode",
+      "versao": "1.3",
+      "indice": "text-unidecode",
+      "origem": "https://pypi.org/project/text-unidecode/1.3/",
+      "tipo": "library",
+      "payload": false,
+      "escopo": "ausente do runtime / cadeia de build",
+      "classificacao": "NÃO APLICÁVEL",
+      "spdx": "Artistic-1.0-Perl",
+      "licenca": "Artistic-1.0-Perl ou alternativa GPL indicada no upstream",
+      "textos": [
+        "python/text-unidecode-1.3/LICENSE.txt"
+      ],
+      "textos_custodia": [],
+      "requisitos": "O README oferece Artistic-1.0-Perl ou alternativa GPL/GPLv2+. Dependência de python-slugify na cadeia do Cookiecutter.",
+      "pendencias": "Ausente do payload Windows.",
+      "metadados": "text_unidecode-1.3.dist-info",
+      "license_expression_local": "",
+      "license_file_local": [],
+      "record": "bbd2befd9c25d093697f914fb9f1e52e29a613039faeb2ca578a1faa6f51f1d7",
+      "entradas_record": 11,
+      "tags_wheel": [
+        "py2-none-any",
+        "py3-none-any"
+      ],
+      "depends_on": [],
+      "version_venv": "1.3",
+      "wheel": {
+        "file": "text_unidecode-1.3-py2.py3-none-any.whl",
+        "sha256": "1311f10e8b895935241623731c2ba64f4c455287888b18189350b67134a822e8",
+        "url": "https://files.pythonhosted.org/packages/a6/a5/c0b6468d3824fe3fde30dbb5e1f687b291608f9473681bbf7dabbf5a87d7/text_unidecode-1.3-py2.py3-none-any.whl",
+        "verified": true,
+        "files": 9,
+        "venv": {
+          "equal": 8,
+          "different": [],
+          "absent": []
+        },
+        "payload": null
+      }
+    },
+    {
+      "id": "python:typing-extensions@4.16.0",
+      "nome": "typing_extensions",
+      "versao": "4.16.0",
+      "indice": "typing-extensions",
+      "origem": "https://pypi.org/project/typing-extensions/4.16.0/",
+      "tipo": "library",
+      "payload": true,
+      "escopo": "transitiva no runtime / cadeia de build",
+      "classificacao": "APROVADO COM CONDIÇÕES",
+      "spdx": "PSF-2.0",
+      "licenca": "PSF-2.0",
+      "textos": [
+        "python/typing-extensions-4.16.0/licenses/LICENSE"
+      ],
+      "textos_custodia": [],
+      "requisitos": "Preservar o texto integral da licença e os avisos ou atribuições aplicáveis.",
+      "pendencias": "",
+      "metadados": "typing_extensions-4.16.0.dist-info",
+      "license_expression_local": "PSF-2.0",
+      "license_file_local": [
+        "LICENSE"
+      ],
+      "record": "d9c7c4c2b4b297c98f532b40a1f736672ca210e7bc59beefc2736c6849cbf59c",
+      "entradas_record": 6,
+      "tags_wheel": [
+        "py3-none-any"
+      ],
+      "depends_on": [],
+      "version_venv": "4.16.0",
+      "wheel": null
+    },
+    {
+      "id": "python:tzdata@2026.6",
+      "nome": "tzdata",
+      "versao": "2026.6",
+      "indice": "tzdata",
+      "origem": "https://pypi.org/project/tzdata/2026.6/",
+      "tipo": "library",
+      "payload": false,
+      "escopo": "ausente do runtime / cadeia de build",
+      "classificacao": "NÃO APLICÁVEL",
+      "spdx": "Apache-2.0",
+      "licenca": "Apache-2.0",
+      "textos": [
+        "python/tzdata-2026.6/licenses/LICENSE",
+        "python/tzdata-2026.6/licenses/licenses/LICENSE_APACHE",
+        "python/tzdata-2026.6/tzdata/zoneinfo/America/Argentina/La_Rioja",
+        "python/tzdata-2026.6/tzdata/zoneinfo/America/La_Paz"
+      ],
+      "textos_custodia": [],
+      "requisitos": "Distribuição Python de dados de fusos com seus avisos próprios, separada do zoneinfo de dateutil.",
+      "pendencias": "Versão observada somente na venv.",
+      "metadados": "tzdata-2026.6.dist-info",
+      "license_expression_local": "",
+      "license_file_local": [
+        "LICENSE",
+        "licenses/LICENSE_APACHE"
+      ],
+      "record": "608df55b4b988cd8c721d627d431e0ab16dcec3b8074f1c02d848ccfe67b2d36",
+      "entradas_record": 656,
+      "tags_wheel": [
+        "py2-none-any",
+        "py3-none-any"
+      ],
+      "depends_on": [],
+      "version_venv": "2026.6",
+      "wheel": null
+    },
+    {
+      "id": "python:urllib3@2.8.0",
+      "nome": "urllib3",
+      "versao": "2.8.0",
+      "indice": "urllib3",
+      "origem": "https://pypi.org/project/urllib3/2.8.0/",
+      "tipo": "library",
+      "payload": true,
+      "escopo": "transitiva no runtime / cadeia de build",
+      "classificacao": "APROVADO COM CONDIÇÕES",
+      "spdx": "MIT",
+      "licenca": "MIT",
+      "textos": [
+        "python/urllib3-2.8.0/licenses/LICENSE.txt"
+      ],
+      "textos_custodia": [],
+      "requisitos": "Preservar o texto integral da licença e os avisos ou atribuições aplicáveis.",
+      "pendencias": "",
+      "metadados": "urllib3-2.8.0.dist-info",
+      "license_expression_local": "MIT",
+      "license_file_local": [
+        "LICENSE.txt"
+      ],
+      "record": "7b7d97c1e971ded97be2eda06a13fd3ea566791594e47cb7a282df4aa2dc13af",
+      "entradas_record": 42,
+      "tags_wheel": [
+        "py3-none-any"
+      ],
+      "depends_on": [],
+      "version_venv": "2.8.0",
+      "wheel": null
+    },
+    {
+      "id": "python:watchdog@7.1.1",
+      "nome": "watchdog",
+      "versao": "7.1.1",
+      "indice": "watchdog",
+      "origem": "https://pypi.org/project/watchdog/7.1.1/",
+      "tipo": "library",
+      "payload": false,
+      "escopo": "ausente do runtime / cadeia de build",
+      "classificacao": "NÃO APLICÁVEL",
+      "spdx": "Apache-2.0",
+      "licenca": "Apache-2.0",
+      "textos": [
+        "python/watchdog-7.1.1/licenses/AUTHORS",
+        "python/watchdog-7.1.1/licenses/COPYING",
+        "python/watchdog-7.1.1/licenses/LICENSE"
+      ],
+      "textos_custodia": [],
+      "requisitos": "Preservar o texto integral da licença e os avisos ou atribuições aplicáveis.",
+      "pendencias": "",
+      "metadados": "watchdog-7.1.1.dist-info",
+      "license_expression_local": "",
+      "license_file_local": [
+        "LICENSE",
+        "COPYING",
+        "AUTHORS"
+      ],
+      "record": "de38f837555fe19deb05a29cbf9f9e2c5cc71a4397e588a3cfa9763fab033737",
+      "entradas_record": 66,
+      "tags_wheel": [
+        "py3-none-win_amd64"
+      ],
+      "depends_on": [],
+      "version_venv": "7.1.1",
+      "wheel": null
+    },
+    {
+      "id": "python:wheel@0.48.0",
+      "nome": "wheel",
+      "versao": "0.48.0",
+      "indice": "wheel",
+      "origem": "https://pypi.org/project/wheel/0.48.0/",
+      "tipo": "library",
+      "payload": false,
+      "escopo": "ausente do runtime / cadeia de build",
+      "classificacao": "NÃO APLICÁVEL",
+      "spdx": "MIT",
+      "licenca": "MIT",
+      "textos": [
+        "python/wheel-0.48.0/licenses/LICENSE.txt"
+      ],
+      "textos_custodia": [],
+      "requisitos": "Preservar o texto integral da licença e os avisos ou atribuições aplicáveis.",
+      "pendencias": "",
+      "metadados": "wheel-0.48.0.dist-info",
+      "license_expression_local": "MIT",
+      "license_file_local": [
+        "LICENSE.txt"
+      ],
+      "record": "e08b9e376651e9b3c09cc5749ba5d4af47ae0e4402308577ef2b2a4e1d2b8d8d",
+      "entradas_record": 37,
+      "tags_wheel": [
+        "py3-none-any"
+      ],
+      "depends_on": [
+        "packaging"
+      ],
+      "version_venv": "0.48.0",
+      "wheel": null
+    },
+    {
+      "id": "python:xlsxwriter@3.3.5",
+      "nome": "xlsxwriter",
+      "versao": "3.3.5",
+      "indice": "xlsxwriter",
+      "origem": "https://pypi.org/project/xlsxwriter/3.3.5/",
+      "tipo": "library",
+      "payload": true,
+      "escopo": "direta no runtime",
+      "classificacao": "APROVADO COM CONDIÇÕES",
+      "spdx": "BSD-2-Clause",
+      "licenca": "BSD-2-Clause",
+      "textos": [
+        "python/xlsxwriter-3.3.5/licenses/LICENSE.txt"
+      ],
+      "textos_custodia": [],
+      "requisitos": "Preservar o texto integral da licença e os avisos ou atribuições aplicáveis.",
+      "pendencias": "",
+      "metadados": "xlsxwriter-3.3.5.dist-info",
+      "license_expression_local": "BSD-2-Clause",
+      "license_file_local": [
+        "LICENSE.txt"
+      ],
+      "record": "da54305f8ffe79fff88f122a639d644fde045c4c73d712f797b2afe9ddd1907d",
+      "entradas_record": 51,
+      "tags_wheel": [
+        "py3-none-any"
+      ],
+      "depends_on": [],
+      "version_venv": "3.3.5",
+      "wheel": null
+    }
+  ],
+  "nativos_e_ferramentas": [
+    {
+      "id": "componente:CPython embarcado@3.14.10",
+      "indice": "CPython embarcado",
+      "nome": "CPython embarcado",
+      "versao": "3.14.10",
+      "licenca": "PSF-2.0 e avisos de componentes",
+      "spdx": "PSF-2.0",
+      "tipo": "library",
+      "escopo": "runtime nativo transitivo",
+      "payload": true,
+      "classificacao": "APROVADO COM CONDIÇÕES",
+      "requisitos": "Conservar licença, avisos e descrição de alterações caso haja modificações.",
+      "pendencias": "O runtime ZIP local de origem e o artefato não trazem o texto global. Incorporar o texto recuperado e os avisos de módulos.",
+      "origem": "https://github.com/flet-dev/python-build/releases/tag/20261027",
+      "grupos_textos": [
+        "cpython-3.14.10"
+      ],
+      "parent": null,
+      "textos": [
+        "nativos/cpython-3.14.10/cpython-3.14.10-LICENSE.txt"
+      ],
+      "textos_custodia": []
+    },
+    {
+      "id": "componente:SQLite do CPython@3.50.4",
+      "indice": "SQLite do CPython",
+      "nome": "SQLite do CPython",
+      "versao": "3.50.4",
+      "licenca": "Domínio público conforme SQLite",
+      "spdx": null,
+      "tipo": "library",
+      "escopo": "runtime nativo transitivo",
+      "payload": true,
+      "classificacao": "APROVADO",
+      "requisitos": "Registrar origem e manter documentação da versão.",
+      "pendencias": "",
+      "origem": "https://www.sqlite.org/copyright.html",
+      "grupos_textos": [],
+      "parent": null,
+      "textos": [],
+      "textos_custodia": []
+    },
+    {
+      "id": "componente:libffi, LibTomMath e módulos C do CPython@não identificadas individualmente",
+      "indice": "libffi, LibTomMath e módulos C do CPython",
+      "nome": "libffi, LibTomMath e módulos C do CPython",
+      "versao": "não identificadas individualmente",
+      "licenca": "Termos por upstream",
+      "spdx": null,
+      "tipo": "library",
+      "escopo": "runtime nativo transitivo",
+      "payload": true,
+      "classificacao": "INDETERMINADO",
+      "requisitos": "Levantar a versão e os avisos dos binários do runtime Python de origem.",
+      "pendencias": "As versões individuais nem sempre constam das informações PE.",
+      "origem": "https://github.com/flet-dev/python-build",
+      "grupos_textos": [],
+      "parent": null,
+      "textos": [],
+      "textos_custodia": []
+    },
+    {
+      "id": "componente:Tcl/Tk@9.0.4 (ProductVersion)",
+      "indice": "Tcl/Tk",
+      "nome": "Tcl/Tk",
+      "versao": "9.0.4 (ProductVersion)",
+      "licenca": "Tcl/Tk license.terms",
+      "spdx": null,
+      "tipo": "library",
+      "escopo": "runtime nativo transitivo",
+      "payload": true,
+      "classificacao": "APROVADO COM CONDIÇÕES",
+      "requisitos": "Preservar os textos Tcl e Tk da linha correspondente.",
+      "pendencias": "",
+      "origem": "https://www.tcl-lang.org/software/tcltk/license.html",
+      "grupos_textos": [
+        "tcl-tk-9.0.4"
+      ],
+      "parent": null,
+      "textos": [
+        "nativos/tcl-tk-9.0.4/tcl-9.0.4-license.terms",
+        "nativos/tcl-tk-9.0.4/tk-9.0.4-license.terms"
+      ],
+      "textos_custodia": []
+    },
+    {
+      "id": "componente:SQLCipher Community@4.20.0",
+      "indice": "SQLCipher Community",
+      "nome": "SQLCipher Community",
+      "versao": "4.20.0",
+      "licenca": "BSD estilo Zetetic com atribuição",
+      "spdx": "BSD-3-Clause",
+      "tipo": "library",
+      "escopo": "runtime nativo de sqlcipher3",
+      "payload": true,
+      "classificacao": "APROVADO COM CONDIÇÕES",
+      "requisitos": "Reproduzir texto integral, copyright e disclaimer em local acessível e preservar licenças do provedor.",
+      "pendencias": "O LICENSE de sqlcipher3 se refere ao wrapper. Acrescentar os termos Community na distribuição e na informação legal.",
+      "origem": "https://www.zetetic.net/sqlcipher/community/",
+      "grupos_textos": [
+        "sqlcipher-4.20.0"
+      ],
+      "parent": "sqlcipher3",
+      "textos": [
+        "nativos/sqlcipher-4.20.0/sqlcipher-4.20.0-LICENSE.md"
+      ],
+      "textos_custodia": []
+    },
+    {
+      "id": "componente:libpq@18.4",
+      "indice": "libpq",
+      "nome": "libpq",
+      "versao": "18.4",
+      "licenca": "PostgreSQL",
+      "spdx": "PostgreSQL",
+      "tipo": "library",
+      "escopo": "runtime nativo de psycopg2-binary",
+      "payload": true,
+      "classificacao": "APROVADO COM CONDIÇÕES",
+      "requisitos": "Preservar COPYRIGHT PostgreSQL da versão identificada.",
+      "pendencias": "",
+      "origem": "https://github.com/postgres/postgres/blob/REL_18_4/COPYRIGHT",
+      "grupos_textos": [
+        "libpq-18.4"
+      ],
+      "parent": "psycopg2-binary",
+      "textos": [
+        "nativos/libpq-18.4/libpq-18.4-COPYRIGHT"
+      ],
+      "textos_custodia": []
+    },
+    {
+      "id": "componente:libsodium@não exposta no PE",
+      "indice": "libsodium",
+      "nome": "libsodium",
+      "versao": "não exposta no PE",
+      "licenca": "ISC, com avisos associados",
+      "spdx": null,
+      "tipo": "library",
+      "escopo": "runtime nativo de PyNaCl",
+      "payload": true,
+      "classificacao": "APROVADO COM CONDIÇÕES",
+      "requisitos": "Preservar o aviso de libsodium e a declaração de origem do wheel.",
+      "pendencias": "Confirmar versão exata com a publicação de origem do wheel.",
+      "origem": "https://github.com/jedisct1/libsodium/blob/master/LICENSE",
+      "grupos_textos": [],
+      "parent": "pynacl",
+      "textos": [],
+      "textos_custodia": []
+    },
+    {
+      "id": "componente:Microsoft ODBC Driver 18 — DLL/RLL@18.6.2.1 (PE)",
+      "indice": "Microsoft ODBC Driver 18 — DLL/RLL",
+      "nome": "Microsoft ODBC Driver 18 — DLL/RLL",
+      "versao": "18.6.2.1 (PE)",
+      "licenca": "EULA ODBC 18 e REDIST",
+      "spdx": null,
+      "tipo": "library",
+      "escopo": "runtime nativo transitivo",
+      "payload": true,
+      "classificacao": "INDETERMINADO",
+      "requisitos": "§2 da EULA e REDIST oficial. Preservar pacote integral autorizado e obter aceite protetivo dos destinatários.",
+      "pendencias": "O formato atual entrega DLL/RLL separadas. Confirmar autorização expressa para o reempacotamento e o aceite aplicável.",
+      "origem": "https://download.microsoft.com/download/1/7/c/17c9447c-dfa6-49e0-abdf-90095a85d986/odbc/eula18/REDIST.TXT",
+      "grupos_textos": [],
+      "parent": "mssql-python-odbc",
+      "textos": [],
+      "textos_custodia": [
+        "python/mssql-python-odbc-18.6.2.2/licenses/mssql_python_odbc/licenses/MICROSOFT_ODBC_DRIVER_FOR_SQL_SERVER_LICENSE.txt",
+        "python/mssql-python-odbc-18.6.2.2/licenses/mssql_python_odbc/licenses/MICROSOFT_VISUAL_STUDIO_LICENSE.txt",
+        "python/mssql-python-odbc-18.6.2.2/mssql_python_odbc/libs/windows/x64/MICROSOFT_ODBC_DRIVER_FOR_SQL_SERVER_LICENSE.txt",
+        "python/mssql-python-odbc-18.6.2.2/mssql_python_odbc/libs/windows/x64/MICROSOFT_VISUAL_STUDIO_LICENSE.txt",
+        "python/mssql-python-odbc-18.6.2.2/mssql_python_odbc/libs/windows/x64/vcredist/MICROSOFT_VISUAL_STUDIO_LICENSE.txt",
+        "nativos/microsoft-odbc-18/microsoft-odbc-redist"
+      ]
+    },
+    {
+      "id": "componente:Microsoft mssql-auth.dll@1.1.3.0",
+      "indice": "Microsoft mssql-auth.dll",
+      "nome": "Microsoft mssql-auth.dll",
+      "versao": "1.1.3.0",
+      "licenca": "Licença Microsoft a vincular à distribuição",
+      "spdx": null,
+      "tipo": "library",
+      "escopo": "runtime nativo transitivo",
+      "payload": true,
+      "classificacao": "INDETERMINADO",
+      "requisitos": "Confirmar autorização e avisos aplicáveis à biblioteca Entra ID.",
+      "pendencias": "A descrição técnica do arquivo não constitui concessão separada.",
+      "origem": "https://github.com/microsoft/mssql-python/blob/main/mssql_python/pybind/README.md",
+      "grupos_textos": [],
+      "parent": "mssql-python-odbc",
+      "textos": [],
+      "textos_custodia": [
+        "python/mssql-python-odbc-18.6.2.2/licenses/mssql_python_odbc/licenses/MICROSOFT_ODBC_DRIVER_FOR_SQL_SERVER_LICENSE.txt",
+        "python/mssql-python-odbc-18.6.2.2/licenses/mssql_python_odbc/licenses/MICROSOFT_VISUAL_STUDIO_LICENSE.txt",
+        "python/mssql-python-odbc-18.6.2.2/mssql_python_odbc/libs/windows/x64/MICROSOFT_ODBC_DRIVER_FOR_SQL_SERVER_LICENSE.txt",
+        "python/mssql-python-odbc-18.6.2.2/mssql_python_odbc/libs/windows/x64/MICROSOFT_VISUAL_STUDIO_LICENSE.txt",
+        "python/mssql-python-odbc-18.6.2.2/mssql_python_odbc/libs/windows/x64/vcredist/MICROSOFT_VISUAL_STUDIO_LICENSE.txt",
+        "nativos/microsoft-odbc-18/microsoft-odbc-redist"
+      ]
+    },
+    {
+      "id": "componente:Microsoft Visual C++ Runtime principal@14.51.36247.0",
+      "indice": "Microsoft Visual C++ Runtime principal",
+      "nome": "Microsoft Visual C++ Runtime principal",
+      "versao": "14.51.36247.0",
+      "licenca": "Microsoft REDIST Visual Studio 2026",
+      "spdx": null,
+      "tipo": "library",
+      "escopo": "runtime nativo direto",
+      "payload": true,
+      "classificacao": "APROVADO COM CONDIÇÕES",
+      "requisitos": "Usar arquivos REDIST autorizados e inalterados, com elegibilidade do distribuidor e condições dos termos 2026.",
+      "pendencias": "Comprovar habilitação do distribuidor e satisfazer o fluxo de termos antes de lançamento.",
+      "origem": "https://learn.microsoft.com/en-us/visualstudio/releases/2026/redistribution",
+      "grupos_textos": [],
+      "parent": null,
+      "textos": [],
+      "textos_custodia": [
+        "nativos/visual-studio-2026/Visual_Studio_2026-License-Community_ENU.docx",
+        "nativos/visual-studio-2026/Visual-C-V14-License-Redistributable_and_Runtime_ENU.docx"
+      ]
+    },
+    {
+      "id": "componente:Microsoft Visual C++ Runtime no mssql-python@14.42.34433.0",
+      "indice": "Microsoft Visual C++ Runtime no mssql-python",
+      "nome": "Microsoft Visual C++ Runtime no mssql-python",
+      "versao": "14.42.34433.0",
+      "licenca": "Microsoft REDIST aplicável",
+      "spdx": null,
+      "tipo": "library",
+      "escopo": "runtime nativo transitivo",
+      "payload": true,
+      "classificacao": "INDETERMINADO",
+      "requisitos": "Vincular os bytes e o canal de origem à lista e aos termos da versão correspondente.",
+      "pendencias": "O texto de ferramentas 2017 entregue com o ODBC não comprova a autorização destas cópias.",
+      "origem": "https://learn.microsoft.com/en-us/cpp/windows/redistributing-visual-cpp-files",
+      "grupos_textos": [],
+      "parent": "mssql-python",
+      "textos": [],
+      "textos_custodia": [
+        "python/mssql-python-odbc-18.6.2.2/licenses/mssql_python_odbc/licenses/MICROSOFT_ODBC_DRIVER_FOR_SQL_SERVER_LICENSE.txt",
+        "python/mssql-python-odbc-18.6.2.2/licenses/mssql_python_odbc/licenses/MICROSOFT_VISUAL_STUDIO_LICENSE.txt",
+        "python/mssql-python-odbc-18.6.2.2/mssql_python_odbc/libs/windows/x64/MICROSOFT_ODBC_DRIVER_FOR_SQL_SERVER_LICENSE.txt",
+        "python/mssql-python-odbc-18.6.2.2/mssql_python_odbc/libs/windows/x64/MICROSOFT_VISUAL_STUDIO_LICENSE.txt",
+        "python/mssql-python-odbc-18.6.2.2/mssql_python_odbc/libs/windows/x64/vcredist/MICROSOFT_VISUAL_STUDIO_LICENSE.txt",
+        "nativos/microsoft-odbc-18/microsoft-odbc-redist"
+      ]
+    },
+    {
+      "id": "componente:Microsoft Visual C++ Runtime no pyodbc@14.40.33810.0",
+      "indice": "Microsoft Visual C++ Runtime no pyodbc",
+      "nome": "Microsoft Visual C++ Runtime no pyodbc",
+      "versao": "14.40.33810.0",
+      "licenca": "Microsoft REDIST aplicável",
+      "spdx": null,
+      "tipo": "library",
+      "escopo": "runtime nativo transitivo",
+      "payload": true,
+      "classificacao": "INDETERMINADO",
+      "requisitos": "Confirmar o direito sobre a cópia renomeada no wheel e atribuições aplicáveis.",
+      "pendencias": "",
+      "origem": "https://learn.microsoft.com/en-us/cpp/windows/redistributing-visual-cpp-files",
+      "grupos_textos": [],
+      "parent": "pyodbc",
+      "textos": [],
+      "textos_custodia": []
+    },
+    {
+      "id": "componente:Microsoft Visual C++ Runtime no IBM CLI@VC12 e VC14 14.29.30139.0",
+      "indice": "Microsoft Visual C++ Runtime no IBM CLI",
+      "nome": "Microsoft Visual C++ Runtime no IBM CLI",
+      "versao": "VC12 e VC14 14.29.30139.0",
+      "licenca": "Microsoft, termos a confirmar",
+      "spdx": null,
+      "tipo": "library",
+      "escopo": "runtime nativo transitivo",
+      "payload": true,
+      "classificacao": "INDETERMINADO",
+      "requisitos": "Vincular as cópias antigas, variantes e arquivos manifesto a autorizações específicas.",
+      "pendencias": "Esses arquivos também estão fora da relação REDIST da IBM auditada.",
+      "origem": "https://www.ibm.com/docs/en/db2/12.1.x?topic=cli-deploying-database-applications",
+      "grupos_textos": [],
+      "parent": "ibm-db",
+      "textos": [],
+      "textos_custodia": []
+    },
+    {
+      "id": "componente:IBM Data Server Driver for ODBC and CLI@12.1.4 / 12.1.4000.3294",
+      "indice": "IBM Data Server Driver for ODBC and CLI",
+      "nome": "IBM Data Server Driver for ODBC and CLI",
+      "versao": "12.1.4 / 12.1.4000.3294",
+      "licenca": "IBM IPLA e LI L-WNKS-F8PR3U",
+      "spdx": null,
+      "tipo": "library",
+      "escopo": "runtime nativo transitivo",
+      "payload": true,
+      "classificacao": "NÃO REDISTRIBUÍVEL",
+      "requisitos": "A LI limita o grant aos arquivos listados em código objeto como parte de aplicação de valor agregado e exige termos de destinatário protetivos.",
+      "pendencias": "90 caminhos listados, 54 fora da lista, incluindo 18 LI, e um auxiliar do wheel. O conjunto inclui binários sem previsão no REDIST.",
+      "origem": "https://www.ibm.com/docs/en/db2/12.1.x?topic=cli-deploying-database-applications",
+      "grupos_textos": [],
+      "parent": "ibm-db",
+      "textos": [],
+      "textos_custodia": [
+        "python/ibm-db-3.4.0/clidriver/license/odbc_notices.rtf",
+        "nativos/ibm-cli-12.1.4/dsdriver_fixlist.html",
+        "nativos/ibm-cli-12.1.4/odbc_REDIST.txt",
+        "nativos/ibm-cli-12.1.4/Windows/odbc_LI_br.rtf",
+        "nativos/ibm-cli-12.1.4/Windows/odbc_LI_cn.rtf",
+        "nativos/ibm-cli-12.1.4/Windows/odbc_LI_cz.rtf",
+        "nativos/ibm-cli-12.1.4/Windows/odbc_LI_de.rtf",
+        "nativos/ibm-cli-12.1.4/Windows/odbc_LI_el.rtf",
+        "nativos/ibm-cli-12.1.4/Windows/odbc_LI_en.rtf",
+        "nativos/ibm-cli-12.1.4/Windows/odbc_LI_es.rtf",
+        "nativos/ibm-cli-12.1.4/Windows/odbc_LI_fr.rtf",
+        "nativos/ibm-cli-12.1.4/Windows/odbc_LI_in.rtf",
+        "nativos/ibm-cli-12.1.4/Windows/odbc_LI_it.rtf",
+        "nativos/ibm-cli-12.1.4/Windows/odbc_LI_jp.rtf",
+        "nativos/ibm-cli-12.1.4/Windows/odbc_LI_kr.rtf",
+        "nativos/ibm-cli-12.1.4/Windows/odbc_LI_lt.rtf",
+        "nativos/ibm-cli-12.1.4/Windows/odbc_LI_pl.rtf",
+        "nativos/ibm-cli-12.1.4/Windows/odbc_LI_ru.rtf",
+        "nativos/ibm-cli-12.1.4/Windows/odbc_LI_sl.rtf",
+        "nativos/ibm-cli-12.1.4/Windows/odbc_LI_tr.rtf",
+        "nativos/ibm-cli-12.1.4/Windows/odbc_LI_tw.rtf"
+      ]
+    },
+    {
+      "id": "componente:IBM GSKit / ICC@8.0.60.7, 8.9.18.9 e versões não expostas",
+      "indice": "IBM GSKit / ICC",
+      "nome": "IBM GSKit / ICC",
+      "versao": "8.0.60.7, 8.9.18.9 e versões não expostas",
+      "licenca": "Termos IBM e de terceiros a confirmar",
+      "spdx": null,
+      "tipo": "library",
+      "escopo": "runtime nativo transitivo",
+      "payload": true,
+      "classificacao": "INDETERMINADO",
+      "requisitos": "Identificar concessão específica de GSKit e ICC além do REDIST CLI.",
+      "pendencias": "Arquivos auditados fora da lista CLI.",
+      "origem": "https://www.ibm.com/docs/en/db2/12.1.x?topic=cli-deploying-database-applications",
+      "grupos_textos": [],
+      "parent": "ibm-db",
+      "textos": [],
+      "textos_custodia": [
+        "python/ibm-db-3.4.0/clidriver/license/odbc_notices.rtf",
+        "nativos/ibm-cli-12.1.4/dsdriver_fixlist.html",
+        "nativos/ibm-cli-12.1.4/odbc_REDIST.txt",
+        "nativos/ibm-cli-12.1.4/Windows/odbc_LI_br.rtf",
+        "nativos/ibm-cli-12.1.4/Windows/odbc_LI_cn.rtf",
+        "nativos/ibm-cli-12.1.4/Windows/odbc_LI_cz.rtf",
+        "nativos/ibm-cli-12.1.4/Windows/odbc_LI_de.rtf",
+        "nativos/ibm-cli-12.1.4/Windows/odbc_LI_el.rtf",
+        "nativos/ibm-cli-12.1.4/Windows/odbc_LI_en.rtf",
+        "nativos/ibm-cli-12.1.4/Windows/odbc_LI_es.rtf",
+        "nativos/ibm-cli-12.1.4/Windows/odbc_LI_fr.rtf",
+        "nativos/ibm-cli-12.1.4/Windows/odbc_LI_in.rtf",
+        "nativos/ibm-cli-12.1.4/Windows/odbc_LI_it.rtf",
+        "nativos/ibm-cli-12.1.4/Windows/odbc_LI_jp.rtf",
+        "nativos/ibm-cli-12.1.4/Windows/odbc_LI_kr.rtf",
+        "nativos/ibm-cli-12.1.4/Windows/odbc_LI_lt.rtf",
+        "nativos/ibm-cli-12.1.4/Windows/odbc_LI_pl.rtf",
+        "nativos/ibm-cli-12.1.4/Windows/odbc_LI_ru.rtf",
+        "nativos/ibm-cli-12.1.4/Windows/odbc_LI_sl.rtf",
+        "nativos/ibm-cli-12.1.4/Windows/odbc_LI_tr.rtf",
+        "nativos/ibm-cli-12.1.4/Windows/odbc_LI_tw.rtf"
+      ]
+    },
+    {
+      "id": "componente:Oracle Instant Client / oci.dll@externa, versão indeterminada",
+      "indice": "Oracle Instant Client / oci.dll",
+      "nome": "Oracle Instant Client / oci.dll",
+      "versao": "externa, versão indeterminada",
+      "licenca": "Oracle OTN Instant Client",
+      "spdx": null,
+      "tipo": "library",
+      "escopo": "dependência nativa opcional de usuário",
+      "payload": false,
+      "classificacao": "NÃO APLICÁVEL",
+      "requisitos": "Para eventual distribuição em conjunto, verificar a edição e executar acordo com termos exigidos pela Oracle.",
+      "pendencias": "",
+      "origem": "https://www.oracle.com/downloads/licenses/instant-client-lic.html",
+      "grupos_textos": [],
+      "parent": "oracledb",
+      "textos": [],
+      "textos_custodia": []
+    },
+    {
+      "id": "componente:Firebird fbclient@externa, versão indeterminada",
+      "indice": "Firebird fbclient",
+      "nome": "Firebird fbclient",
+      "versao": "externa, versão indeterminada",
+      "licenca": "IPL/IDPL segundo origem e arquivo",
+      "spdx": null,
+      "tipo": "library",
+      "escopo": "dependência nativa de usuário",
+      "payload": false,
+      "classificacao": "NÃO APLICÁVEL",
+      "requisitos": "Para eventual distribuição, identificar versão, fornecer fonte correspondente e preservar avisos.",
+      "pendencias": "",
+      "origem": "https://www.firebirdsql.org/manual/qsg25-firebird-licenses.html",
+      "grupos_textos": [],
+      "parent": "firebird-driver",
+      "textos": [],
+      "textos_custodia": []
+    },
+    {
+      "id": "componente:Flutter Engine@3.47.9 / 89c39edfdfae2",
+      "indice": "Flutter Engine",
+      "nome": "Flutter Engine",
+      "versao": "3.47.9 / 89c39edfdfae2",
+      "licenca": "BSD-3-Clause e termos dos componentes do motor",
+      "spdx": "BSD-3-Clause",
+      "tipo": "library",
+      "escopo": "runtime nativo direto",
+      "payload": true,
+      "classificacao": "APROVADO COM CONDIÇÕES",
+      "requisitos": "Conservar o NOTICES íntegro e os avisos do motor e dos recursos.",
+      "pendencias": "",
+      "origem": "https://docs.flutter.dev/resources/faq#which-software-licenses-apply-to-flutter-and-its-dependencies",
+      "grupos_textos": [
+        "flutter-3.47.9"
+      ],
+      "parent": null,
+      "textos": [
+        "nativos/flutter-3.47.9/flutter-NOTICES-original.txt",
+        "nativos/flutter-3.47.9/LICENSE",
+        "nativos/flutter-3.47.9/engine-LICENSE"
+      ],
+      "textos_custodia": []
+    },
+    {
+      "id": "componente:Dart SDK e runtime AOT@3.13.7",
+      "indice": "Dart SDK e runtime AOT",
+      "nome": "Dart SDK e runtime AOT",
+      "versao": "3.13.7",
+      "licenca": "BSD-3-Clause e avisos de dependências",
+      "spdx": "BSD-3-Clause",
+      "tipo": "library",
+      "escopo": "build e runtime nativo no motor/AOT",
+      "payload": true,
+      "classificacao": "APROVADO COM CONDIÇÕES",
+      "requisitos": "Preservar licença e avisos da distribuição efetiva.",
+      "pendencias": "",
+      "origem": "https://dart.dev/tools/sdk/archive",
+      "grupos_textos": [
+        "dart-3.13.7"
+      ],
+      "parent": null,
+      "textos": [
+        "nativos/dart-3.13.7/LICENSE"
+      ],
+      "textos_custodia": []
+    },
+    {
+      "id": "componente:dart_bridge@1.11.0",
+      "indice": "dart_bridge",
+      "nome": "dart_bridge",
+      "versao": "1.11.0",
+      "licenca": "MIT",
+      "spdx": "MIT",
+      "tipo": "library",
+      "escopo": "runtime nativo transitivo",
+      "payload": true,
+      "classificacao": "APROVADO COM CONDIÇÕES",
+      "requisitos": "Preservar os avisos da versão compilada no runtime.",
+      "pendencias": "",
+      "origem": "https://github.com/flet-dev/dart-bridge/releases/tag/v1.11.0",
+      "grupos_textos": [
+        "dart-bridge-1.11.0"
+      ],
+      "parent": null,
+      "textos": [
+        "nativos/dart-bridge-1.11.0/dart-bridge-1.11.0-LICENSE.txt"
+      ],
+      "textos_custodia": []
+    },
+    {
+      "id": "componente:Fontes Flutter, CupertinoIcons e KaTeX@ver inventário de assets",
+      "indice": "Fontes Flutter, CupertinoIcons e KaTeX",
+      "nome": "Fontes Flutter, CupertinoIcons e KaTeX",
+      "versao": "ver inventário de assets",
+      "licenca": "Licenças por recurso",
+      "spdx": null,
+      "tipo": "library",
+      "escopo": "runtime de interface transitivo",
+      "payload": true,
+      "classificacao": "APROVADO COM CONDIÇÕES",
+      "requisitos": "Preservar os avisos específicos de fontes e o arquivo agregado.",
+      "pendencias": "Os 20 KaTeX identificam OFL-1.1. Material Icons e CupertinoIcons exigem reconciliação com os avisos upstream.",
+      "origem": "https://docs.flutter.dev/resources/faq#which-software-licenses-apply-to-flutter-and-its-dependencies",
+      "grupos_textos": [
+        "flutter-3.47.9"
+      ],
+      "parent": null,
+      "textos": [
+        "nativos/flutter-3.47.9/flutter-NOTICES-original.txt",
+        "nativos/flutter-3.47.9/LICENSE",
+        "nativos/flutter-3.47.9/engine-LICENSE"
+      ],
+      "textos_custodia": []
+    },
+    {
+      "id": "componente:Shims de console Windows@1.1.0.14 (PE)",
+      "indice": "Shims de console Windows",
+      "nome": "Shims de console Windows",
+      "versao": "1.1.0.14 (PE)",
+      "licenca": "Origem e termos não confirmados",
+      "spdx": null,
+      "tipo": "library",
+      "escopo": "arquivos executáveis transitivos no payload",
+      "payload": true,
+      "classificacao": "INDETERMINADO",
+      "requisitos": "Identificar gerador, licença do launcher e código enraizado no binário.",
+      "pendencias": "Oito lançadores fora dos RECORD dos wheels no payload.",
+      "origem": "Inventário PE e arquivos dos dois CABs",
+      "grupos_textos": [],
+      "parent": null,
+      "textos": [],
+      "textos_custodia": []
+    },
+    {
+      "id": "componente:WiX Toolset@7.0.1",
+      "indice": "WiX Toolset",
+      "nome": "WiX Toolset",
+      "versao": "7.0.1",
+      "licenca": "MS-RL e OSMF EULA para releases oficiais",
+      "spdx": "MS-RL",
+      "tipo": "application",
+      "escopo": "ferramenta de build",
+      "payload": false,
+      "classificacao": "NÃO APLICÁVEL",
+      "requisitos": "Verificar a incidência do OSMF sobre o usuário do binário oficial e satisfazer os termos.",
+      "pendencias": "",
+      "origem": "https://github.com/wixtoolset/wix/blob/v7.0.1/OSMFEULA.txt",
+      "grupos_textos": [
+        "wix-7.0.1"
+      ],
+      "parent": null,
+      "textos": [
+        "nativos/wix-7.0.1/wix-7.0.1-LICENSE.txt",
+        "nativos/wix-7.0.1/wix-7.0.1-OSMFEULA.txt"
+      ],
+      "textos_custodia": []
+    },
+    {
+      "id": "componente:WiX UI Extension@7.0.1",
+      "indice": "WiX UI Extension",
+      "nome": "WiX UI Extension",
+      "versao": "7.0.1",
+      "licenca": "MS-RL e OSMF para ferramenta oficial",
+      "spdx": "MS-RL",
+      "tipo": "library",
+      "escopo": "build. Dados de UI incorporados ao MSI",
+      "payload": true,
+      "classificacao": "APROVADO COM CONDIÇÕES",
+      "requisitos": "Conservar atribuições, licença e fonte correspondente dos recursos fornecidos pelo WiX.",
+      "pendencias": "",
+      "origem": "https://github.com/wixtoolset/wix/tree/v7.0.1",
+      "grupos_textos": [
+        "wix-7.0.1"
+      ],
+      "parent": null,
+      "textos": [
+        "nativos/wix-7.0.1/wix-7.0.1-LICENSE.txt",
+        "nativos/wix-7.0.1/wix-7.0.1-OSMFEULA.txt"
+      ],
+      "textos_custodia": []
+    },
+    {
+      "id": "componente:WiX Util Extension / Wix4UtilCA_X64@7.0.1",
+      "indice": "WiX Util Extension / Wix4UtilCA_X64",
+      "nome": "WiX Util Extension / Wix4UtilCA_X64",
+      "versao": "7.0.1",
+      "licenca": "MS-RL",
+      "spdx": "MS-RL",
+      "tipo": "library",
+      "escopo": "ação nativa transitiva no MSI",
+      "payload": true,
+      "classificacao": "APROVADO COM CONDIÇÕES",
+      "requisitos": "Fornecer a fonte correspondente à ação embutida e o texto MS-RL, além de preservar os avisos.",
+      "pendencias": "O MSI atual não contém essa documentação.",
+      "origem": "https://github.com/wixtoolset/wix/tree/v7.0.1",
+      "grupos_textos": [
+        "wix-7.0.1"
+      ],
+      "parent": null,
+      "textos": [
+        "nativos/wix-7.0.1/wix-7.0.1-LICENSE.txt",
+        "nativos/wix-7.0.1/wix-7.0.1-OSMFEULA.txt"
+      ],
+      "textos_custodia": []
+    },
+    {
+      "id": "componente:Visual Studio Community@2026 / 18.11.12402.416",
+      "indice": "Visual Studio Community",
+      "nome": "Visual Studio Community",
+      "versao": "2026 / 18.11.12402.416",
+      "licenca": "Termos da edição Community",
+      "spdx": null,
+      "tipo": "application",
+      "escopo": "ferramenta de build",
+      "payload": false,
+      "classificacao": "NÃO APLICÁVEL",
+      "requisitos": "Confirmar elegibilidade individual ou organizacional e utilizar somente arquivos autorizados para redistribuição.",
+      "pendencias": "",
+      "origem": "https://visualstudio.microsoft.com/license-terms/",
+      "grupos_textos": [],
+      "parent": null,
+      "textos": [],
+      "textos_custodia": []
+    },
+    {
+      "id": "componente:MSVC v145, Windows SDK e CMake do Visual Studio@VS 2026 / CMake 4.3.1-msvc1",
+      "indice": "MSVC v145, Windows SDK e CMake do Visual Studio",
+      "nome": "MSVC v145, Windows SDK e CMake do Visual Studio",
+      "versao": "VS 2026 / CMake 4.3.1-msvc1",
+      "licenca": "Termos Microsoft e licenças próprias do CMake",
+      "spdx": null,
+      "tipo": "application",
+      "escopo": "ferramentas nativas de build",
+      "payload": false,
+      "classificacao": "NÃO APLICÁVEL",
+      "requisitos": "Conferir termos de uso das ferramentas e analisar separadamente redistribuíveis Microsoft.",
+      "pendencias": "",
+      "origem": "https://learn.microsoft.com/en-us/visualstudio/releases/2026/redistribution",
+      "grupos_textos": [],
+      "parent": null,
+      "textos": [],
+      "textos_custodia": []
+    },
+    {
+      "id": "componente:.NET e NuGet usados com WiX@alvo .NET 8.0 do WiX 7.0.1",
+      "indice": ".NET e NuGet usados com WiX",
+      "nome": ".NET e NuGet usados com WiX",
+      "versao": "alvo .NET 8.0 do WiX 7.0.1",
+      "licenca": "Licenças próprias das ferramentas",
+      "spdx": null,
+      "tipo": "application",
+      "escopo": "ferramentas de build",
+      "payload": false,
+      "classificacao": "NÃO APLICÁVEL",
+      "requisitos": "Preservar termos do runtime da ferramenta se houver distribuição futura do toolchain.",
+      "pendencias": "",
+      "origem": "https://dotnet.microsoft.com/en-us/platform/free",
+      "grupos_textos": [],
+      "parent": null,
+      "textos": [],
+      "textos_custodia": []
+    },
+    {
+      "id": "componente:CPython da venv@3.14.0",
+      "indice": "CPython da venv",
+      "nome": "CPython da venv",
+      "versao": "3.14.0",
+      "licenca": "PSF-2.0 e avisos de componentes",
+      "spdx": "PSF-2.0",
+      "tipo": "application",
+      "escopo": "ferramenta de build e desenvolvimento",
+      "payload": false,
+      "classificacao": "NÃO APLICÁVEL",
+      "requisitos": "Licenças do interpretador do ambiente. O CPython embarcado tem versão e origens separadas.",
+      "pendencias": "",
+      "origem": "https://www.python.org/downloads/release/python-3140/",
+      "grupos_textos": [],
+      "parent": null,
+      "textos": [],
+      "textos_custodia": []
+    },
+    {
+      "id": "componente:uv@0.9.17 disponível no host",
+      "indice": "uv",
+      "nome": "uv",
+      "versao": "0.9.17 disponível no host",
+      "licenca": "MIT OR Apache-2.0",
+      "spdx": "MIT OR Apache-2.0",
+      "tipo": "application",
+      "escopo": "ferramenta de resolução e build",
+      "payload": false,
+      "classificacao": "NÃO APLICÁVEL",
+      "requisitos": "Preservar avisos da ferramenta caso redistribuída. Identificar a origem dos shims separadamente.",
+      "pendencias": "",
+      "origem": "https://github.com/astral-sh/uv",
+      "grupos_textos": [],
+      "parent": null,
+      "textos": [],
+      "textos_custodia": []
+    },
+    {
+      "id": "componente:OpenSSL em CPython@3.5.9",
+      "indice": "OpenSSL em CPython",
+      "nome": "OpenSSL em CPython",
+      "versao": "3.5.9",
+      "licenca": "Apache-2.0",
+      "spdx": "Apache-2.0",
+      "tipo": "library",
+      "escopo": "runtime nativo transitivo",
+      "payload": true,
+      "classificacao": "APROVADO COM CONDIÇÕES",
+      "requisitos": "Preservar licença e avisos da versão efetivamente incorporada.",
+      "pendencias": "",
+      "origem": "https://www.openssl-library.org/source/license/index.html",
+      "grupos_textos": [
+        "openssl-3.5.9"
+      ],
+      "parent": null,
+      "textos": [
+        "nativos/openssl-3.5.9/openssl-3.5.9-LICENSE.txt"
+      ],
+      "textos_custodia": []
+    },
+    {
+      "id": "componente:OpenSSL em SQLCipher@3.6.0",
+      "indice": "OpenSSL em SQLCipher",
+      "nome": "OpenSSL em SQLCipher",
+      "versao": "3.6.0",
+      "licenca": "Apache-2.0",
+      "spdx": "Apache-2.0",
+      "tipo": "library",
+      "escopo": "runtime nativo transitivo",
+      "payload": true,
+      "classificacao": "APROVADO COM CONDIÇÕES",
+      "requisitos": "Preservar licença e avisos da versão efetivamente incorporada.",
+      "pendencias": "",
+      "origem": "https://www.openssl-library.org/source/license/index.html",
+      "grupos_textos": [
+        "openssl-3.6.0"
+      ],
+      "parent": "sqlcipher3",
+      "textos": [
+        "nativos/openssl-3.6.0/openssl-3.6.0-LICENSE.txt"
+      ],
+      "textos_custodia": []
+    },
+    {
+      "id": "componente:OpenSSL em libpq em psycopg2-binary@3.6.3",
+      "indice": "OpenSSL em libpq em psycopg2-binary",
+      "nome": "OpenSSL em libpq em psycopg2-binary",
+      "versao": "3.6.3",
+      "licenca": "Apache-2.0",
+      "spdx": "Apache-2.0",
+      "tipo": "library",
+      "escopo": "runtime nativo transitivo",
+      "payload": true,
+      "classificacao": "APROVADO COM CONDIÇÕES",
+      "requisitos": "Preservar licença e avisos da versão efetivamente incorporada.",
+      "pendencias": "",
+      "origem": "https://www.openssl-library.org/source/license/index.html",
+      "grupos_textos": [
+        "openssl-3.6.3"
+      ],
+      "parent": "psycopg2-binary",
+      "textos": [
+        "nativos/openssl-3.6.3/openssl-3.6.3-LICENSE.txt"
+      ],
+      "textos_custodia": []
+    },
+    {
+      "id": "componente:OpenSSL em cryptography@4.0.3",
+      "indice": "OpenSSL em cryptography",
+      "nome": "OpenSSL em cryptography",
+      "versao": "4.0.3",
+      "licenca": "Apache-2.0",
+      "spdx": "Apache-2.0",
+      "tipo": "library",
+      "escopo": "runtime nativo transitivo",
+      "payload": true,
+      "classificacao": "APROVADO COM CONDIÇÕES",
+      "requisitos": "Preservar licença e avisos da versão efetivamente incorporada.",
+      "pendencias": "",
+      "origem": "https://www.openssl-library.org/source/license/index.html",
+      "grupos_textos": [
+        "openssl-4.0.3"
+      ],
+      "parent": "cryptography",
+      "textos": [
+        "nativos/openssl-4.0.3/openssl-4.0.3-LICENSE.txt"
+      ],
+      "textos_custodia": []
+    },
+    {
+      "id": "componente:battery_plus@7.1.2",
+      "indice": "battery_plus",
+      "nome": "battery_plus",
+      "versao": "7.1.2",
+      "licenca": "BSD-3-Clause",
+      "spdx": "BSD-3-Clause",
+      "tipo": "library",
+      "escopo": "plugin Flutter nativo transitivo",
+      "payload": true,
+      "classificacao": "APROVADO COM CONDIÇÕES",
+      "requisitos": "Preservar o aviso original do plugin junto aos avisos Flutter.",
+      "pendencias": "Versão candidata no cache Pub. O PE não expõe a versão do pacote.",
+      "origem": "https://pub.dev/packages/battery_plus",
+      "grupos_textos": [
+        "battery_plus"
+      ],
+      "parent": null,
+      "textos": [
+        "nativos/battery_plus-7.1.2/LICENSE"
+      ],
+      "textos_custodia": []
+    },
+    {
+      "id": "componente:connectivity_plus@7.3.1",
+      "indice": "connectivity_plus",
+      "nome": "connectivity_plus",
+      "versao": "7.3.1",
+      "licenca": "BSD-3-Clause",
+      "spdx": "BSD-3-Clause",
+      "tipo": "library",
+      "escopo": "plugin Flutter nativo transitivo",
+      "payload": true,
+      "classificacao": "APROVADO COM CONDIÇÕES",
+      "requisitos": "Preservar o aviso original do plugin junto aos avisos Flutter.",
+      "pendencias": "Versão candidata no cache Pub. O PE não expõe a versão do pacote.",
+      "origem": "https://pub.dev/packages/connectivity_plus",
+      "grupos_textos": [
+        "connectivity_plus"
+      ],
+      "parent": null,
+      "textos": [
+        "nativos/connectivity_plus-7.3.1/LICENSE"
+      ],
+      "textos_custodia": []
+    },
+    {
+      "id": "componente:jni@1.0.0 ou 1.2.1",
+      "indice": "jni",
+      "nome": "jni",
+      "versao": "1.0.0 ou 1.2.1",
+      "licenca": "BSD-3-Clause",
+      "spdx": "BSD-3-Clause",
+      "tipo": "library",
+      "escopo": "plugin Flutter nativo transitivo",
+      "payload": true,
+      "classificacao": "APROVADO COM CONDIÇÕES",
+      "requisitos": "Preservar o aviso original do plugin junto aos avisos Flutter.",
+      "pendencias": "Versão candidata no cache Pub. O PE não expõe a versão do pacote.",
+      "origem": "https://pub.dev/packages/jni",
+      "grupos_textos": [
+        "jni"
+      ],
+      "parent": null,
+      "textos": [
+        "nativos/jni-1.0.0/LICENSE",
+        "nativos/jni-1.2.1/LICENSE"
+      ],
+      "textos_custodia": []
+    },
+    {
+      "id": "componente:pasteboard@0.5.0",
+      "indice": "pasteboard",
+      "nome": "pasteboard",
+      "versao": "0.5.0",
+      "licenca": "Apache-2.0",
+      "spdx": "Apache-2.0",
+      "tipo": "library",
+      "escopo": "plugin Flutter nativo transitivo",
+      "payload": true,
+      "classificacao": "APROVADO COM CONDIÇÕES",
+      "requisitos": "Preservar o aviso original do plugin junto aos avisos Flutter.",
+      "pendencias": "Versão candidata no cache Pub. O PE não expõe a versão do pacote.",
+      "origem": "https://pub.dev/packages/pasteboard",
+      "grupos_textos": [
+        "pasteboard"
+      ],
+      "parent": null,
+      "textos": [
+        "nativos/pasteboard-0.5.0/LICENSE"
+      ],
+      "textos_custodia": []
+    },
+    {
+      "id": "componente:screen_retriever_windows@0.2.2",
+      "indice": "screen_retriever_windows",
+      "nome": "screen_retriever_windows",
+      "versao": "0.2.2",
+      "licenca": "MIT",
+      "spdx": "MIT",
+      "tipo": "library",
+      "escopo": "plugin Flutter nativo transitivo",
+      "payload": true,
+      "classificacao": "APROVADO COM CONDIÇÕES",
+      "requisitos": "Preservar o aviso original do plugin junto aos avisos Flutter.",
+      "pendencias": "Versão candidata no cache Pub. O PE não expõe a versão do pacote.",
+      "origem": "https://pub.dev/packages/screen_retriever_windows",
+      "grupos_textos": [
+        "screen_retriever_windows"
+      ],
+      "parent": null,
+      "textos": [
+        "nativos/screen_retriever_windows-0.2.2/LICENSE"
+      ],
+      "textos_custodia": []
+    },
+    {
+      "id": "componente:serious_python_windows@6.1.4",
+      "indice": "serious_python_windows",
+      "nome": "serious_python_windows",
+      "versao": "6.1.4",
+      "licenca": "Apache-2.0",
+      "spdx": "Apache-2.0",
+      "tipo": "library",
+      "escopo": "plugin Flutter nativo transitivo",
+      "payload": true,
+      "classificacao": "APROVADO COM CONDIÇÕES",
+      "requisitos": "Preservar o aviso original do plugin junto aos avisos Flutter.",
+      "pendencias": "Versão candidata no cache Pub. O PE não expõe a versão do pacote.",
+      "origem": "https://pub.dev/packages/serious_python_windows",
+      "grupos_textos": [
+        "serious_python_windows"
+      ],
+      "parent": null,
+      "textos": [
+        "nativos/serious_python_windows-6.1.4/LICENSE"
+      ],
+      "textos_custodia": []
+    },
+    {
+      "id": "componente:share_plus@13.3.1",
+      "indice": "share_plus",
+      "nome": "share_plus",
+      "versao": "13.3.1",
+      "licenca": "BSD-3-Clause",
+      "spdx": "BSD-3-Clause",
+      "tipo": "library",
+      "escopo": "plugin Flutter nativo transitivo",
+      "payload": true,
+      "classificacao": "APROVADO COM CONDIÇÕES",
+      "requisitos": "Preservar o aviso original do plugin junto aos avisos Flutter.",
+      "pendencias": "Versão candidata no cache Pub. O PE não expõe a versão do pacote.",
+      "origem": "https://pub.dev/packages/share_plus",
+      "grupos_textos": [
+        "share_plus"
+      ],
+      "parent": null,
+      "textos": [
+        "nativos/share_plus-13.3.1/LICENSE"
+      ],
+      "textos_custodia": []
+    },
+    {
+      "id": "componente:url_launcher_windows@3.1.4, 3.1.5 ou 3.1.7",
+      "indice": "url_launcher_windows",
+      "nome": "url_launcher_windows",
+      "versao": "3.1.4, 3.1.5 ou 3.1.7",
+      "licenca": "BSD-3-Clause",
+      "spdx": "BSD-3-Clause",
+      "tipo": "library",
+      "escopo": "plugin Flutter nativo transitivo",
+      "payload": true,
+      "classificacao": "APROVADO COM CONDIÇÕES",
+      "requisitos": "Preservar o aviso original do plugin junto aos avisos Flutter.",
+      "pendencias": "Versão candidata no cache Pub. O PE não expõe a versão do pacote.",
+      "origem": "https://pub.dev/packages/url_launcher_windows",
+      "grupos_textos": [
+        "url_launcher_windows"
+      ],
+      "parent": null,
+      "textos": [
+        "nativos/url_launcher_windows-3.1.4/LICENSE",
+        "nativos/url_launcher_windows-3.1.5/LICENSE",
+        "nativos/url_launcher_windows-3.1.7/LICENSE"
+      ],
+      "textos_custodia": []
+    },
+    {
+      "id": "componente:window_manager@0.5.2",
+      "indice": "window_manager",
+      "nome": "window_manager",
+      "versao": "0.5.2",
+      "licenca": "MIT",
+      "spdx": "MIT",
+      "tipo": "library",
+      "escopo": "plugin Flutter nativo transitivo",
+      "payload": true,
+      "classificacao": "APROVADO COM CONDIÇÕES",
+      "requisitos": "Preservar o aviso original do plugin junto aos avisos Flutter.",
+      "pendencias": "Versão candidata no cache Pub. O PE não expõe a versão do pacote.",
+      "origem": "https://pub.dev/packages/window_manager",
+      "grupos_textos": [
+        "window_manager"
+      ],
+      "parent": null,
+      "textos": [
+        "nativos/window_manager-0.5.2/LICENSE"
+      ],
+      "textos_custodia": []
+    }
+  ]
+}
