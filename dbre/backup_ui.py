@@ -131,6 +131,17 @@ class BackupPanel:
     def _show_export(self, review):
         preferences = [ft.Checkbox(label=_preference_text(*item), value=item[0] not in _LOCAL_PREFERENCES)
                        for item in review.preferences]
+        preference_notes = []
+        if review.missing_preferences:
+            missing = ', '.join(_PREFERENCES[name] for name in review.missing_preferences)
+            preference_notes.append(ft.Text(
+                f'Não gravadas no cofre ({len(review.missing_preferences)}): {missing}. '
+                'Para incluí-las, confira a guia Geral, clique em Salvar e gere um novo backup.', size=13))
+        if review.invalid_preferences:
+            invalid = ', '.join(_PREFERENCES[name] for name in review.invalid_preferences)
+            preference_notes.append(ft.Text(
+                f'Valores incompatíveis com o formato portátil ({len(review.invalid_preferences)}): {invalid}. '
+                'Revise e salve as configurações na guia Geral antes de gerar outro backup.', size=13))
         drivers = [ft.Checkbox(label=name, value=True) for name in review.odbc_drivers]
         prompts = {}
         selected_prompts = {}
@@ -396,7 +407,9 @@ class BackupPanel:
                 message = (f'Backup salvo: {result.preferences} preferências, '
                            f'{result.odbc_drivers} sugestões ODBC, {result.prompts} prompts. '
                            f'Não incluídos: {omitted[0]} preferências, {omitted[1]} sugestões ODBC, '
-                           f'{omitted[2]} prompts (inclusive duplicados, quando houver).')
+                           f'{omitted[2]} prompts (inclusive duplicados, quando houver). '
+                           f'Preferências sem registro no cofre: {len(review.missing_preferences)}; '
+                           f'preferências incompatíveis: {len(review.invalid_preferences)}.')
                 self._message(message)
                 self._notice('Backup exportado com sucesso', message)
 
@@ -425,6 +438,8 @@ class BackupPanel:
             ft.Text('Atenção: o arquivo de backup é texto legível, sem criptografia.', size=13),
             ft.Text(f'{review.omitted} valores fora da projeção portátil (dados locais, desconhecidos ou inválidos).', size=12),
             ft.Text('Preferências gerais', weight=ft.FontWeight.W_600),
+            ft.Text(f'{len(review.preferences)} de {len(_PREFERENCES)} preferências gravadas e elegíveis.', size=13),
+            *preference_notes,
             ft.Text('Host/IP e diretório podem revelar informações locais. Selecione-os se desejar incluí-los.', size=12),
             ft.TextButton('Selecionar todas as preferências', on_click=select_all_preferences),
             *preferences,
