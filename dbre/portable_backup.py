@@ -35,6 +35,10 @@ _AUDIT_LOCK = threading.Lock()
 class PromptReview:
     position: int
     candidate: PublicPrompt | None
+    # Local-only values: never include these in BackupData, the checksum or logs.
+    local_title: str | None = None
+    local_body: str | None = None
+    rejection: str | None = None
 
 
 @dataclass(frozen=True, repr=False)
@@ -143,14 +147,21 @@ def _export_review(snapshot: dict, cancel) -> ExportReview:
     for index, stage in enumerate(stages, start=2):
         _cancel_if_requested(cancel)
         candidate = None
+        title = body = None
+        rejection = None
         if type(stage) is dict:
+            raw_title, raw_body = stage.get('title'), stage.get('body')
+            title = raw_title if type(raw_title) is str else None
+            body = raw_body if type(raw_body) is str else None
             try:
-                candidate = validate_prompt(stage.get('title'), stage.get('body'))
-            except BackupError:
+                candidate = validate_prompt(title, body)
+            except BackupError as exc:
+                rejection = exc.code
                 omitted += 1
         else:
+            rejection = 'TEXTO'
             omitted += 1
-        prompts.append(PromptReview(index, candidate))
+        prompts.append(PromptReview(index, candidate, title, body, rejection))
     return ExportReview(preferences, odbc, tuple(prompts), omitted)
 
 

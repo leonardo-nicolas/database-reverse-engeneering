@@ -400,6 +400,20 @@ class BackupTabTests(BackupVaultFixture, unittest.IsolatedAsyncioTestCase):
                          ['Geral', 'Prompt IA', 'Conexões salvas', 'Atualizações', 'Drivers Python', 'Backup'])
         return page, views.controls[-1].content
 
+    async def test_empty_and_unsaved_prompt_review_are_explicit(self):
+        from dbre.backup_ui import BackupPanel
+
+        page = RecordingPage()
+        panel = BackupPanel(page, self.source, lambda result: None, lambda: False)
+        await panel._prepare_export(None)
+        self.assertTrue(any('Nenhuma etapa personalizada salva' in str(getattr(item, 'value', ''))
+                            for item in walk(panel.view)))
+        panel.prompts_dirty = lambda: True
+        with patch.object(panel.service, 'prepare_export') as prepare:
+            await panel._prepare_export(None)
+            prepare.assert_not_called()
+        self.assertIn('alterações não salvas', panel.status.value)
+
     async def test_export_review_import_confirmation_and_live_refresh(self):
         marker = 'CANARIO DE PRÉVIA EXCLUÍDO'
         self.source.put('preferences', {'theme': 'light', 'engine': 'oracle'})
@@ -415,6 +429,23 @@ class BackupTabTests(BackupVaultFixture, unittest.IsolatedAsyncioTestCase):
         find(first, label='Revisei esta cópia e confirmo que é pública').value = True
         self.assertEqual(find(second, label='Título público').value, '')
         self.assertEqual(find(second, label='Instruções públicas em Markdown').value, '')
+        blocked = find(second, label='Revisei esta cópia e confirmo que é pública')
+        self.assertTrue(blocked.disabled)
+        self.assertTrue(any(PUBLIC.title in str(getattr(item, 'value', '')) for item in walk(first)))
+        reveal = find(second, text='Exibir/ocultar original local')
+        reveal.on_click(None)
+        self.assertTrue(any(marker in str(getattr(item, 'value', '')) for item in walk(second)))
+        find(second, text='Usar original como cópia para revisar').on_click(SimpleNamespace())
+        self.assertEqual(find(second, label='Título público').value, marker)
+        self.assertTrue(blocked.disabled)
+        self.assertFalse(blocked.value)
+        reveal.on_click(None)
+        # Even a simulated programmatic check cannot bypass validation.
+        blocked.value = True
+        with patch.object(ft, 'FilePicker') as picker:
+            await find(panel, text='Escolher pasta e salvar').on_click(None)
+            picker.assert_not_called()
+        blocked.value = False
         with patch.object(ft, 'FilePicker', return_value=SimpleNamespace(
                 get_directory_path=AsyncMock(return_value=str(self.output)))):
             await find(panel, text='Escolher pasta e salvar').on_click(None)

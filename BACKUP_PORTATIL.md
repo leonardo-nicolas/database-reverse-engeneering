@@ -1,6 +1,6 @@
 # Backup portátil do Assistente de Engenharia Reversa
 
-Abra **Configurações → Backup**. Em **Gerar backup**, selecione as preferências e sugestões de driver que deseja levar. Expanda cada prompt que deseja compartilhar, revise a cópia e marque a classificação pública. Uma cópia com sinais de conteúdo sensível começa em branco. Você pode escrever uma versão pública sem alterar o prompt original. Escolha a pasta e um nome novo para o arquivo.
+Abra **Configurações → Backup**. Em **Gerar backup**, selecione as preferências e sugestões de driver que deseja levar. Expanda cada prompt que deseja compartilhar, revise a cópia e marque a classificação pública. A lista informa a quantidade de etapas salvas e identifica as cópias elegíveis pelo título. Uma cópia sinalizada começa em branco, com o motivo da restrição e o botão Exibir/ocultar original local. O original só é exibido após essa ação, em texto literal; o usuário pode usá-lo como ponto de partida para uma cópia revisada. A confirmação permanece desabilitada enquanto a cópia não passar pela política. Nenhuma edição da revisão altera o prompt original. Salve as alterações da guia Prompt IA antes de gerar o backup. Escolha a pasta e um nome novo para o arquivo.
 
 No destino, abra o aplicativo com o cofre local e use **Analisar arquivo**. A análise mostra a versão, as entradas sanitizadas e sua situação. Selecione os itens desejados, revise os conflitos e confirme **Restaurar backup**. Novos valores de preferências e sugestões de driver vêm marcados. Prompts e substituições exigem seleção individual. As alterações confirmadas são persistidas ao concluir a restauração.
 
@@ -53,7 +53,7 @@ O arquivo comporta até 4 MiB e 200 prompts, com até 200 caracteres no título 
 
 ### Texto público
 
-A revisão é local. A política bloqueia sinais de credenciais, PEM, OpenSSH, segredos cifrados, endereços, domínios, URLs, caminhos e referências Markdown ou HTML que possam abrir recursos externos. A presença de um endereço público ou de um campo de senha vazio não torna um perfil elegível. Candidatos sinalizados ficam fora da prévia do texto original. A mesma validação roda na importação antes de mostrar o arquivo.
+A revisão é local. A política bloqueia sinais de credenciais, PEM, OpenSSH, segredos cifrados, endereços, domínios, URLs, caminhos e referências Markdown ou HTML que possam abrir recursos externos. A presença de um endereço público ou de um campo de senha vazio não torna um perfil elegível. Candidatos sinalizados ficam ocultos inicialmente; a exibição explícita do original é somente local e não autoriza exportação. A política conservadora pode sinalizar construções SQL qualificadas, referências Markdown e outros textos legítimos. O conteúdo original não é gravado automaticamente em arquivos ou logs. A mesma validação roda na importação antes de mostrar o arquivo.
 
 É necessária uma classificação humana porque texto aparentemente comum pode identificar clientes ou conter um segredo arbitrário. Exclua ou reescreva trechos cuja divulgação não esteja autorizada. As prévias do backup mostram Markdown literal. Unicode, emojis, quebras de linha, indentação e espaços significativos são gravados conforme selecionados.
 

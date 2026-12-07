@@ -8,7 +8,7 @@ from threading import Event
 
 import flet as ft
 
-from .backup_format import EXTENSION, IMPORT_EXTENSIONS, MAX_BODY, MAX_PROMPTS, MAX_TITLE, VERSION, BackupData, BackupError, PublicPrompt
+from .backup_format import EXTENSION, IMPORT_EXTENSIONS, MAX_BODY, MAX_PROMPTS, MAX_TITLE, VERSION, BackupData, BackupError, PublicPrompt, validate_prompt
 from .portable_backup import PortableBackup
 
 _PREFERENCES = {'engine': 'SGBD inicial', 'theme': 'Tema da interface', 'grid_page_size': 'Registros por página'}
@@ -94,6 +94,9 @@ class BackupPanel:
         async def prepare(cancel):
             return await asyncio.to_thread(self.service.prepare_export, cancel)
 
+        if self.prompts_dirty():
+            self._message('Há alterações não salvas em Prompt IA. Salve as configurações e reabra Backup para incluir essas etapas.')
+            return
         review = await self._perform('Preparando a seleção para o backup...', prepare)
         if review is not None:
             self._show_export(review)
@@ -121,20 +124,69 @@ class BackupPanel:
             body = ft.TextField(label='Instruções públicas em Markdown', value=candidate.body if candidate else '',
                                 multiline=True, min_lines=3, max_lines=8, max_length=MAX_BODY)
             approved = ft.Checkbox(label='Revisei esta cópia e confirmo que é pública', value=False)
+            validation = ft.Text(size=12, color=ft.Colors.ON_SURFACE_VARIANT)
             approved.on_change = summarize
 
-            def edit(_, approved=approved):
-                if approved.value:
+            def check_copy(title=title, body=body, approved=approved, validation=validation):
+                try:
+                    validate_prompt(title.value, body.value)
+                except BackupError as exc:
                     approved.value = False
-                    summarize(_)
+                    approved.disabled = True
+                    validation.value = str(exc)
+                else:
+                    approved.disabled = False
+                    validation.value = 'Cópia elegível para revisão e confirmação.'
+
+            def edit(_, approved=approved, check_copy=check_copy):
+                approved.value = False
+                check_copy()
+                summarize(_)
 
             title.on_change = body.on_change = edit
-            explanation = ('Revise o título e as instruções. As edições valem apenas para esta cópia.'
-                           if candidate else
-                           'O texto original foi omitido pela política do backup. Você pode escrever uma cópia pública.')
+            check_copy()
+            extra = []
+            if candidate:
+                heading = f'Etapa {stage.position} · {candidate.title}'
+                explanation = 'Revise o título e as instruções. As edições valem apenas para esta cópia.'
+            else:
+                heading = f'Etapa {stage.position} · revisão necessária'
+                explanation = (str(BackupError(stage.rejection or 'TEXTO'))
+                               + ' O original continua salvo no cofre. Mostre-o somente para revisão local.')
+                if stage.local_title is not None or stage.local_body is not None:
+                    original = ft.Column(visible=False)
+
+                    def reveal(_, stage=stage, original=original, title=title, body=body,
+                               approved=approved, check_copy=check_copy):
+                        if original.visible:
+                            original.visible = False
+                            original.controls = []
+                        else:
+                            def use_copy(event):
+                                # Never truncate or implicitly approve the original.
+                                if (len(stage.local_title or '') > MAX_TITLE
+                                        or len(stage.local_body or '') > MAX_BODY):
+                                    self._message('O original excede os limites do backup. Revise uma cópia menor manualmente.')
+                                    return
+                                title.value = stage.local_title or ''
+                                body.value = stage.local_body or ''
+                                approved.value = False
+                                check_copy()
+                                summarize(event)
+                            original.controls = [
+                                ft.Text('Original local — não incluído automaticamente no arquivo.', size=12),
+                                ft.Text(stage.local_title or '(sem título)', selectable=True, weight=ft.FontWeight.W_500),
+                                ft.Text(stage.local_body or '(sem instruções)', selectable=True),
+                                ft.TextButton('Usar original como cópia para revisar', on_click=use_copy),
+                            ]
+                            original.visible = True
+                        self.page.update()
+
+                    extra = [ft.TextButton('Exibir/ocultar original local', on_click=reveal), original]
             prompt_tiles.append(ft.ExpansionTile(
-                title=ft.Text(f'Etapa {stage.position} · revisar cópia'),
-                controls=[ft.Text(explanation, size=12), title, body, approved], maintain_state=True,
+                title=ft.Text(heading),
+                controls=[ft.Text(explanation, size=12), *extra, title, body, validation, approved],
+                maintain_state=True,
             ))
             prompts.append((title, body, approved))
         name = ft.TextField(label='Nome do arquivo', value='Assistente-Backup', max_length=100, width=330,
@@ -142,6 +194,14 @@ class BackupPanel:
         summarize()
 
         async def save(_):
+            # Validate again before choosing a destination; consent never bypasses the policy.
+            try:
+                for title, body, approved in prompts:
+                    if approved.value:
+                        validate_prompt(title.value, body.value)
+            except BackupError as exc:
+                self._message(str(exc))
+                return
             data = BackupData(
                 tuple(item for item, choice in zip(review.preferences, preferences) if choice.value),
                 tuple(item for item, choice in zip(review.odbc_drivers, drivers) if choice.value),
@@ -172,6 +232,12 @@ class BackupPanel:
             ft.Text(f'{len(preferences)} preferências e {len(drivers)} sugestões ODBC elegíveis. '
                     f'{review.omitted} valores omitidos na projeção local.', size=13),
             *preferences, *drivers,
+            ft.Text('Prompts personalizados', weight=ft.FontWeight.W_600),
+            ft.Text(f'{len(review.prompts)} etapas salvas · '
+                    f'{sum(stage.candidate is None for stage in review.prompts)} requerem revisão da política de texto.',
+                    size=13),
+            *([ft.Text('Nenhuma etapa personalizada salva. A etapa fixa de engenharia reversa é gerada pelo DBRE e não integra o backup.',
+                       size=13)] if not prompt_tiles else []),
             *prompt_tiles,
             selected,
             ft.Row([name, ft.Button('Escolher pasta e salvar', icon=ft.Icons.SAVE_ALT, on_click=save)], wrap=True),
