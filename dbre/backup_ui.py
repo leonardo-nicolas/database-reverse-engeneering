@@ -80,6 +80,46 @@ class BackupPanel:
             actions=[ft.TextButton('OK', on_click=lambda _: self.page.pop_dialog())],
         ))
 
+    def _export_success(self, result, omitted, review):
+        def count_row(label, exported, excluded, *, header=False):
+            weight = ft.FontWeight.W_600 if header else ft.FontWeight.NORMAL
+            color = ft.Colors.ON_SURFACE_VARIANT if header else ft.Colors.ON_SURFACE
+            return ft.Row([
+                ft.Text(label, expand=True, weight=weight, color=color),
+                ft.Text(str(exported), width=92, text_align=ft.TextAlign.RIGHT, weight=weight, color=color),
+                ft.Text(str(excluded), width=100, text_align=ft.TextAlign.RIGHT, weight=weight, color=color),
+            ], spacing=8)
+
+        rows = [
+            count_row('Categoria', 'Exportados', 'Não incluídos', header=True),
+            ft.Divider(height=1),
+            count_row('Preferências', result.preferences, omitted[0]),
+            count_row('Sugestões ODBC', result.odbc_drivers, omitted[1]),
+            count_row('Prompts', result.prompts, omitted[2]),
+        ]
+        if any(omitted):
+            rows.append(ft.Text(
+                'Os itens não incluídos correspondem à seleção revisada; prompts duplicados também podem ser omitidos.',
+                size=12, color=ft.Colors.ON_SURFACE_VARIANT))
+        else:
+            rows.append(ft.Text('Todos os itens elegíveis da revisão foram incluídos.',
+                                size=12, color=ft.Colors.ON_SURFACE_VARIANT))
+
+        content = ft.Container(width=440, content=ft.Column([
+            ft.Text('O arquivo foi gravado e sua integridade verificada.'),
+            ft.Container(
+                content=ft.Column(rows, spacing=9, tight=True),
+                padding=12, border_radius=8, bgcolor=ft.Colors.SURFACE_CONTAINER,
+            ),
+            ft.Text('Diagnóstico das preferências', weight=ft.FontWeight.W_600),
+            ft.Text(f'Sem registro no cofre: {len(review.missing_preferences)}'),
+            ft.Text(f'Com valores incompatíveis: {len(review.invalid_preferences)}'),
+        ], spacing=10, tight=True))
+        self.page.show_dialog(ft.AlertDialog(
+            modal=True, title=ft.Text('Backup exportado com sucesso'), content=content,
+            actions=[ft.TextButton('OK', on_click=lambda _: self.page.pop_dialog())],
+        ))
+
     async def _perform(self, title, work, *, progress_dialog=False):
         if self.busy or not self.enabled:
             return None
@@ -404,14 +444,9 @@ class BackupPanel:
                 if result is None:
                     self._notice('Backup não exportado', self.status.value)
                     return
-                message = (f'Backup salvo: {result.preferences} preferências, '
-                           f'{result.odbc_drivers} sugestões ODBC, {result.prompts} prompts. '
-                           f'Não incluídos: {omitted[0]} preferências, {omitted[1]} sugestões ODBC, '
-                           f'{omitted[2]} prompts (inclusive duplicados, quando houver). '
-                           f'Preferências sem registro no cofre: {len(review.missing_preferences)}; '
-                           f'preferências incompatíveis: {len(review.invalid_preferences)}.')
-                self._message(message)
-                self._notice('Backup exportado com sucesso', message)
+                self._message(f'Backup salvo. Preferências: {result.preferences} · '
+                              f'Sugestões ODBC: {result.odbc_drivers} · Prompts: {result.prompts}.')
+                self._export_success(result, omitted, review)
 
             if any(omitted):
                 async def confirm_partial(_):
