@@ -657,6 +657,43 @@ class BackupTabTests(BackupVaultFixture, unittest.IsolatedAsyncioTestCase):
         self.assertEqual(find(target_dialog, label='Instruções (Markdown)').value, PUBLIC.body)
         self.assertEqual(origin_page.theme_mode, ft.ThemeMode.LIGHT)
 
+    async def test_sparse_preferences_are_explained_and_normal_save_exports_all_seven(self):
+        self.source.put('preferences', {'engine': 'firebird3', 'grid_page_size': 30, 'theme': 'dark'})
+        self.source.put('stages', [])
+        original = self.source.backup_settings_snapshot()
+        page, panel = self.open_panel(self.source)
+        await find(panel, text='Gerar backup').on_click(None)
+        labels = [node.value for node in walk(panel) if isinstance(node, ft.Text)]
+        self.assertIn('3 de 7 preferências gravadas e elegíveis.', labels)
+        self.assertTrue(any('Não gravadas no cofre (4)' in label for label in labels))
+        self.assertEqual(self.source.backup_settings_snapshot(), original)
+
+        # Use the actual General settings save handler, not an artificial seven-key fixture.
+        find(page.dialogs[-1], text='Salvar').on_click(None)
+        saved = self.source.backup_settings_snapshot()['preferences']
+        self.assertEqual(set(saved), set(fmt.PREFERENCES))
+        self.assertIs(saved['cache'], False)
+        self.assertIs(saved['restore_last_connection'], False)
+
+        page.appbar.actions[0].on_click(None)
+        _, views = page.dialogs[-1].content.content.content.controls
+        panel = views.controls[-1].content
+        await find(panel, text='Gerar backup').on_click(None)
+        labels = [node.value for node in walk(panel) if isinstance(node, ft.Text)]
+        self.assertIn('7 de 7 preferências gravadas e elegíveis.', labels)
+        self.assertFalse(any('Não gravadas no cofre' in label for label in labels))
+        local = [node for node in walk(panel) if isinstance(node, ft.Checkbox)
+                 and node.label.startswith(('Host/IP inicial', 'Diretório padrão de exportação'))]
+        self.assertEqual(len(local), 2)
+        self.assertTrue(all(not node.value for node in local))
+        find(panel, text='Selecionar todas as preferências').on_click(None)
+        with patch.object(ft, 'FilePicker', return_value=SimpleNamespace(
+                get_directory_path=AsyncMock(return_value=str(self.output)))):
+            await find(panel, text='Escolher pasta e salvar').on_click(None)
+        path = self.output / 'Assistente-Backup.dbrebackup'
+        self.assertEqual(dict(fmt.decode_backup(path.read_bytes()).preferences), saved)
+        self.assertEqual(self.source.backup_settings_snapshot()['preferences'], saved)
+
     async def test_export_progress_and_failure_notice(self):
         self.source.put('preferences', {'theme': 'dark'})
         page, panel = self.open_panel(self.source)
