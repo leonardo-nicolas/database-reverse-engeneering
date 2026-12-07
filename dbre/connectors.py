@@ -12,15 +12,12 @@ from typing import Any
 from .model import Profile
 from .cancellation import current_controller
 
-class MissingDriver(RuntimeError):
-    pass
+from .optional_drivers import MANAGER, MissingDriver
 
 
 def require(module: str, pip: str):
-    try:
-        return importlib.import_module(module)
-    except ImportError as exc:
-        raise MissingDriver(f'Driver obrigatório {pip} indisponível na instalação (módulo {module}); reinstale requirements.txt') from exc
+    # Keep this API for all existing connection strategies and regression tests.
+    return MANAGER.require(module)
 
 
 # Os drivers nativos mantêm estado global no processo. Não fingir que uma

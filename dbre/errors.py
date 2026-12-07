@@ -28,6 +28,9 @@ def diagnostic_code(exc: Exception) -> str:
 
 def public_error(exc: Exception) -> str:
     """Somente mensagens fixas e códigos validados: não inclui host, SQL, senha."""
+    from .optional_drivers import MissingDriver
+    if isinstance(exc, MissingDriver):
+        return 'Driver Python indisponível. Abra Configurações > Drivers Python para baixar ou diagnosticar.'
     code = diagnostic_code(exc)
     module = type(exc).__module__.lower()
     cls = type(exc).__name__.lower()

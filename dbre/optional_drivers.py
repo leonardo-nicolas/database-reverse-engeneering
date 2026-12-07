@@ -22,7 +22,6 @@ import sysconfig
 import tempfile
 import threading
 from urllib.parse import urlsplit, quote
-import uuid
 import zipfile
 
 from packaging.requirements import Requirement
@@ -241,7 +240,6 @@ def _get_helper(root):
         archive = tmp / 'python.zip'
         _download('https://www.python.org/ftp/python/3.14.10/python-3.14.10-embed-' + suffix + '.zip',
                   archive, sha, {'www.python.org'})
-        # The exact filenames on python.org use "embed" in the downloadable ZIP.
         tree = tmp / 'helper'
         tree.mkdir()
         _extract(archive, tree)
@@ -390,7 +388,11 @@ class DriverManager:
     def status(self, key):
         try:
             self.activate()
-            spec = util.find_spec(DRIVERS[key].module.split('.')[0])
+            try:
+                metadata.version(Requirement(DRIVERS[key].requirement).name)
+                spec = util.find_spec(DRIVERS[key].module)
+            except (metadata.PackageNotFoundError, ImportError, ValueError):
+                spec = None
             if key in self._failed:
                 return 'Instalado; importação falhou'
             return 'Disponível' if spec else 'Não instalado'

@@ -71,6 +71,9 @@ def discover_databases(profile: Profile) -> list[DatabaseOption]:
         try:
             conn = connect(p)
         except Exception as exc:
+            from .optional_drivers import MissingDriver
+            if isinstance(exc, MissingDriver):
+                raise
             errors.append(exc)
             # Caso 'postgres' não exista ou CONNECT seja negado, tenta template1.
             continue
