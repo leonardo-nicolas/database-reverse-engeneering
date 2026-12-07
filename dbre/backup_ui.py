@@ -109,7 +109,7 @@ class BackupPanel:
         selected_prompts = {}
         prompt_tiles = []
         selected = ft.Text(size=13, weight=ft.FontWeight.W_600)
-        confirmation = ft.Column(visible=False, spacing=8)
+        pending = {}
 
         def summarize(_=None):
             selected.value = (
@@ -120,8 +120,7 @@ class BackupPanel:
             self.page.update()
 
         def clear_confirmation():
-            confirmation.visible = False
-            confirmation.controls = []
+            pending.clear()
 
         def authorize_copies(copies):
             # The authorization belongs to the reviewed immutable data, never
@@ -152,13 +151,17 @@ class BackupPanel:
             code = str(secrets.randbelow(900_000) + 100_000)
             answer = ft.TextField(label='Código de confirmação', max_length=6)
             feedback = ft.Text(size=12)
+            token = object()
+            pending['token'] = token
 
             def cancel_challenge(_):
-                clear_confirmation()
-                self.page.update()
+                if pending.get('token') is token:
+                    clear_confirmation()
+                    self.page.pop_dialog()
+                    self.page.update()
 
             def confirm_challenge(_):
-                if not confirmation.visible or answer not in confirmation.controls:
+                if pending.get('token') is not token:
                     return
                 if answer.value != code:
                     feedback.value = 'Código incorreto. Confira os seis dígitos.'
@@ -171,21 +174,22 @@ class BackupPanel:
                         cancel_challenge(None)
                         self._message('O conteúdo mudou. Revise e autorize novamente.')
                         return
+                self.page.pop_dialog()
                 authorize_copies(copies)
 
-            confirmation.controls = [
+            self.page.show_dialog(ft.AlertDialog(
+                modal=True, title=ft.Text('Confirmar autorização de prompts'),
+                content=ft.Column([
                 ft.Text(f'Autorizar {len(copies)} prompt(s) · {flagged} com alertas de conteúdo.',
                         weight=ft.FontWeight.W_600),
                 ft.Text('Confira os textos antes de confirmar. O backup não é criptografado. '
                         'Não inclua segredos ou dados de clientes. Este código evita confirmação acidental.'),
                 ft.Text(f'Digite o código {code} para autorizar a seleção.', selectable=True),
                 answer, feedback,
-                ft.Row([ft.TextButton('Cancelar autorização', on_click=cancel_challenge),
-                        ft.Button('Confirmar autorização', on_click=confirm_challenge)], wrap=True),
-            ]
-            confirmation.visible = True
-            self.page.update()
-            self._message('Confirme a autorização na seção de seleção de prompts.')
+                ], tight=True, spacing=8),
+                actions=[ft.TextButton('Cancelar autorização', on_click=cancel_challenge),
+                         ft.Button('Confirmar autorização', on_click=confirm_challenge)],
+            ))
 
         for choice in (*preferences, *drivers):
             choice.on_change = summarize
@@ -248,7 +252,6 @@ class BackupPanel:
             def edit(_event, position=position, refresh=refresh):
                 # A late focus/change event with the same text must not revoke
                 # an authorization. The exact comparison in refresh handles edits.
-                clear_confirmation()
                 refresh()
                 summarize()
 
@@ -296,7 +299,7 @@ class BackupPanel:
             if self.prompts_dirty():
                 self._message('Há alterações não salvas em Prompt IA. Salve e gere novamente a seleção.')
                 return
-            if confirmation.visible:
+            if pending:
                 self._message('Conclua ou cancele a autorização pendente antes de salvar.')
                 return
             # Take an immutable snapshot of every selected category. Never
@@ -374,6 +377,7 @@ class BackupPanel:
             ft.Divider(),
             ft.Text('Seleção para exportação', weight=ft.FontWeight.W_600),
             ft.Text('Atenção: o arquivo de backup é texto legível, sem criptografia.', size=13),
+            ft.Text(f'{review.omitted} valores fora da projeção portátil (dados locais, desconhecidos ou inválidos).', size=12),
             ft.Text('Preferências elegíveis', weight=ft.FontWeight.W_600),
             *preferences,
             ft.Text('Sugestões públicas de drivers ODBC', weight=ft.FontWeight.W_600),
@@ -383,7 +387,6 @@ class BackupPanel:
             ft.Row([ft.Button('Autorizar todos os prompts válidos', on_click=authorize_all, disabled=not prompts),
                     ft.TextButton('Revogar todas as autorizações', on_click=revoke_all, disabled=not prompts)],
                    wrap=True),
-            confirmation,
             selected,
             *([ft.Text('Nenhuma etapa personalizada salva. A etapa fixa é gerada pelo DBRE e não integra o backup.',
                        size=13)] if not prompt_tiles else []),
