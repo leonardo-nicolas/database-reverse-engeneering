@@ -40,6 +40,9 @@ else:
     from dbre.errors import public_error
     from dbre.credential_binding import SecretBinding, database_identity, ssh_identity, proxy_identity, route_identity
     from dbre.tunnels import validate_route, has_route, probe_ssh_hop, probe_proxy
+    from dbre.optional_drivers import MissingDriver
+    from dbre.driver_ui import DriverPanel, open_driver_dialog
+    from dbre.help_ui import open_help
 
 OPTIONS={
     'sqlserver':'SQL Server (2008 R2+)',
@@ -596,6 +599,8 @@ def main(page: ft.Page, startup: MainStartupData | None = None):
         except Exception as exc:
             conn_status.value='Falha ao listar bancos.'
             error(public_error(exc))
+            if isinstance(exc, MissingDriver):
+                open_driver_dialog(page)
         finally:
             current['busy']=False
             page.update()
@@ -697,6 +702,8 @@ def main(page: ft.Page, startup: MainStartupData | None = None):
             message=str(exc) if isinstance(exc,NativeLibraryError) else public_error(exc)
             error(message)
             conn_status.value='Falha na conexão final: '+message
+            if isinstance(exc, MissingDriver):
+                open_driver_dialog(page)
         finally:
             current['busy']=False
             page.update()
@@ -2155,15 +2162,16 @@ def main(page: ft.Page, startup: MainStartupData | None = None):
                 apply_library_suggestions('sqlserver_odbc',restored.driver_hints,[])
 
         backup_panel=BackupPanel(page,vault,apply_restored_backup,lambda: draft!=stages)
+        driver_panel=DriverPanel(page)
 
         def close_settings(_):
-            if not backup_panel.busy:
+            if not backup_panel.busy and not driver_panel.busy:
                 page.pop_dialog()
 
         sections=[ft.Container(padding=ft.Padding.only(top=8),content=control)
-                  for control in (general,prompts,saved,updates,backup_panel.view)]
+                  for control in (general,prompts,saved,updates,driver_panel.view,backup_panel.view)]
         tabs=ft.Tabs(length=len(sections),content=ft.Column([ft.TabBar([ft.Tab(label=label) for label in
-            ('Geral','Prompt IA','Conexões salvas','Atualizações','Backup')]),ft.TabBarView(sections,expand=True)],spacing=12))
+            ('Geral','Prompt IA','Conexões salvas','Atualizações','Drivers Python','Backup')]),ft.TabBarView(sections,expand=True)],spacing=12))
         page.show_dialog(ft.AlertDialog(modal=True,title=ft.Text('Configurações'),
             content=ft.Container(width=max(300,min(1180,(getattr(page,'width',None) or 1450)-110)),
                 height=max(240,min(740,(getattr(page,'height',None) or 920)-160)),content=tabs),
@@ -2236,8 +2244,11 @@ def main(page: ft.Page, startup: MainStartupData | None = None):
     page.scroll=ft.ScrollMode.AUTO
     page.bgcolor=None
     page.theme_mode=ft.ThemeMode.LIGHT if prefs.get('theme','dark')=='light' else ft.ThemeMode.DARK
+    async def show_help(_):
+        await open_help(page, native_root)
     page.appbar=ft.AppBar(title=ft.Text('Engenharia Reversa de Bancos'),bgcolor=ft.Colors.SURFACE_CONTAINER,
-        actions=[ft.IconButton(icon=ft.Icons.SETTINGS,tooltip='Configurações',on_click=open_settings)])
+        actions=[ft.IconButton(icon=ft.Icons.SETTINGS,tooltip='Configurações',on_click=open_settings),
+                 ft.IconButton(icon=ft.Icons.HELP_OUTLINE,tooltip='Ajuda e informações',on_click=show_help)])
     page.controls[:]=[ft.Column(controls=[nav,ft.Divider(),body],spacing=12,expand=True)]
     page.update()
     if vault and vault.recovery_notice:
