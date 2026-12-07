@@ -578,8 +578,20 @@ class BackupTabTests(BackupVaultFixture, unittest.IsolatedAsyncioTestCase):
         self.assertEqual(fmt.decode_backup(path.read_bytes()), expected)
         self.assertEqual(self.source.backup_settings_snapshot(), original)
         self.assertEqual(page.dialogs[-1].title.value, 'Backup exportado com sucesso')
-        self.assertIn('7 preferências', page.dialogs[-1].content.value)
-        self.assertIn('3 prompts', page.dialogs[-1].content.value)
+        summary = page.dialogs[-1].content
+        rows = [tuple(cell.value for cell in row.controls)
+                for row in walk(summary) if isinstance(row, ft.Row)
+                and len(row.controls) == 3 and all(isinstance(cell, ft.Text) for cell in row.controls)]
+        self.assertEqual(rows, [
+            ('Categoria', 'Exportados', 'Não incluídos'),
+            ('Preferências', '7', '0'),
+            ('Sugestões ODBC', '2', '0'),
+            ('Prompts', '3', '0'),
+        ])
+        labels = [node.value for node in walk(summary) if isinstance(node, ft.Text)]
+        self.assertIn('Todos os itens elegíveis da revisão foram incluídos.', labels)
+        self.assertIn('Sem registro no cofre: 0', labels)
+        self.assertIn('Com valores incompatíveis: 0', labels)
         page.dialogs[-1].actions[0].on_click(None)
 
         target_page, target_panel = self.open_panel(self.target)
@@ -632,6 +644,16 @@ class BackupTabTests(BackupVaultFixture, unittest.IsolatedAsyncioTestCase):
         path = self.output / 'Assistente-Backup.dbrebackup'
         self.assertEqual(fmt.decode_backup(path.read_bytes()).prompts, (PUBLIC,))
         self.assertNotIn(marker.encode(), path.read_bytes())
+        summary = origin_page.dialogs[-1]
+        self.assertEqual(summary.title.value, 'Backup exportado com sucesso')
+        rows = [tuple(cell.value for cell in row.controls)
+                for row in walk(summary.content) if isinstance(row, ft.Row)
+                and len(row.controls) == 3 and all(isinstance(cell, ft.Text) for cell in row.controls)]
+        self.assertIn(('Prompts', '1', '1'), rows)
+        labels = [node.value for node in walk(summary.content) if isinstance(node, ft.Text)]
+        self.assertIn('Sem registro no cofre: 5', labels)
+        self.assertNotIn('Todos os itens elegíveis da revisão foram incluídos.', labels)
+        find(summary, text='OK').on_click(None)
 
         target_page, panel = self.open_panel(self.target)
         with patch.object(ft, 'FilePicker', return_value=SimpleNamespace(
