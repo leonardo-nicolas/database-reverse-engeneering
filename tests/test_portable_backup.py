@@ -570,8 +570,19 @@ class BackupTabTests(BackupVaultFixture, unittest.IsolatedAsyncioTestCase):
         self.assertEqual(self.source.backup_settings_snapshot(), original)
         self.assertTrue(any('3 prompts' in str(getattr(node, 'value', '')) for node in walk(panel)))
 
-        plan = self.dest.analyze(path)
-        self.dest.restore(plan, selection(plan))
+        target_page, target_panel = self.open_panel(self.target)
+        with patch.object(ft, 'FilePicker', return_value=SimpleNamespace(
+                pick_files=AsyncMock(return_value=[SimpleNamespace(path=str(path))]))):
+            await find(target_panel, text='Analisar arquivo').on_click(None)
+        for tile in walk(target_panel):
+            if isinstance(tile, ft.ExpansionTile):
+                consent = find(tile, label='Confirmo que este prompt é público')
+                consent.value = True
+                consent.on_change(SimpleNamespace())
+        find(target_panel, text='Restaurar backup').on_click(None)
+        dialog = target_page.dialogs[-1]
+        self.assertIn('Prompts · 3', dialog.content.value)
+        await find(dialog, text='Confirmar restauração').on_click(None)
         restored = self.target.backup_settings_snapshot()
         self.assertEqual(restored['preferences'], preferences)
         self.assertEqual(restored['library_paths']['sqlserver_odbc'], list(fmt.ODBC_DRIVERS))
@@ -615,6 +626,8 @@ class BackupTabTests(BackupVaultFixture, unittest.IsolatedAsyncioTestCase):
         self.assertFalse(choice.value)
         self.assertFalse(consent.value)
         choice.value = consent.value = True
+        choice.on_change(SimpleNamespace())
+        consent.on_change(SimpleNamespace())
         restore = find(panel, text='Restaurar backup')
         restore.on_click(None)
         self.assertEqual(self.target.get('stages', []), [])
