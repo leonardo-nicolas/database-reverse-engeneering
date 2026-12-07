@@ -41,6 +41,13 @@ config.db*
 *.env
 .env
 .env.*
+.envrc
+.netrc
+_netrc
+.pgpass
+.aws/
+.azure/
+.kube/
 *.pem
 *.key
 *.ppk
@@ -48,7 +55,11 @@ config.db*
 *.p12
 *.cer
 *.crt
+*.der
 *.pub
+*.jks
+*.keystore
+*.kdbx
 .ssh/
 known_hosts*
 id_rsa*
