@@ -19,7 +19,7 @@ import tarfile
 import tomllib
 import zipfile
 
-APP_FILES = frozenset({'app.py', 'pyproject.toml', 'requirements.txt'})
+APP_FILES = frozenset({'app.py', 'pyproject.toml', 'requirements.txt', 'LICENSE', 'NOTICE', 'THIRD_PARTY_NOTICES.md'})
 MODULES = frozenset(name + '.py' for name in (
     '__init__', 'app_info', 'backup_format', 'backup_ui', 'cancellation', 'catalogs',
     'connectors', 'credential_binding', 'discovery', 'errors', 'export_selection', 'exports',
@@ -36,7 +36,8 @@ SQL = frozenset({
     'Oracle_11g_23ai_Diagnostico_Catalogo_Schemas.sql',
 })
 REQUIRED = APP_FILES | {'assets/' + name for name in ASSETS}
-GENERATED_LEGAL = frozenset({'assets/LEGAL-CATALOG.json', 'assets/PROJECT-LICENSE.txt'})
+GENERATED_LEGAL = frozenset({'assets/LEGAL-CATALOG.json', 'assets/PROJECT-LICENSE.txt',
+                             'assets/PROJECT-NOTICE.txt', 'assets/THIRD-PARTY-NOTICES.md'})
 LOCAL_DIRS = frozenset({
     '.git', '.venv', 'venv', '.local', '.private', '.agents', '.codex', '.nox', '.tox',
     '.vscode', '.vs', '.idea', '__pycache__', '.pytest_cache', '.ruff_cache', '.mypy_cache',
@@ -515,11 +516,13 @@ def prepare_legal_catalog(root: Path, target: Path) -> None:
     (target / 'assets' / 'LEGAL-CATALOG.json').write_text(
         json.dumps({'entries': rows, 'historical_reference': True}, ensure_ascii=False, indent=2),
         encoding='utf-8')
-    license_path = root / 'LICENSE'
-    if license_path.is_file():
-        if is_link(license_path) or license_path.resolve(strict=True) != license_path:
-            raise ValueError('Licença principal redirecionada.')
-        shutil.copy2(license_path, target / 'assets' / 'PROJECT-LICENSE.txt')
+    for name, asset in (('LICENSE', 'PROJECT-LICENSE.txt'),
+                        ('NOTICE', 'PROJECT-NOTICE.txt'),
+                        ('THIRD_PARTY_NOTICES.md', 'THIRD-PARTY-NOTICES.md')):
+        document = root / name
+        if is_link(document) or document.resolve(strict=True) != document or not document.is_file():
+            raise ValueError('Documento legal obrigatório ausente ou redirecionado.')
+        shutil.copy2(document, target / 'assets' / asset)
 
 
 def prepare(root: Path, target: Path) -> Audit:

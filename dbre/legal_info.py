@@ -296,15 +296,43 @@ def inventory(native_root=None):
                                     'Termos oficiais', [], url, 'Externo'))
     return sorted(components, key=lambda x: (x.name.casefold(), x.version)), warning
 
+def _project_document(name, asset):
+    for path in (ASSETS_DIR / asset, APP_DIR / name):
+        text = _read(path)
+        if text:
+            return text
+    # A setuptools wheel stores the declared license-files in its own metadata.
+    try:
+        distribution = metadata.distribution('dbre')
+        for record in distribution.files or ():
+            parts = Path(str(record)).parts
+            if len(parts) >= 3 and parts[-1] == name and parts[-2] == 'licenses' and parts[-3].endswith('.dist-info'):
+                text = _read(Path(distribution.locate_file(record)))
+                if text:
+                    return text
+    except (metadata.PackageNotFoundError, OSError, ValueError):
+        pass
+    return None
+
+
 def project_license():
-    # Do not claim a grant based on a draft or on a third-party Apache license.
-    text = _read(ASSETS_DIR / 'PROJECT-LICENSE.txt')
+    text = _project_document('LICENSE', 'PROJECT-LICENSE.txt')
+    if text and 'Apache License' in text and 'Version 2.0, January 2004' in text:
+        return 'Apache License 2.0 (Apache-2.0)', text
     if text:
-        return 'Licença principal distribuída com o projeto', text
-    text = _read(APP_DIR / 'LICENSE')
-    if text:
-        return 'Licença principal do repositório', text
-    return 'Apache-2.0 proposta, ainda não efetivada', (
-        'A licença Apache-2.0 é a proposta para o código original do DBRE. '
-        'A concessão depende da confirmação de titularidade e da aprovação expressa. '
-        'Os componentes de terceiros mantêm suas próprias licenças e termos.')
+        return 'Licença principal: consultar texto local', text
+    return 'Licença principal não localizada', (
+        'Consulte o arquivo LICENSE do repositório oficial. '
+        'A licença do DBRE não substitui as licenças de terceiros.')
+
+
+def project_notices():
+    result = []
+    for name, asset in (('NOTICE', 'PROJECT-NOTICE.txt'),
+                        ('THIRD_PARTY_NOTICES.md', 'THIRD-PARTY-NOTICES.md')):
+        text = _project_document(name, asset)
+        if text:
+            result.append((name, text))
+        else:
+            result.append((name, 'Documento local não localizado. Consulte o repositório oficial.'))
+    return result

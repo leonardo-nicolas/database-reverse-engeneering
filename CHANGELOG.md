@@ -2,6 +2,9 @@
 
 ## 1.3.0 · em homologação
 
+- Formalização da licença Apache-2.0 do código original, com NOTICE, metadados do pacote e consulta local na guia Sobre.
+- Suporte a caminhos longos no executável Windows e nas operações de drivers; instalação do conjunto SQL Server validada pelo mantenedor.
+
 - Drivers de banco, SSH e proxy obtidos por perfil, com revisão de avisos, verificação SHA-256 e primeira ativação no processo em execução.
 - Suporte aos launchers do pip nos perfis do aplicativo empacotado, com bloqueio de colisões de módulos importáveis.
 - Ajuda Markdown, consulta de licenças e painel Sobre. As guias anteriores de Configurações permanecem disponíveis.

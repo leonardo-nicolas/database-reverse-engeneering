@@ -20,7 +20,8 @@
 | Flutter, Dart, plugins e fontes | APROVADO COM CONDIÇÕES | Verificar avisos, fontes correspondentes quando exigidas e recursos gráficos no artefato exato. |
 | Ações WiX, WiX Util, MS-RL | APROVADO COM CONDIÇÕES | Identificar streams incorporados, disponibilizar fontes correspondentes e preservar os avisos exigidos. |
 | OSMF | INDETERMINADO | Avaliar elegibilidade de quem usa a ferramenta e identificar os termos efetivamente aplicáveis. |
-| Código e ativos originais | INDETERMINADO | Titularidade e formalização da proposta Apache-2.0 pendentes. |
+| Formalização da licença do código original | APROVADO | Apache-2.0 adotada por autorização expressa do mantenedor em 7 de dezembro de 2026; LICENSE e NOTICE na raiz. |
+| Titularidade e direitos sobre código e ativos de terceiros | INDETERMINADO | A autorização de licenciamento não substitui a confirmação dos direitos incidentes sobre contribuições e materiais de terceiros. |
 
 ## Histórico DBRE 1.2.1
 

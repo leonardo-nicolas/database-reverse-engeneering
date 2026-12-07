@@ -51,6 +51,12 @@ class IdentityTests(unittest.TestCase):
             stage = Path(name)
             self.assertEqual(prepare(ROOT, stage).findings, [])
             self.assertTrue((stage / 'dbre' / 'startup.py').is_file())
+            for name, asset in (('LICENSE', 'PROJECT-LICENSE.txt'),
+                                ('NOTICE', 'PROJECT-NOTICE.txt'),
+                                ('THIRD_PARTY_NOTICES.md', 'THIRD-PARTY-NOTICES.md')):
+                self.assertEqual((stage / name).read_bytes(), (ROOT / name).read_bytes())
+                self.assertEqual((stage / 'assets' / asset).read_bytes(), (ROOT / name).read_bytes())
+            self.assertEqual(tomllib.loads((stage / 'pyproject.toml').read_text(encoding='utf-8'))['project']['license'], 'Apache-2.0')
             (stage / '.env.fixture').write_text('IGNORED_LOCALLY', encoding='utf-8')
             output = scan(stage, 'stage')
             self.assertIn('arquivo_fora_do_manifesto_do_aplicativo',

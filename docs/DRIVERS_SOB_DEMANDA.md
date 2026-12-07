@@ -23,7 +23,7 @@ Para a suíte completa que usa drivers de laboratório, após revisão de termos
 
 A seguir, compile o perfil principal e execute o novo MSI 1.3.0 em Windows Sandbox com conta padrão, sem Python instalado. Verifique o auxiliar, os wheels, a tela de termos, o cancelamento, os hashes, o carregamento sem reinício e a disponibilidade após reabrir. Teste os SGBDs exclusivamente com bancos sintéticos e ambientes descartáveis. Teste conexão SQL Server moderna e fallback legado sem flexibilizar TLS; Oracle Thin e Thick; Firebird legado e moderno; PostgreSQL; MySQL/MariaDB; Db2; SSH/proxy; SQLite/SQLCipher. Confirme instalação global e individual, dois usuários e preservação do cofre. Teste corrupção do wheel/manifesto, falhas de rede, colisões, concorrência e caminhos redirecionados. Verifique as três guias da Ajuda e o conteúdo offline de cada modal.
 
-Consulte os [resultados da homologação](RELATORIO_HOMOLOGACAO_DBRE_1_3_0.md) e a [evidência da primeira carga](RELATORIO_DRIVERS_SOB_DEMANDA.md). A distribuição permanece bloqueada enquanto os termos de CRT, avisos, fontes correspondentes e WiX estiverem pendentes. A licença Apache-2.0 do código original continua proposta. A variante com licença sintética é exclusiva de laboratório.
+Consulte os [resultados da homologação](RELATORIO_HOMOLOGACAO_DBRE_1_3_0.md) e a [evidência da primeira carga](RELATORIO_DRIVERS_SOB_DEMANDA.md). A distribuição permanece bloqueada enquanto os termos de CRT, avisos, fontes correspondentes e WiX estiverem pendentes. A licença Apache-2.0 do código original foi formalizada; a redistribuição dos binários continua condicionada às obrigações acima. A variante com licença sintética é exclusiva de laboratório.
 
 ## Solução de problemas
 

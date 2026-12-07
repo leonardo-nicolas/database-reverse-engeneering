@@ -72,3 +72,8 @@ Teste dirigido, sem rede ou bancos:
 Verifique a declaração no build concluído:
 
     python -B -I scripts/enable_windows_long_paths.py <executavel> --check
+
+
+### Licença do DBRE e publicação
+
+O staging inclui LICENSE, NOTICE e THIRD_PARTY_NOTICES.md e gera cópias locais para a guia Sobre. O wheel declara Apache-2.0 para o código original e inclui os três documentos nos metadados. A adoção da licença não libera o MSI: a matriz de redistribuição e a barreira por SHA-256 permanecem obrigatórias. Refaça a auditoria para o artefato exato antes de publicar.

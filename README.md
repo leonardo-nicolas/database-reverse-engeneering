@@ -6,6 +6,10 @@ O DBRE 1.3.0 está em [homologação](docs/RELATORIO_HOMOLOGACAO_DBRE_1_3_0.md).
 
 O pacote Python é `dbre`. Repositório: https://github.com/leonardo-nicolas/database-reverse-engeneering.
 
+## Licença
+
+O código original do DBRE é disponibilizado sob a [Apache License 2.0](LICENSE), no alcance dos direitos do titular. Copyright 2026 Leonardo Nicolas. Consulte [NOTICE](NOTICE), [autoria](AUTHORS.md) e [avisos de terceiros](THIRD_PARTY_NOTICES.md). As bibliotecas e os drivers mantêm seus termos próprios. A adoção da licença não autoriza automaticamente a redistribuição do instalador Windows; a aprovação continua vinculada ao artefato e SHA-256.
+
 ## Instalação: núcleo e drivers sob demanda
 
 Use CPython 3.11 ou superior com wheels compatíveis dos drivers. Para o build distribuível, use CPython 3.14 estável de 64 bits. O núcleo está em `requirements.txt`. Os drivers Python são opcionais e podem ser obtidos na guia Configurações → Drivers Python. Para desenvolvimento e homologação, `requirements-drivers.txt` permite instalar o conjunto completo na venv, após revisar os termos dos fornecedores. Esse arquivo não integra o build distribuível.
@@ -58,7 +62,7 @@ O [formato e a classificação das persistências](BACKUP_PORTATIL.md) detalham 
 
 Os scripts geram builds nativos para Windows, Linux ou macOS a partir de uma entrada auditada. No Windows, o executável é `database_reverse_engineering.exe`. O instalador opcional usa WiX 7.0.1, permite escopo individual ou global e preserva os dados de cada perfil. [Instruções de build e MSI](BUILD-README.md)
 
-A preparação da publicação é local. O relatório de auditoria documenta a seleção das fontes, a inspeção do payload, os componentes externos e a estratégia para criar um histórico público independente. A seleção da licença do projeto fica com o titular dos direitos. [Auditoria de publicação](docs/AUDITORIA_PUBLICACAO.md)
+A preparação da publicação é local. O relatório de auditoria documenta a seleção das fontes, a inspeção do payload, os componentes externos e a estratégia para criar um histórico público independente. A licença Apache-2.0 foi formalizada por autorização do mantenedor; a revisão de direitos de terceiros e a autorização de cada artefato continuam independentes. [Auditoria de publicação](docs/AUDITORIA_PUBLICACAO.md)
 
 ## Cofre SQLCipher e sistema operacional
 

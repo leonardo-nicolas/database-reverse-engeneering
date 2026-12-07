@@ -2,7 +2,9 @@
 
 ## DBRE 1.3.0 · classificação de redistribuição
 
-**Publicação bloqueada.** A auditoria do payload Windows não encontrou IBM CLI, GSKit ou os drivers opcionais selecionados. Os binários de laboratório continuam sujeitos à comprovação de redistribuição dos CRTs, ao fechamento de avisos e fontes correspondentes e à revisão da titularidade do código e dos ativos. A Apache-2.0 segue como proposta.
+**Redistribuição de binários bloqueada.** A auditoria do payload Windows não encontrou IBM CLI, GSKit ou os drivers opcionais selecionados. Os binários de laboratório continuam sujeitos à comprovação de redistribuição dos CRTs, ao fechamento de avisos e fontes correspondentes e à revisão de direitos sobre código e ativos de terceiros.
+
+**Atualização de 7 de dezembro de 2026:** o mantenedor autorizou expressamente a adoção de Apache-2.0 para o código original do DBRE. O texto integral, NOTICE e avisos estão na raiz do repositório. Esta formalização não é uma verificação independente de titularidade nem libera os binários; as conclusões históricas abaixo permanecem como registro da auditoria de cada artefato.
 
 Os bytes dos avisos do acervo recuperado foram confrontados com 188 SHA-256. Foram recuperados os finais de linha originais de 18 avisos e as cópias exatas do texto Pillow e do NOTICES do Flutter. A atribuição SQLCipher coincide byte a byte com o texto upstream catalogado para 4.20.0. O motor reportou 4.20.0 em memória. [Licença original do SQLCipher 4.20.0](https://github.com/sqlcipher/sqlcipher/blob/v4.20.0/LICENSE.md)
 

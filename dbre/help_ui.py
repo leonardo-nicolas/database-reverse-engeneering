@@ -6,7 +6,7 @@ import flet as ft
 
 from .app_info import APP_TITLE, APP_TITLE_EN, ASSETS_DIR, app_version
 from .driver_ui import _size, open_documents, open_https
-from .legal_info import REPOSITORY, APACHE_URL, inventory, project_license
+from .legal_info import REPOSITORY, APACHE_URL, inventory, project_license, project_notices
 
 async def open_help(page, native_root=None):
     width, height = _size(page, 1150, 720)
@@ -104,11 +104,11 @@ async def open_help(page, native_root=None):
         ft.Divider(),
         ft.Text('Código-fonte e licenciamento', size=18, weight=ft.FontWeight.BOLD),
         ft.Text(license_label),
-        ft.Text('O código original e as dependências possuem licenças distintas. O perfil de distribuição com drivers opcionais está em homologação.'),
+        ft.Text('O código original do DBRE é licenciado sob Apache-2.0. Os componentes de terceiros mantêm seus próprios termos. A redistribuição do instalador exige autorização específica.'),
         ft.Row([
             ft.Button('Repositório GitHub', icon=ft.Icons.OPEN_IN_NEW, on_click=open_repo),
-            ft.TextButton('Texto da proposta Apache-2.0', on_click=open_license, visible=license_label.startswith('Apache-2.0 proposta')),
-            ft.TextButton('Informações da licença principal', on_click=lambda _: open_documents(page, 'Licença do DBRE', [(license_label, license_text)])),
+            ft.TextButton('Apache-2.0 — texto oficial', on_click=open_license),
+            ft.TextButton('Informações da licença principal', on_click=lambda _: open_documents(page, 'Licença do DBRE', [(license_label, license_text), *project_notices()])),
         ], wrap=True),
         ft.Divider(),
         ft.Text('SQLCipher Community utiliza tecnologia da Zetetic LLC. Consulte os avisos originais na guia Licenças de terceiros.', size=12),
