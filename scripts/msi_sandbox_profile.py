@@ -1,16 +1,38 @@
 """Run only inside Windows Sandbox under one of the two lab accounts."""
-import importlib.metadata as metadata
+from hashlib import sha256
 import json
 import os
 from pathlib import Path
+from secrets import token_hex
 import shutil
 import sys
 import tempfile
 
 from dbre import optional_drivers as od
+from dbre.model import Profile
+from dbre.settings import SERVICE, Vault
 
 
 MATRIX = {'DBRELabStandard': ('postgres', 'ssh'), 'DBRELabOther': ('oracle', 'db2')}
+
+
+def check_vault(manager, user, stage):
+    folder = manager.root.parents[1]
+    marker = folder / 'laboratorio-credencial.sha256'
+    vault = Vault(folder)
+    try:
+        if stage == 'seed':
+            value = token_hex(20)
+            vault.remember(Profile(kind='postgresql', host='localhost', database='dbre_lab',
+                                   user=user, password=value), auto_charset=False)
+            marker.write_text(sha256(value.encode()).hexdigest(), encoding='ascii')
+        else:
+            profiles = vault.profiles()
+            if (len(profiles) != 1 or profiles[0].get('user') != user or
+                    sha256(profiles[0]['password'].encode()).hexdigest() != marker.read_text(encoding='ascii')):
+                raise RuntimeError('O histórico ou a credencial da própria conta foi alterado.')
+    finally:
+        vault.close()
 
 
 def main():
@@ -31,6 +53,7 @@ def main():
     local = results / (user + '-' + stage + '.json')
     result = {}
     if stage == 'seed':
+        check_vault(manager, user, stage)
         config = json.loads((kit / 'matrix.json').read_bytes())
         for key in own:
             driver = od.DRIVERS[key]
@@ -58,6 +81,8 @@ def main():
             raise RuntimeError('O driver não foi removido após o processo encerrar.')
         result['remocao'] = True
     if stage in ('verify', 'after-remove'):
+        check_vault(manager, user, stage)
+        result['historico_e_credencial_preservados'] = True
         expected = own if stage == 'verify' or user == 'DBRELabOther' else own[1:]
         for key in expected:
             manager.require(od.DRIVERS[key].module)
@@ -82,6 +107,10 @@ def main():
             except PermissionError:
                 pass
         result['acesso_cruzado_negado_pelo_windows'] = True
+        from keyring.backends.Windows import WinVaultKeyring
+        if WinVaultKeyring().get_password(SERVICE, str(other_root.parents[1] / 'config.db')) is not None:
+            raise RuntimeError('A chave mestra de outra conta foi localizada no chaveiro do Windows.')
+        result['chave_nativa_da_outra_conta_indisponivel'] = True
     result['ok'] = True
     local.write_text(json.dumps(result, ensure_ascii=False), encoding='utf-8')
     for lease in manager.leases.values():

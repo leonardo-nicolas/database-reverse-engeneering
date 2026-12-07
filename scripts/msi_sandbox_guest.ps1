@@ -41,10 +41,10 @@ function Test-Product([string]$Code, [bool]$Machine) {
 }
 function Invoke-ProbeMsi([string]$Phase, [string[]]$Action, [int]$Expected=0) {
     $guestLog = Join-Path $env:TEMP "$Phase.log"
-    $arguments = $Action + @('/qn','/norestart','/l*v!', ('"{0}"' -f $guestLog))
+    $arguments = $Action + @('/qn','/norestart','/l*v', ('"{0}"' -f $guestLog))
     $runner = Start-Process "$env:SystemRoot\System32\msiexec.exe" -ArgumentList $arguments -PassThru -WindowStyle Hidden
     try {
-        Confirm-Result ($runner.WaitForExit(240000)) "$Phase excedeu o prazo de espera."
+        Confirm-Result ($runner.WaitForExit(600000)) "$Phase excedeu o prazo de espera."
         Confirm-Result ($runner.ExitCode -eq $Expected) "$Phase retornou codigo $($runner.ExitCode)."
     } finally {
         if (Test-Path -LiteralPath $guestLog) {
@@ -72,10 +72,13 @@ function Boot-Disposable([string]$Executable, [string]$DataDirectory) {
     try {
         $deadline = [DateTime]::UtcNow.AddSeconds(100)
         while (-not $child.HasExited -and [DateTime]::UtcNow -lt $deadline) {
-            if ((Test-Path -LiteralPath $log) -and (Get-Item -LiteralPath $log).LastWriteTimeUtc -ne $previousLog -and
-                [IO.File]::ReadAllText($log).Contains($bootSuccess)) {
-                $completed = $true
-                break
+            if ((Test-Path -LiteralPath $log) -and (Get-Item -LiteralPath $log).LastWriteTimeUtc -ne $previousLog) {
+                $record = [IO.File]::ReadAllText($log)
+                $lastBoot = $record.LastIndexOf('=== Boot ', [StringComparison]::Ordinal)
+                if ($lastBoot -ge 0 -and $record.Substring($lastBoot).Contains($bootSuccess)) {
+                    $completed = $true
+                    break
+                }
             }
             Start-Sleep -Milliseconds 250
         }
@@ -91,7 +94,7 @@ function Boot-Disposable([string]$Executable, [string]$DataDirectory) {
     }
     return (Vault-Hash $DataDirectory)
 }
-function Start-LabUser([string]$User, [string[]]$Options) {
+function Start-LabUser([string]$User, [string[]]$Options, [int]$TimeoutMs=900000) {
     $launch = @{
         FilePath = "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe"
         Credential = $profileCredentials[$User]
@@ -101,7 +104,8 @@ function Start-LabUser([string]$User, [string[]]$Options) {
         PassThru = $true
     }
     $process = Start-Process @launch
-    Confirm-Result ($process.WaitForExit(540000) -and $process.ExitCode -eq 0) 'Processo da conta de laboratório falhou ou excedeu o prazo.'
+    Confirm-Result ($process.WaitForExit($TimeoutMs)) 'Processo da conta de laboratorio excedeu o prazo.'
+    Confirm-Result ($process.ExitCode -eq 0) "Processo da conta de laboratorio retornou $($process.ExitCode)."
 }
 
 function Test-IsolationStage([string]$Phase, [string[]]$Users=@('DBRELabStandard','DBRELabOther')) {
@@ -260,10 +264,10 @@ try {
         }
         $profileCredentials[$user] = [pscredential]::new(".\$user", $password)
     }
-    Start-LabUser 'DBRELabStandard' @('-Mode','User')
+    Invoke-Scope 'machine'
+    Start-LabUser 'DBRELabStandard' @('-Mode','User') 4800000
 } catch {
     $_.Exception.Message | Set-Content -LiteralPath (Join-Path $results 'sandbox-error.txt') -Encoding UTF8
 } finally {
-    Invoke-Scope 'machine'
     'terminei' | Set-Content -LiteralPath (Join-Path $results 'sandbox.txt') -Encoding ASCII
 }
