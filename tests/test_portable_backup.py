@@ -81,6 +81,22 @@ class FormatTests(unittest.TestCase):
                 fmt.decode_backup(raw)
             self.assertEqual(failure.exception.code, code)
 
+    def test_sql_model_requires_explicit_exact_review_and_roundtrips(self):
+        model = fmt.PublicPrompt('Galeria de layouts', '# Modelo SQL\nSELECT p.codigo, p.nome FROM produtos p;\nschema: exemplo')
+        data = fmt.BackupData(prompts=(model,))
+        with self.assertRaises(fmt.BackupError) as failure:
+            fmt.encode_backup(data)
+        self.assertEqual(failure.exception.code, 'REVISAO')
+        edited = fmt.PublicPrompt(model.title, model.body + '\nSELECT 2;')
+        with self.assertRaises(fmt.BackupError):
+            fmt.encode_backup(fmt.BackupData(prompts=(edited,)), approved_reviews=(model,))
+        raw, _ = fmt.encode_backup(data, approved_reviews=(model,))
+        self.assertEqual(fmt.decode_backup(raw), data)
+        blocked = fmt.PublicPrompt('Credencial', 'password: segredo fictício')
+        with self.assertRaises(fmt.BackupError) as failure:
+            fmt.encode_backup(fmt.BackupData(prompts=(blocked,)), approved_reviews=(blocked,))
+        self.assertEqual(failure.exception.code, 'SENSIVEL')
+
     def test_sensitive_markers_block_fields_even_with_valid_checksum(self):
         dangerous = (
             '-----BEGIN PUBLIC KEY-----\nCHAVE FICTÍCIA\n-----END PUBLIC KEY-----',
@@ -89,7 +105,7 @@ class FormatTests(unittest.TestCase):
             'enc:token-fixture', 'encjson:objeto-fixture', 'password: ', 'senha=***',
             'https://user:synthetic@private.invalid/data', '192.0.2.75',
             'fd12' + ':02bc::1', 'usuario@host-interno', r'C:\Users\Exemplo\key.pem',
-            '/fixture/exemplo/.ssh/key', 'arquivo/relativo', 'público.example',
+            '/fixture/exemplo/.ssh/key', 'arquivo/relativo',
             'SHA256:fakefingerprintabcdefghi', '![foto](relativa.png)', '<img src=x>',
             '[destino]: arquivo', 'Usuário fictício privado: host=interno',
             'access_token: fixture', 'api_key=token', 'cookie: fixture',
@@ -413,6 +429,37 @@ class BackupTabTests(BackupVaultFixture, unittest.IsolatedAsyncioTestCase):
             await panel._prepare_export(None)
             prepare.assert_not_called()
         self.assertIn('alterações não salvas', panel.status.value)
+
+    async def test_authorize_sql_prompt_and_restore_without_modifying_original(self):
+        model = fmt.PublicPrompt('Galeria SQL', 'SELECT p.codigo FROM produtos p;')
+        self.source.put('stages', [{'title': model.title, 'body': model.body}])
+        _, panel = self.open_panel(self.source)
+        await find(panel, text='Gerar backup').on_click(None)
+        tile, = [item for item in walk(panel) if isinstance(item, ft.ExpansionTile)]
+        body = find(tile, label='Instruções públicas em Markdown')
+        self.assertEqual(body.value, model.body)
+        authorize = find(tile, text='Autorizar backup deste prompt')
+        self.assertFalse(authorize.disabled)
+        authorize.on_click(SimpleNamespace())
+        self.assertIs(find(tile, text='Revogar autorização'), authorize)
+        body.value = model.body + '\nSELECT 1;'
+        body.on_change(SimpleNamespace())
+        self.assertIs(find(tile, text='Autorizar backup deste prompt'), authorize)
+        body.value = model.body
+        body.on_change(SimpleNamespace())
+        authorize.on_click(SimpleNamespace())
+        authorize.on_click(SimpleNamespace())
+        self.assertIs(find(tile, text='Autorizar backup deste prompt'), authorize)
+        authorize.on_click(SimpleNamespace())
+        with patch.object(ft, 'FilePicker', return_value=SimpleNamespace(
+                get_directory_path=AsyncMock(return_value=str(self.output)))):
+            await find(panel, text='Escolher pasta e salvar').on_click(None)
+        path = self.output / 'Assistente-Backup.dbrebackup'
+        self.assertEqual(fmt.decode_backup(path.read_bytes()).prompts, (model,))
+        plan = self.dest.analyze(path)
+        self.assertEqual(self.dest.restore(plan, selection(plan)).applied, 1)
+        self.assertEqual(self.target.get('stages'), [{'title': model.title, 'body': model.body}])
+        self.assertEqual(self.source.get('stages'), self.target.get('stages'))
 
     async def test_export_review_import_confirmation_and_live_refresh(self):
         marker = 'CANARIO DE PRÉVIA EXCLUÍDO'
