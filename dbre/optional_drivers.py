@@ -9,7 +9,7 @@ from contextlib import contextmanager
 from dataclasses import dataclass, field
 from email.parser import BytesParser
 from importlib import invalidate_caches, metadata, import_module
-from importlib.machinery import PathFinder
+from importlib.machinery import PathFinder, all_suffixes
 import hashlib
 import csv
 import json
@@ -430,8 +430,21 @@ def _assert_profile(root):
 
 
 def _top_names(site):
-    return {p.name.partition('.')[0] for p in site.iterdir()
-            if not p.name.endswith(('.dist-info', '.data')) and p.name.partition('.')[0].isidentifier()}
+    names = set()
+    suffixes = tuple(all_suffixes())
+    for path in site.iterdir():
+        name = path.name.partition('.')[0]
+        if path.name.endswith(('.dist-info', '.data')) or not name.isidentifier():
+            continue
+        # pip can place command launchers in bin or Scripts when using --target.
+        # Keep checking these directories if Python can load any of their contents.
+        if path.name.casefold() in ('bin', 'scripts') and path.is_dir() and all(
+            child.is_file() and not linked(child) and not child.name.casefold().endswith(suffixes)
+            for child in path.iterdir()
+        ):
+            continue
+        names.add(name)
+    return names
 
 
 def _assert_imports(site):

@@ -89,6 +89,29 @@ class OptionalDriverTests(unittest.TestCase):
             self.assertNotIn(canonicalize_name(Requirement(driver.requirement).name), core)
         self.assertIn('sqlcipher3', core)
 
+    def test_launchers_can_coexist_with_the_packaged_bin(self):
+        core = self.root / 'core'
+        core_bin = core / 'bin'
+        core_bin.mkdir(parents=True)
+        (core_bin / 'export.py').touch()
+        sys.path.insert(0, str(core))
+
+        site = self.root / 'optional'
+        optional_bin = site / 'bin'
+        optional_bin.mkdir(parents=True)
+        (optional_bin / 'invoke.exe').touch()
+        (optional_bin / 'invoke').touch()
+        od._assert_imports(site)
+
+        module = optional_bin / 'export.py'
+        module.touch()
+        with self.assertRaises(od.DriverSetupError):
+            od._assert_imports(site)
+        module.unlink()
+        (optional_bin / 'nested').mkdir()
+        with self.assertRaises(od.DriverSetupError):
+            od._assert_imports(site)
+
     def test_missing_driver_does_not_write_or_download(self):
         with self.assertRaises(od.MissingDriver) as err:
             self.manager.require(MODULE)
