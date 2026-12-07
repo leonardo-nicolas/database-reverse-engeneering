@@ -146,6 +146,9 @@ function Invoke-Scope([string]$Name) {
     $oldId = $newId = $null
     try {
         Confirm-Result ($row.administrador -eq $admin) 'Token inadequado.'
+        $pythonCommands = @(Get-Command python.exe,pip.exe -CommandType Application -ErrorAction SilentlyContinue |
+            Where-Object Source -NotLike '*\Microsoft\WindowsApps\*')
+        $row.etapas.sem_python_ou_pip_no_path = $pythonCommands.Count -eq 0
         $oldId = Read-InstallerString $old $query
         $newId = Read-InstallerString $new $query
         $oldName = ((Read-InstallerString $old "SELECT FileName FROM File WHERE File = 'MainExe'") -split '\|')[-1]

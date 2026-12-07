@@ -7,15 +7,17 @@ import importlib
 import json
 from pathlib import Path
 import shutil
+import subprocess
 import sys
 import tempfile
+from threading import Event
 import tomllib
 import unittest
 from unittest.mock import patch
 from zipfile import ZipFile
 
 from dbre import optional_drivers as od
-from scripts.auditar_publicacao import Audit, optional_driver_payload
+from scripts.auditar_publicacao import Audit, optional_driver_payload, scan
 
 ROOT = Path(__file__).resolve().parents[1]
 KEY = 'fixture'
@@ -136,6 +138,38 @@ class OptionalDriverTests(unittest.TestCase):
                 self.fail('Concurrent lock unexpectedly acquired.')
         with od._install_lock(root):
             self.assertTrue((root / '.install-lock-v2').is_file())
+
+    def test_group_lease_blocks_maintenance_until_released(self):
+        root = self.manager._root()
+        with od._lease(root, KEY):
+            self.assertIsNone(od._lease(root, KEY, exclusive=True))
+        with od._lease(root, KEY, exclusive=True):
+            self.assertIsNone(od._lease(root, KEY))
+
+    def test_cancelled_preparation_does_not_contact_the_index(self):
+        cancel = Event()
+        cancel.set()
+        with patch.object(od, '_pypi_files') as index:
+            with self.assertRaisesRegex(od.DriverSetupError, 'cancelada'):
+                self.manager.prepare(KEY, cancel=cancel)
+        index.assert_not_called()
+        self.assertFalse(list(self.manager.root.glob('.download-*')))
+        self.assertNotIn(KEY, self.manager.preparing)
+
+    def test_archive_expansion_budget_rejects_inert_fixture(self):
+        path = fixture_wheel(self.root)
+        with patch.object(od, 'MAX_EXPANDED', 8):
+            with self.assertRaisesRegex(od.DriverSetupError, 'expansão'):
+                self.inspect(path)
+
+    @unittest.skipUnless(shutil.which('git'), 'Git required to exercise tracked ignored files')
+    def test_tracked_ignored_input_is_reported(self):
+        git = ['git', '-C', str(self.root)]
+        subprocess.run(git + ['init', '-q'], check=True, capture_output=True, timeout=15)
+        (self.root / '.gitignore').write_text('ignored-fixture.txt\n', encoding='utf-8')
+        (self.root / 'ignored-fixture.txt').write_text('inert data', encoding='utf-8')
+        subprocess.run(git + ['add', '-f', 'ignored-fixture.txt'], check=True, capture_output=True, timeout=15)
+        self.assertIn('arquivo_ignorado_rastreado', {finding.category for finding in scan(self.root, 'source').findings})
 
     def test_local_offline_pip_hot_activation_and_integrity(self):
         if not importlib.util.find_spec('pip'):

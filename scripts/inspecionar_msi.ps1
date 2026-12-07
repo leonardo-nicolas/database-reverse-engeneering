@@ -95,9 +95,15 @@ if ($Previous) {
             [version]$oldProperties.ProductVersion -ge [version]$properties.ProductVersion) {
         throw 'A nova família de pacote não está configurada como atualização maior da versão anterior.'
     }
-    if ($oldLauncher.File -eq $launcher.File -or
-            (Get-MsiComponent $old $oldLauncher.Component).Guid -eq (Get-MsiComponent $db $launcher.Component).Guid) {
-        throw 'O novo executável precisa de identidade de componente própria.'
+    $oldExeComponent = Get-MsiComponent $old $oldLauncher.Component
+    $newExeComponent = Get-MsiComponent $db $launcher.Component
+    $samePath = (($oldLauncher.File -split '\|')[-1] -eq ($launcher.File -split '\|')[-1]) -and
+        $oldExeComponent.Directory -eq $newExeComponent.Directory
+    if ($samePath -and ($oldExeComponent.Guid -ne $newExeComponent.Guid -or $oldExeComponent.Key -ne $newExeComponent.Key)) {
+        throw 'O executável no mesmo caminho perdeu a identidade estável de seu componente.'
+    }
+    if (-not $samePath -and $oldExeComponent.Guid -eq $newExeComponent.Guid) {
+        throw 'O executável mudou de caminho e precisa de identidade de componente própria.'
     }
     foreach ($id in $stableComponents) {
         $after = Get-MsiComponent $db $id
@@ -129,8 +135,16 @@ if ($Previous) {
         }
         $stablePayload++
     }
-    foreach ($guid in $machineGuids) {
-        if (Get-MsiRows $old ('SELECT `Component` FROM `Component` WHERE `ComponentId` = ''{0}''' -f $guid) @('Id')) {
+    $stableMachineShortcuts = 0
+    foreach ($id in $machineComponents) {
+        $after = Get-MsiComponent $db $id
+        $before = Get-MsiComponent $old $id
+        if ($before) {
+            if ($before.Guid -ne $after.Guid -or $before.Directory -ne $after.Directory -or $before.Key -ne $after.Key) {
+                throw 'Um atalho global com caminho estável perdeu a identidade do componente.'
+            }
+            $stableMachineShortcuts++
+        } elseif (Get-MsiRows $old ('SELECT `Component` FROM `Component` WHERE `ComponentId` = ''{0}''' -f $after.Guid) @('Id')) {
             throw 'Um componente global com nova chave reutiliza uma identidade anterior.'
         }
     }
@@ -138,10 +152,12 @@ if ($Previous) {
         versao_anterior = $oldProperties.ProductVersion
         upgrade_code_preservado = $true
         product_code_distinto = $true
-        componente_executavel_distinto = $true
+        caminho_executavel_preservado = $samePath
+        componente_executavel_distinto = $oldExeComponent.Guid -ne $newExeComponent.Guid
         componentes_estaveis = $stableComponents.Count
         componentes_payload_estaveis = $stablePayload
-        componentes_novos_atalhos_globais = $machineGuids.Count
+        componentes_atalhos_globais_preservados = $stableMachineShortcuts
+        componentes_novos_atalhos_globais = $machineGuids.Count - $stableMachineShortcuts
     }
 }
 [ordered]@{
