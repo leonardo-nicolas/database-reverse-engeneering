@@ -37,7 +37,8 @@ MESSAGES = {
     'LIMITE': 'O arquivo ou a seleção excede os limites do backup.',
     'INTEGRIDADE': 'A verificação de integridade do arquivo falhou.',
     'TEXTO': 'O título ou o corpo não atende aos limites de texto portátil.',
-    'SENSIVEL': 'Há conteúdo potencialmente sensível ou referências externas no texto.',
+    'SENSIVEL': 'Há sinais de credenciais, endereços explícitos ou referências externas bloqueadas no texto.',
+    'REVISAO': 'Há padrões ambíguos no texto. Revise e autorize individualmente este prompt se for público.',
     'AMBIGUO': 'Há mais de um prompt selecionado com o mesmo título e corpos diferentes.',
     'VAZIO': 'Selecione pelo menos um item público.',
     'SELECAO': 'A seleção contém uma opção inválida.',
@@ -90,8 +91,7 @@ def prompt_body(body: str) -> str:
     return unicodedata.normalize('NFC', body.replace('\r\n', '\n'))
 
 
-# Sinais de bloqueio, complementares à classificação humana de título e corpo.
-# Mesmo URLs públicas e caminhos para arquivos genéricos ficam fora de prompts portáteis.
+# Sinais ambíguos exigem revisão; credenciais e referências externas de maior confiança continuam bloqueadas.
 _SENSITIVE = re.compile(
     r'-----\s*(?:begin|end)\b|\b(?:openssh|putty-user-key-file-\d|known_hosts)\b'
     r'|(?:^|\s)(?:ssh-(?:rsa|dss|ed25519)|ecdsa-sha2-|sk-(?:ssh|ecdsa)-)'
@@ -114,10 +114,32 @@ _SENSITIVE = re.compile(
     r'|^[ \t]{0,3}\[[^\r\n\]]+\]:|<\s*[/!?a-z]',
     re.IGNORECASE | re.MULTILINE,
 )
+_HARD_SENSITIVE = re.compile(
+    r'-----\s*(?:begin|end)\b|\b(?:openssh|putty-user-key-file-\d|known_hosts)\b'
+    r'|(?:^|\s)(?:ssh-(?:rsa|dss|ed25519)|ecdsa-sha2-|sk-(?:ssh|ecdsa)-)'
+    r'|\|[12]\|[a-z0-9+/=]+\||\b(?:sha256|md5):[a-z0-9+/:=]{12,}'
+    r'|(?<!\w)enc(?:json)?:|\bgAAAAA|\beyj[a-z0-9_-]{8,}\.'
+    r'|\b(?:gh[pousr]_|github_pat_|xox[baprs]-|sk-(?:proj-)?[a-z0-9]{12,}|akia[a-z0-9]{16}\b)'
+
+    r'|\b(?:senha|password|passwd|passphrase|(?:(?:access|refresh|auth)[-_ ])?token'
+    r'|cookie|(?:client[-_ ])?secret|segredo|api[-_ ]?key'
+    r'|authorization|credencial|private[-_ ]?key|public[-_ ]?key|user(?:name)?|usuário|uid|pwd'
+    r'|host(?:name)?|server|service_name|dsn|connect[-_ ]?string)'
+    r'["\x27\x60*]*\s*[:=]'
+    r'|\b(?:identified\s+by|set\s+password|bearer\s+[a-z0-9._+/=-]+)\b'
+    r'|://|\b(?:mailto|file|data|javascript|vbscript|www)[:.]'
+    r'|\b(?:\d{1,3}\.){3}\d{1,3}\b'
+    r'|\b(?:localhost|[a-z0-9-]+\.(?:local|internal|lan|corp|intranet))\b'
+    r'|\b(?:[a-f0-9]{2}:){7,}[a-f0-9]{2}\b'
+    r'|[\w.~%+-]+@[\w.-]+|[a-z]:[\\/]|\\{2}|(?:^|[\s(\x22\x27\x60])[~/][\w.~]'
+    r'|(?<![\w.~%-])[\w.~%-]+[/\\][\w.~%-]+|\][ \t]*(?:\r?\n[ \t]*)?\('
+    r'|^[ \t]{0,3}\[[^\r\n\]]+\]:|<\s*(?:[!?]|/?(?:img|script|iframe|object|embed|link|style|svg|video|audio|source|form|input)\b)',
+    re.IGNORECASE | re.MULTILINE,
+)
 _IPV6 = re.compile(r'(?<![\w:])[a-f0-9:]*:[a-f0-9:]+(?![\w:])', re.IGNORECASE)
 
 
-def validate_prompt(title, body) -> PublicPrompt:
+def validate_prompt(title, body, *, allow_review=False) -> PublicPrompt:
     for value, bound in ((title, MAX_TITLE), (body, MAX_BODY)):
         if (type(value) is not str or len(value) > bound or '\r' in value.replace('\r\n', '')
                 or any(unicodedata.category(ch).startswith('C') and ch not in '\r\n\t\u200d'
@@ -125,20 +147,24 @@ def validate_prompt(title, body) -> PublicPrompt:
             raise BackupError('TEXTO')
     if not prompt_key(title):
         raise BackupError('TEXTO')
+    needs_review = False
     for value in (title, body, title + '\n' + body):
         candidate = unicodedata.normalize('NFKC', unescape(value)).replace('\u200d', '')
-        if _SENSITIVE.search(candidate):
+        if _HARD_SENSITIVE.search(candidate):
             raise BackupError('SENSIVEL')
+        needs_review = needs_review or bool(_SENSITIVE.search(candidate))
         for match in _IPV6.finditer(candidate):
             try:
                 ipaddress.IPv6Address(match.group())
             except ValueError:
                 continue
             raise BackupError('SENSIVEL')
+    if needs_review and not allow_review:
+        raise BackupError('REVISAO')
     return PublicPrompt(title, body)
 
 
-def validate_payload(value) -> BackupData:
+def validate_payload(value, *, approved_reviews=(), allow_review=False) -> BackupData:
     if type(value) is not dict or value.keys() != {'preferences', 'odbc_drivers', 'prompts'}:
         raise BackupError('FORMATO')
     preferences, drivers, prompts = (value[key] for key in ('preferences', 'odbc_drivers', 'prompts'))
@@ -149,11 +175,14 @@ def validate_payload(value) -> BackupData:
     if len(prompts) > MAX_PROMPTS or len(drivers) > len(ODBC_DRIVERS):
         raise BackupError('LIMITE')
 
+    authorized = frozenset(approved_reviews)
     unique = {}
     for item in prompts:
         if type(item) is not dict or item.keys() != {'title', 'body'}:
             raise BackupError('FORMATO')
-        prompt = validate_prompt(item['title'], item['body'])
+        prompt = validate_prompt(item['title'], item['body'], allow_review=True)
+        if not allow_review and prompt not in authorized:
+            validate_prompt(prompt.title, prompt.body)
         key = prompt_key(prompt.title)
         previous = unique.get(key)
         if previous is not None and prompt_body(previous.body) != prompt_body(prompt.body):
@@ -207,8 +236,8 @@ def _check_depth(text: str) -> None:
                 raise BackupError('FORMATO')
 
 
-def encode_backup(data: BackupData) -> tuple[bytes, BackupData]:
-    clean = validate_payload(data.payload())
+def encode_backup(data: BackupData, *, approved_reviews=()) -> tuple[bytes, BackupData]:
+    clean = validate_payload(data.payload(), approved_reviews=approved_reviews)
     if not (clean.preferences or clean.odbc_drivers or clean.prompts):
         raise BackupError('VAZIO')
     document = {'format': PRODUCT, 'version': VERSION, 'data': clean.payload()}
@@ -237,7 +266,8 @@ def decode_backup(content: bytes) -> BackupData:
     if type(checksum) is not str or not re.fullmatch('[0-9a-f]{64}', checksum):
         raise BackupError('INTEGRIDADE')
     # Valida antes de serializar novamente, inclusive para rejeitar surrogates isolados.
-    data = validate_payload(document['data'])
+    # The file carries no trusted consent; the destination reviews each prompt locally.
+    data = validate_payload(document['data'], allow_review=True)
     if hashlib.sha256(_json_bytes(document)).hexdigest() != checksum:
         raise BackupError('INTEGRIDADE')
     if not (data.preferences or data.odbc_drivers or data.prompts):
