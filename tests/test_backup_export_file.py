@@ -64,6 +64,23 @@ class ExportFileTests(unittest.TestCase):
         self.assertNotIn(b'NUNCA_EXPORTAR', raw)
         self.assertGreater(len(self.prompts[-1].body), 16_000)
 
+    def test_sparse_and_invalid_preferences_are_not_fabricated(self):
+        self.snapshot['preferences'] = {
+            'engine': 'firebird3', 'grid_page_size': 30, 'theme': 'dark',
+            'cache': 0, 'future_field': 'NUNCA_EXPORTAR',
+        }
+        review = self.service.prepare_export()
+        expected = {'engine': 'firebird3', 'grid_page_size': 30, 'theme': 'dark'}
+        self.assertEqual(dict(review.preferences), expected)
+        self.assertCountEqual(review.missing_preferences, ('host', 'output', 'restore_last_connection'))
+        self.assertEqual(review.invalid_preferences, ('cache',))
+        self.assertEqual(review.omitted, 2)
+        data = fmt.BackupData(review.preferences, review.odbc_drivers)
+        self.service.export(self.root, 'sparse', data)
+        raw = (self.root / 'sparse.dbrebackup').read_bytes()
+        self.assertEqual(dict(fmt.decode_backup(raw).preferences), expected)
+        self.assertNotIn(b'NUNCA_EXPORTAR', raw)
+
     def test_missing_consent_never_creates_destination(self):
         with self.assertRaises(fmt.BackupError) as failure:
             self.service.export(self.root, 'unapproved', self.data)
