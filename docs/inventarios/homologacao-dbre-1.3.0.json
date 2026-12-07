@@ -1,0 +1,576 @@
+{
+  "data": "2026-12-07",
+  "versao": "1.3.0",
+  "commit_testado": "7b22c62bb12a30c40ee3a9bac9a946948831d39b671f274167217ad5e4e4dcca",
+  "commit_da_suite_windows": "95ca2923cfe83559d0a8ef4002f9c03872b0160edbc21da7f24192ad230fb1e7",
+  "commit_do_wix_testado": "95ca2923cfe83559d0a8ef4002f9c03872b0160edbc21da7f24192ad230fb1e7",
+  "ambientes": [
+    {
+      "nome": "A · Núcleo mínimo",
+      "so": "Windows 11 x64, build 26100",
+      "python": "3.14.0",
+      "flet": "1.1.4",
+      "situacao": "APROVADO",
+      "observacao": "Instalação limpa, sem os dez grupos opcionais antes dos testes."
+    },
+    {
+      "nome": "B · Desenvolvimento",
+      "so": "Windows 11 x64, build 26100",
+      "python": "3.14.0",
+      "flet": "1.1.4",
+      "situacao": "APROVADO",
+      "observacao": "81 distribuições na venv e suíte Windows concluída."
+    },
+    {
+      "nome": "C · Aplicativo compilado",
+      "so": "Windows x64",
+      "python": "3.14.10 embarcado",
+      "flet": "1.1.4",
+      "wix": "7.0.1",
+      "situacao": "APROVADO",
+      "observacao": "Executável, wheel e MSI privados. Arquivos do aplicativo confrontados com o commit testado."
+    },
+    {
+      "nome": "D · Windows Sandbox",
+      "so": "Windows x64 descartável, rede desabilitada",
+      "python": "3.14.10 embarcado",
+      "flet": "1.1.4",
+      "wix": "7.0.1",
+      "situacao": "PARCIAL",
+      "observacao": "O candidato anterior passou os dois escopos. O MSI final passou o ciclo global, o assistente visual individual e o isolamento de duas contas no escopo global. A última fase individual foi interrompida por solicitação do responsável."
+    },
+    {
+      "nome": "E · Linux",
+      "so": "AlmaLinux 10.3 x86-64 em WSL2",
+      "python": "3.12.16",
+      "flet": "1.1.4",
+      "situacao": "PARCIAL",
+      "observacao": "194 testes, pip check, sintaxe POSIX, FDB carregado após instalação na mesma sessão e PostgreSQL real. O ambiente gráfico separado com CPython 3.14.10 e Flet 1.1.4 passou pip check, mas o cliente do WSLg parou por falta de libsecret-1.so.0. O SDK Flutter Linux 3.47.9 teve SHA-256 conferido, sem tentativa de build nativo nessa rodada."
+    },
+    {
+      "nome": "F · macOS",
+      "so": "macOS",
+      "situacao": "NÃO EXECUTADO",
+      "observacao": "Sem host macOS ou Xcode. Revisão estática de marcadores e scripts."
+    }
+  ],
+  "testes": [
+    {
+      "grupo": "Suíte principal Windows",
+      "metodo": "Automatizado, com testes de integração e mocks conforme o caso",
+      "executados": 194,
+      "aprovados": 194,
+      "reprovados": 0,
+      "bloqueados": 0,
+      "nao_executados": 0,
+      "segundos": 32.035
+    },
+    {
+      "grupo": "Regressões complementares",
+      "metodo": "Automatizado, perfis sintéticos",
+      "executados": 18,
+      "aprovados": 18,
+      "reprovados": 0,
+      "bloqueados": 0,
+      "nao_executados": 0
+    },
+    {
+      "grupo": "Cofre nativo",
+      "metodo": "Real · SQLCipher e Windows Credential Manager",
+      "executados": 25,
+      "aprovados": 25,
+      "reprovados": 0,
+      "bloqueados": 0,
+      "nao_executados": 0
+    },
+    {
+      "grupo": "Históricos",
+      "metodo": "Interface Flet automatizada, SQLCipher e chaveiro reais",
+      "executados": 5,
+      "aprovados": 5,
+      "reprovados": 0,
+      "bloqueados": 0,
+      "nao_executados": 0
+    },
+    {
+      "grupo": "Bibliotecas e diagnóstico",
+      "metodo": "Automatizado, imports nativos e simulações nos cenários de atualização",
+      "executados": 13,
+      "aprovados": 13,
+      "reprovados": 0,
+      "bloqueados": 0,
+      "nao_executados": 0
+    },
+    {
+      "grupo": "Offline",
+      "metodo": "Automatizado, cenários sintéticos",
+      "executados": 28,
+      "aprovados": 28,
+      "reprovados": 0,
+      "bloqueados": 0,
+      "nao_executados": 1,
+      "observacao": "O roteiro visual do próprio runner é independente das sessões observadas no desktop."
+    },
+    {
+      "grupo": "Compatibilidade do cofre 1.2.1 → 1.3.0",
+      "metodo": "Real · SQLCipher e chaveiro nativo, fontes das duas versões",
+      "situacao": "APROVADO",
+      "observacao": "Banco e verificador com hashes preservados. Restauração portátil aplicou 1, 0 e 0 novos itens."
+    },
+    {
+      "grupo": "Drivers sob demanda",
+      "metodo": "Real · downloads oficiais, instalação offline e import no processo inicial",
+      "executados": 10,
+      "aprovados": 10,
+      "reprovados": 0,
+      "bloqueados": 0,
+      "nao_executados": 0,
+      "observacao": "Todos os grupos ativaram juntos em uma nova execução. MySQL confirmou conexão real após a instalação na mesma sessão."
+    },
+    {
+      "grupo": "Auxiliar Python 3.14.10 e pip 26.3",
+      "metodo": "Real · hashes, extração e subprocesso. Simulação pontual de ausência de Python no host",
+      "situacao": "APROVADO",
+      "observacao": "Conferência em duas chamadas; execução normal e reutilização do cache conferido."
+    },
+    {
+      "grupo": "SQL Server 2025 LocalDB",
+      "metodo": "Real em 18 aprovações, mais 2 provas de classificação com mocks",
+      "aprovados": 20,
+      "reprovados": 0,
+      "bloqueados": 4,
+      "nao_executados": 1,
+      "observacao": "Alias mssql-python e ODBC 18; ODBC 17 somente com a configuração legada explícita da fixture. Pipe explícito 08001/20."
+    },
+    {
+      "grupo": "PostgreSQL 18.6",
+      "metodo": "Real · WSL, SCRAM e verify-full",
+      "executados": 3,
+      "aprovados": 3,
+      "reprovados": 0,
+      "bloqueados": 0,
+      "nao_executados": 0
+    },
+    {
+      "grupo": "MySQL 8.4.13",
+      "metodo": "Real · servidor Windows descartável, PyMySQL",
+      "executados": 2,
+      "aprovados": 2,
+      "reprovados": 0,
+      "bloqueados": 0,
+      "nao_executados": 0,
+      "observacao": "A repetição após download do conector na mesma sessão não duplica os cenários."
+    },
+    {
+      "grupo": "MariaDB 11.8.6",
+      "metodo": "Real · servidor Windows descartável e conta limitada",
+      "executados": 2,
+      "aprovados": 2,
+      "reprovados": 0,
+      "bloqueados": 0,
+      "nao_executados": 0,
+      "observacao": "A ausência de chaves estrangeiras visíveis na primeira execução foi corrigida antes da confirmação."
+    },
+    {
+      "grupo": "Firebird 1.5.6, 2.0.7, 2.1.7, 2.5.9, 3.0.13, 4.0.6 e 5.0.3",
+      "metodo": "Real · três servidores em loopback e quatro bancos embarcados. Clientes x64.",
+      "executados": 7,
+      "aprovados": 7,
+      "reprovados": 0,
+      "bloqueados": 0,
+      "nao_executados": 0
+    },
+    {
+      "grupo": "Oracle AI Database 26ai Free Lite 23.26.4.0.0",
+      "metodo": "Real · servidor oficial em contêiner descartável e DBRE Windows, conta restrita em loopback",
+      "executados": 2,
+      "aprovados": 2,
+      "reprovados": 0,
+      "bloqueados": 0,
+      "nao_executados": 0,
+      "verificacoes": {
+        "modos": ["Thin", "Thick"],
+        "oracle_instant_client": "Basic Light 23.26.4 x64",
+        "service_name": "FREEPDB1",
+        "sid": "FREE",
+        "insert_negado": "ORA-41900",
+        "unicode": true,
+        "esquema_descoberto": true,
+        "linhas_de_catalogo": {"tabelas": 4, "views": 2, "indices": 3, "fks": 1, "rotinas": 3, "contagens": 2},
+        "package_executado": true,
+        "trigger_e_sequence_visiveis": true
+      }
+    },
+    {
+      "grupo": "IBM Db2",
+      "metodo": "Real · instalação do wheel, CLI e import de extensões nativas. Conexão com servidor pendente",
+      "situacao": "PARCIAL",
+      "observacao": "A edição Db2 Community exige o aceite próprio da licença de servidor."
+    },
+    {
+      "grupo": "SSH, HTTP CONNECT, SOCKS4 e SOCKS5",
+      "metodo": "Real · pares TCP descartáveis",
+      "situacao": "PARCIAL",
+      "observacao": "Um salto SSH por senha, dois saltos com chave e passphrase, verificação de host e HTTP CONNECT em ambos os sentidos. SOCKS4 anônimo e com identificador. SOCKS5 anônimo e com autenticação. Em cada SOCKS, 160000 bytes de ida e 216000 de volta."
+    },
+    {
+      "grupo": "Interface Flet",
+      "metodo": "Desktop real, Windows, temas claro e escuro. Provas automatizadas independentes",
+      "situacao": "PARCIAL",
+      "observacao": "Seis guias de Configurações e três de Ajuda; 271 entradas com modal original e retorno; fluxo ODBC cancelado antes da instalação. Cobertura completa de DPI e formatos pendente."
+    },
+    {
+      "grupo": "Escopos MSI no Windows Sandbox",
+      "metodo": "Real · MSI final e variante sintética, conta padrão e token administrativo do convidado",
+      "situacao": "PARCIAL",
+      "observacao": "A rodada anterior passou nos dois escopos. No final, o ciclo global e o assistente individual passaram. O encerramento solicitado interrompeu a repetição do upgrade individual e da licença silenciosa."
+    },
+    {
+      "grupo": "Linux · suíte principal",
+      "metodo": "Automatizado em WSL",
+      "situacao": "APROVADO",
+      "observacao": "Repetição integral em cópia no filesystem Linux com Git 2.52.0 da AlmaLinux conferido por assinatura. A rodada anterior havia falhado por falta de Git.",
+      "executados": 194,
+      "aprovados": 194,
+      "reprovados": 0,
+      "bloqueados": 0,
+      "nao_executados": 0,
+      "segundos": 8.604
+    },
+    {
+      "grupo": "Linux · FDB sob demanda",
+      "metodo": "Real · PyPI, pip offline e import no processo inicial em perfil temporário",
+      "situacao": "APROVADO",
+      "segundos": 1.517
+    },
+    {
+      "grupo": "Build e inspeção de formatos",
+      "metodo": "Execução real e inspeção estática",
+      "situacao": "APROVADO",
+      "observacao": "pip check, sintaxe Python, TOML, XML, PowerShell e POSIX. Wheel instalado em diretório limpo, entry point e recursos SQL verificados. Build Flet, MSI, ICE e comparação do CAB executados."
+    },
+    {
+      "grupo": "Rede e integridade da instalação",
+      "metodo": "TLS e TCP reais em loopback, índice oficial e resolução de nome reservado. Runner controla endpoint de laboratório, hash errado, timeout e cancelamento.",
+      "executados": 8,
+      "aprovados": 8,
+      "reprovados": 0,
+      "bloqueados": 0,
+      "nao_executados": 0,
+      "verificacoes": {
+        "certificado_local_nao_confiavel_rejeitado": true,
+        "http_404_do_indice_oficial": true,
+        "sha256_incorreto_de_wheel_inerte": true,
+        "cancelamento_durante_preparacao": true,
+        "timeout_com_servidor_lento": true,
+        "transferencia_truncada_limpa": true,
+        "conexao_tcp_recusada": true,
+        "nome_reservado_nao_resolvido": true
+      }
+    },
+    {
+      "grupo": "Recuperação após interrupção e concorrência",
+      "metodo": "Dois processos Windows, trava real e PySocks oficial. Subprocesso de teste encerrado e falta de espaço simulada separadamente.",
+      "situacao": "PARCIAL",
+      "verificacoes": {
+        "segundo_processo_bloqueado": true,
+        "nenhum_grupo_parcial_disponivel": true,
+        "filho_encerrado_reprovado": true,
+        "arvore_do_subprocesso_limpa": true,
+        "simulacao_enospc_sem_novo_temporario": true,
+        "trava_liberada_e_reinstalacao_real": true,
+        "diretorios_temporarios_abandonados_quando_o_processo_principal_foi_encerrado": 1
+      }
+    },
+    {
+      "grupo": "Primeira prova de isolamento no MSI definitivo",
+      "metodo": "Real · contas descartáveis no Windows Sandbox",
+      "situacao": "PARCIAL",
+      "observacao": "A conta A instalou e importou Psycopg2 e Paramiko. O auxiliar isolado da conta B não incluiu o diretório do executável na busca do CRT necessário ao IBM CLI. O runner foi corrigido para repetir a busca de DLL do produto."
+    }
+  ],
+  "desempenho": {
+    "metodo": "Desktop Windows, cofre sintético, duas execuções de laboratório, inventário em thread de trabalho",
+    "boot_segundos": {
+      "sem_grupos": 3.256,
+      "dez_grupos": 4.156
+    },
+    "ativacao_e_hashes_segundos": {
+      "sem_grupos": 0.001,
+      "dez_grupos": 4.389
+    },
+    "working_set_mib_apos_imports": {
+      "sem_grupos": 61.2,
+      "dez_grupos": 96.3
+    },
+    "inventario_segundos": {
+      "sem_grupos": [
+        5.246,
+        3.617,
+        4.887
+      ],
+      "dez_grupos": [
+        7.698,
+        8.313,
+        6.786
+      ]
+    },
+    "dez_consultas_status_segundos": {
+      "sem_grupos": 0.851,
+      "dez_grupos": 1.7
+    },
+    "armazenamento_dos_dez_grupos_bytes": 157480957,
+    "handles_estaveis_nas_repeticoes_do_perfil_completo": 339,
+    "threads_python_estaveis_nas_repeticoes_do_perfil_completo": 3,
+    "segunda_rodada_do_perfil_completo": {
+      "ciclos_de_inventario": 12,
+      "entradas_por_ciclo": 296,
+      "duracao_min_s": 5.66,
+      "duracao_max_s": 8.85,
+      "handles_min": 334,
+      "handles_max": 339,
+      "threads_python": 3,
+      "working_set_durante_inventario_min_mib": 101.2,
+      "working_set_durante_inventario_max_mib": 105.7
+    }
+  },
+  "correcoes": [
+    "Restauração da auditoria e dos bytes dos textos legais. Barreira jurídica separada por versão e hash.",
+    "Resolução de wheels com catálogo e verificação antes da instalação offline e controles de ACL, ABI, integridade, importação e travas.",
+    "Cancelamento, diagnóstico, consentimento e remoção responsivos. Modal de avisos originais e atribuição SQLCipher.",
+    "Recuperação de chaves estrangeiras visíveis a contas MariaDB restritas e preservação dos recursos SQL no wheel.",
+    "Consulta independente de procedures e triggers e tratamento de identificadores textuais para preservar fontes e nomes nas versões legadas do Firebird.",
+    "Roteiro Windows Sandbox separado do host, inspeção de componentes estáveis e SBOMs separados por escopo.",
+    "Distinção entre launchers do pip e módulos importáveis, confirmada em CPython embeddable com as bibliotecas do payload.",
+    "Notas de versão exibidas em diálogo do Windows Installer, a partir do mesmo texto que o CAB instala."
+  ],
+  "auditorias": {
+    "fonte": {
+      "erros": 0,
+      "alertas": 0
+    },
+    "staging_windows": {
+      "arquivos": 41,
+      "erros": 0,
+      "alertas": 0
+    },
+    "payload_windows": {
+      "arquivos": 1815,
+      "compactados": 1,
+      "bytes": 111194006,
+      "erros": 0,
+      "alertas": 0
+    },
+    "msi": {
+      "ice": "APROVADO",
+      "cab": {
+        "arquivos_conferidos": 1816
+      },
+      "streams_binary": 12,
+      "streams_icon": 2,
+      "componentes_payload_estaveis": 1807,
+      "atalhos_globais_preservados": 3,
+      "upgrade_code": "preservado",
+      "product_code": "distinto da 1.2.1",
+      "observacao": "WiX WIX1101 para fontes sem idioma PE reconhecido; validação preservada.",
+      "variantes_cab_e_ice_verificados": 2
+    },
+    "textos_legais": {
+      "arquivos_conferidos": 188,
+      "originais_repostos": 20
+    },
+    "sbom": {
+      "padrao": "CycloneDX 1.6",
+      "validados": 5,
+      "sha256": {
+        "runtime_windows": "5fadf1d9c07240cca1d4361bce73b7f92c25b8136494fcce22b38039c24b16e8",
+        "desenvolvimento": "854969066076300cd99207693356929b9046758573c4d8afaa48f2a704fdd0cb",
+        "build": "ef4e6cedb435a7bdabd9e8ea4b21e3727cb82043f70767729edece7cac5caeee",
+        "opcionais": "8035028c77def5d15a1e6f7333fd3cf98868a0fd1da813f48a23b5a651472581",
+        "instalados_em_laboratorio": "5c4dd72030c0bd6a35751ced98bfe8dcba872e18b1f5525cda8de3d290d0599c"
+      }
+    },
+    "redistribuicao": {
+      "situacao": "BLOQUEADA",
+      "codigo_saida_da_barreira": 2
+    },
+    "fontes_correspondentes_certifi": {
+      "pacote": "certifi",
+      "versao": "2026.11.20",
+      "origem": "https://files.pythonhosted.org/packages/51/33/4cd27639502f010084bcef7a2036391dd637439901341ce1a530f36f6e51/certifi-2026.11.20.tar.gz",
+      "sdist_sha256": "af1cb240a8133f105aa52684a3a3258339d7f2fd0bd4e2812698ff5cf5588c4e",
+      "bundle_sha256": "bb92c6ac31c92f4f553bffd6bf093db02c858c23e111b0b4df9bafa3fdbe00d1",
+      "bundle_identico_ao_payload": true,
+      "licenca_identica_ao_acervo": true
+    },
+    "criptografia_runtime": {
+      "sqlcipher": "4.20.0 community",
+      "provider_sqlcipher": "OpenSSL 3.6.0",
+      "openssl_cpython": "3.5.9",
+      "openssl_cryptography": "4.0.3",
+      "prova": "Imports do site-packages empacotado, CPython embeddable e banco SQLCipher em memória."
+    }
+  },
+  "artefatos": {
+    "executavel_windows_x64": {
+      "arquivo": "database_reverse_engineering.exe",
+      "sha256": "6f718dc417cdf9d391468fd08fa7694bbaab4bf7fd597645e13a74564fb99941",
+      "escopo": "binário local",
+      "bytes": 80896
+    },
+    "payload_windows_x64": {
+      "sha256_manifesto_de_arquivos": "372fca5cddf5dfdbd52b256eba38132feb62e224aa9875c984a1cb8cb2ef4631",
+      "formato_do_manifesto": "UTF-8 LF, ordenado pelo caminho relativo; cada linha usa SHA-256, dois espaços e caminho com barras POSIX"
+    },
+    "msi_final_windows_x64": {
+      "arquivo": "database_reverse_engineering-1.3.0-win-x64.msi",
+      "sha256": "b4f9b467e749b27b5167876f77ba0cd0c31837aeffc2b380ad500860293ff7a3",
+      "escopo": "binário local",
+      "bytes": 36598576
+    },
+    "msi_candidato_antes_das_notas_incorporadas": {
+      "sha256": "44c9312941b2a350e5ba0d42e7af1ded6ba6383f67dd9c668119d9aad4a81f79",
+      "escopo": "candidato anterior local"
+    },
+    "msi_primeira_rodada": {
+      "sha256": "d672e4012bc7fcfe093adbc2c36317f8e804ce1bb1ddf0944d2f9334a10493a8",
+      "escopo": "candidato anterior local"
+    },
+    "msi_com_licenca_sintetica": {
+      "sha256": "42e237e15ac6c44a759ecbc25066c46c21471869a610bb6fcd1fb2568dcf1303",
+      "escopo": "ensaio privado",
+      "arquivo": "database_reverse_engineering-1.3.0-win-x64.msi",
+      "bytes": 36598632
+    },
+    "wheel": {
+      "arquivo": "dbre-1.3.0-py3-none-any.whl",
+      "sha256": "2ea3d2f28efef5f8683228d6900889bbcd83d8450207390a4ca1ba29d6dd4f8e",
+      "escopo": "wheel local",
+      "bytes": 312534
+    },
+    "msi_candidato_escopos": {
+      "arquivo": "database_reverse_engineering-1.3.0-win-x64.msi",
+      "sha256": "0b96f805b3af19f005a54b645d52f71c3682a31076a43f018a792071a7425cf3",
+      "escopo": "candidato anterior com provas completas de instalação nos dois escopos"
+    },
+    "msi_diagnostico_launchers": {
+      "arquivo": "database_reverse_engineering-1.3.0-win-x64.msi",
+      "sha256": "1efca01f1802e041ae9377e56f365bb8d69e11595f7440f85fb0b4661f32e00a",
+      "escopo": "candidato recompilado Firebird usado para diagnosticar a colisão dos launchers",
+      "bytes": 36594472
+    },
+    "msi_sintetico_preliminar": {
+      "sha256": "ceb4d0fb4ff0dc3f9a4fe8986eb299c7855faf068a010e4f992db5b66e705e13",
+      "escopo": "ensaio privado"
+    }
+  },
+  "pendencias": {
+    "tecnicas": [
+      "O encerramento solicitado do Sandbox interrompeu a repetição do upgrade individual e da licença silenciosa no MSI final. O isolamento com duas instalações individuais ficou sem execução.",
+      "Conexões reais com servidor IBM Db2 e versões legadas de Oracle e SQL Server indicadas na matriz.",
+      "Matriz completa de permissões, falhas de rede e armazenamento, GUI DPI/formatos e resistência sob carga prolongada.",
+      "Recolhimento automático do diretório de trabalho deixado por interrupção abrupta do processo principal.",
+      "Build gráfico e validação complementar Linux; validação macOS."
+    ],
+    "juridicas": [
+      "Titularidade e licença dos ativos e do código original, com Apache-2.0 apenas em proposta.",
+      "Direitos e obrigações aplicáveis aos CRTs Visual C++.",
+      "Fechamento de avisos e fontes correspondentes de Certifi, Flutter, dependências nativas e das ações WiX; incidência da OSMF."
+    ]
+  },
+  "classificacao_final": {
+    "tecnica": "HOMOLOGAÇÃO PARCIAL",
+    "integracao_main": "BLOQUEADA POR REQUISITOS TÉCNICOS PENDENTES",
+    "distribuicao_binaria": "BLOQUEADA",
+    "licenca_do_codigo_original": "PENDENTE DE AUTORIZAÇÃO",
+    "publicacao": "Nenhuma release ou binário publicado"
+  },
+  "commit_do_roteiro_sandbox": "38c36c8",
+  "tentativas_com_falha": [
+    "Auditor de publicação com código duplicado e erro de sintaxe. Corrigido antes de executar as auditorias.",
+    "Consulta MariaDB perdia FKs visíveis a usuário restrito. Reensaiada com sucesso depois da correção.",
+    "BLOBs de rotinas e nomes em UNICODE_FSS nas versões legadas do Firebird. Sete versões aprovadas após corrigir os catálogos.",
+    "O instalador concorrente produziu 1618 após o timeout anterior. Ambos os escopos foram depois aprovados na rodada serializada.",
+    "A instalação offline de Paramiko colidiu com a pasta bin no candidato. Após a correção, Psycopg2, Paramiko, Oracle Python e IBM Db2 carregaram no CPython embeddable com o conjunto runtime do Windows.",
+    "Primeira suíte Linux com Git ausente. A repetição usou Git assinado da AlmaLinux e passou.",
+    "O assistente do candidato anterior invocava o seletor de associação .txt no Windows limpo. O instalador regenerado apresenta um diálogo de notas próprio.",
+    "O Oracle exigiu uma interface privada no namespace do contêiner. O laboratório recuperado executou Thin e Thick por loopback e sem rota externa, após as falhas do nftables, do alias de loopback como única interface e da ausência do tablespace USERS no Free Lite."
+  ],
+  "sandbox_visual_msi_final": {
+    "escopo": "individual no Windows Sandbox",
+    "instalacao_exit_code": 0,
+    "remocao_exit_code": 0,
+    "cancelamento_licenca_sintetica_exit_code": 1602,
+    "atalho_criado_e_removido": true,
+    "notas_exibidas_no_assistente": true,
+    "abertura_do_dbre_apos_instalacao": true,
+    "confirmacao_visual_de_desinstalacao": true,
+    "barra_e_status_atualizados_durante_desinstalacao": true,
+    "texto_da_licenca_antes_do_aceite": true,
+    "avancar_licenca_controlado_pelo_aceite": true
+  },
+  "sandbox_msi_candidato_anterior": {
+    "machine": {
+      "administrador": true,
+      "resultado": "APROVADO",
+      "etapas": {
+        "sem_python_ou_pip_no_path": true,
+        "instalacao": true,
+        "boot_cofre_real": true,
+        "dados_apos_desinstalacao": true,
+        "atualizacao_sem_paralelo": true,
+        "atalhos_atualizados": true,
+        "dados_apos_atualizacao": true
+      }
+    },
+    "user": {
+      "administrador": false,
+      "resultado": "APROVADO",
+      "etapas": {
+        "sem_python_ou_pip_no_path": true,
+        "instalacao": true,
+        "boot_cofre_real": true,
+        "dados_apos_desinstalacao": true,
+        "atualizacao_sem_paralelo": true,
+        "atalhos_atualizados": true,
+        "dados_apos_atualizacao": true,
+        "licenca_silenciosa": true
+      }
+    }
+  },
+  "commit_do_roteiro_isolamento_com_crt": "9c7ce0b",
+  "sandbox_msi_definitivo": {
+    "machine": {
+      "administrador": true,
+      "resultado": "APROVADO",
+      "etapas": {
+        "sem_python_ou_pip_no_path": true,
+        "instalacao": true,
+        "boot_cofre_real": true,
+        "perfis_isolados": true,
+        "dados_apos_desinstalacao": true,
+        "atualizacao_sem_paralelo": true,
+        "perfis_preservados_no_upgrade": true,
+        "atalhos_atualizados": true,
+        "dados_apos_atualizacao": true
+      }
+    },
+    "user": {
+      "administrador": false,
+      "resultado": "INTERROMPIDO A PEDIDO",
+      "instalacao_exit_code": 0,
+      "remocao_exit_code": 0,
+      "instalacao_base_1_2_1_exit_code": 0
+    },
+    "perfis": {
+      "escopo_global": "APROVADO",
+      "carregamento_na_mesma_sessao_nas_duas_contas": true,
+      "acesso_cruzado_negado": true,
+      "credenciais_e_chaves_isoladas": true,
+      "drivers_conta_a_antes": ["postgres", "ssh"],
+      "drivers_conta_a_depois_da_remocao": ["ssh"],
+      "drivers_conta_b_preservados": ["oracle", "db2"],
+      "duas_instalacoes_individuais": "NÃO EXECUTADO APÓS ENCERRAMENTO SOLICITADO"
+    }
+  }
+}

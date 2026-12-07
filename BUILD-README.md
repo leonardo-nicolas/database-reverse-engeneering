@@ -1,5 +1,9 @@
 # Builds do Assistente de Engenharia Reversa
 
+Na 1.3.0, o staging inclui o núcleo, o manual Markdown, as consultas SQL e os avisos verificados. Use `--mode source` na árvore de trabalho, `--mode stage` na entrada preparada e `--mode payload` na saída efetiva do Flet. O modo `-ParaDistribuicao` do MSI consulta separadamente a decisão de redistribuição para o SHA-256 do artefato.
+
+Os artefatos 1.3.0 deste trabalho são para laboratório. Consulte o [relatório MSI](docs/RELATORIO_HOMOLOGACAO_MSI.md), o [inventário](docs/INVENTARIO_COMPONENTES_NATIVOS.md) e a [decisão de redistribuição](docs/inventarios/redistribuicao-1.3.0.json).
+
 O **Database Reverse Engineering Assistant (DBRE)** usa Flet, CPython 3.14 estável de 64 bits e uma cadeia nativa de Flutter por sistema. Os scripts preparam uma entrada descartável, preservam a `.venv` de desenvolvimento e auditam o payload antes de anunciar sucesso.
 
 ## Windows x64

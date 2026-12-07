@@ -1,5 +1,7 @@
 # Assistente de Engenharia Reversa
 
+O DBRE 1.3.0 está em [homologação](docs/RELATORIO_HOMOLOGACAO_DBRE_1_3_0.md). O núcleo inclui Flet, SQLite, SQLCipher, o cofre e as exportações. Para outros SGBDs ou SSH/proxy, use **Configurações → Drivers Python**. A [documentação de drivers](docs/DRIVERS_SOB_DEMANDA.md) descreve instalação, reparo, remoção e requisitos de cada plataforma.
+
 **Database Reverse Engineering Assistant (DBRE)** é um aplicativo desktop independente para inventariar e documentar bancos de dados. Catalogar tabelas, colunas, views, índices, relacionamentos e rotinas ajuda a entender regras de negócio e a preparar metadados para análise humana ou por IA. A interface usa Flet e consulta as origens em leitura.
 
 O pacote Python é `dbre`. Repositório: https://github.com/leonardo-nicolas/database-reverse-engeneering.
