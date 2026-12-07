@@ -166,7 +166,7 @@ class BackupPanel:
                         validation.value = ('Autorizado para este backup.' if approved.value else
                                             'Cópia elegível para revisão e confirmação.')
                     authorize.disabled = False
-                authorize.text = ('Revogar autorização' if approved.value else 'Autorizar backup deste prompt')
+                authorize.content = ('Revogar autorização' if approved.value else 'Autorizar backup deste prompt')
 
             def toggle_authorization(event, title=title, body=body, approved=approved,
                                      position=stage.position, check_copy=check_copy):
