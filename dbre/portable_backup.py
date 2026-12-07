@@ -47,6 +47,8 @@ class ExportReview:
     odbc_drivers: tuple[str, ...]
     prompts: tuple[PromptReview, ...]
     omitted: int
+    missing_preferences: tuple[str, ...] = ()
+    invalid_preferences: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -170,7 +172,9 @@ def _export_review(snapshot: dict, cancel) -> ExportReview:
             rejection = 'TEXTO'
             omitted += 1
         prompts.append(PromptReview(index, candidate, title, body, rejection))
-    return ExportReview(preferences, odbc, tuple(prompts), omitted)
+    missing = tuple(name for name in PREFERENCES if name not in prefs)
+    invalid = tuple(name for name in PREFERENCES if name in prefs and not valid_preference(name, prefs[name]))
+    return ExportReview(preferences, odbc, tuple(prompts), omitted, missing, invalid)
 
 
 def _plan(data: BackupData, snapshot: dict) -> RestorePlan:
