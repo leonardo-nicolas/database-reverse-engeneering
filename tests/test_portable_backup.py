@@ -103,6 +103,7 @@ class FormatTests(unittest.TestCase):
             '/* Consumidor: Importador.Modelo.cs.\n'
             '   [O] Uma linha por produto: use DISTINCT/GROUP BY. */\n'
             "SELECT DISTINCT '' CodigoFornecedor, '' CPF, '' CNPJ,\n"
+            "    '' IDProduto, /* [O] (ou DescricaoProduto) */\n"
             '    1 QuantidadeNaEmbalagem /* fator da embalagem */\n'
             'FROM MODELO\n'
             'WHERE IDFilial = {{IDFILIAL}};\n'
