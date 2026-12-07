@@ -2,7 +2,7 @@
 
 ## 1.3.0 · em homologação
 
-- Backup de prompts: identificação das etapas salvas, autorização individual de SQL modelo e padrões ambíguos, revogação ao editar, revisão no destino e preservação dos bloqueios de credenciais.
+- Backup de prompts: alertas de conteúdo sem veto por heurística, confirmação individual por código local de seis dígitos, revogação ao editar, restauração com revisão e limite de até 1 milhão de caracteres por corpo (4 MiB por arquivo). Históricos e credenciais do cofre continuam excluídos.
 
 - Formalização da licença Apache-2.0 do código original, com NOTICE, metadados do pacote e consulta local na guia Sobre.
 - Suporte a caminhos longos no executável Windows e nas operações de drivers; instalação do conjunto SQL Server validada pelo mantenedor.
