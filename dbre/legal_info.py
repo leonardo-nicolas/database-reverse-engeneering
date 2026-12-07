@@ -1,6 +1,7 @@
 """Offline legal inventory: actual installed distributions and original notices."""
 from __future__ import annotations
 
+from contextlib import closing
 from dataclasses import dataclass
 from importlib import metadata
 from pathlib import Path
@@ -8,11 +9,16 @@ import gzip
 import hashlib
 import json
 import re
+import ssl
 import sys
+from zipfile import BadZipFile, ZipFile
 
 from packaging.utils import canonicalize_name
 from .app_info import APP_DIR, ASSETS_DIR
-from .optional_drivers import MANAGER, DRIVERS, SYSTEM_CLIENTS, legal_name, linked, LEGAL_LIMIT
+from .optional_drivers import (
+    MANAGER, SYSTEM_CLIENTS, LEGAL_LIMIT, PIP_SHA256, PIP_VERSION, WINDOWS_PYTHON,
+    digest, legal_name, linked,
+)
 
 REPOSITORY = 'https://github.com/leonardo-nicolas/database-reverse-engeneering'
 APACHE_URL = 'https://www.apache.org/licenses/LICENSE-2.0'
@@ -23,16 +29,17 @@ class Component:
     version: str
     origin: str
     license: str
-    documents: list[tuple[str, str]]
+    documents: list[tuple[str, str | bytes]]
     url: str = ''
+    status: str = 'Presente'
 
 def _read(path):
     try:
         if not path.is_file() or linked(path) or path.stat().st_size > LEGAL_LIMIT:
             return None
         data = path.read_bytes()
-        if path.suffix.lower() == '.pdf':
-            return 'Documento PDF original: ' + path.name + '. Consulte o arquivo no pacote ou no fornecedor.'
+        if path.suffix.lower() in ('.pdf', '.html', '.htm', '.rtf'):
+            return data
         if data.startswith((b'\xff\xfe', b'\xfe\xff')):
             return data.decode('utf-16', errors='replace')
         return data.decode('utf-8-sig', errors='replace')
@@ -121,7 +128,8 @@ def _flutter_notices(corpus):
 def _flutter_components(text, origin):
     if not text:
         return [Component('Flutter / Dart / plugins', 'Não identificado', origin, 'Consultar fornecedor', [],
-                          'https://docs.flutter.dev/resources/faq#which-software-licenses-apply-to-flutter-and-its-dependencies')]
+                          'https://docs.flutter.dev/resources/faq#which-software-licenses-apply-to-flutter-and-its-dependencies',
+                          'Sem evidência local')]
     # Flutter stores packages sharing a license as a header, then a blank
     # line and the entire license; preserve each record as supplied.
     result = {}
@@ -137,8 +145,39 @@ def _flutter_components(text, origin):
             name = name.strip() or 'Flutter / Dart'
             docs = result.setdefault(name, [])
             _add_unique(docs, 'NOTICES / ' + str(len(docs) + 1), part)
-    return [Component(name, 'Consultar runtime', origin, 'Avisos originais Flutter', docs)
+    status = 'Referência histórica' if origin.startswith('Referência') else 'Presente'
+    return [Component(name, 'Consultar runtime', origin, 'Avisos originais Flutter', docs, status=status)
             for name, docs in sorted(result.items(), key=lambda item: item[0].lower())]
+
+
+def _helper_inventory():
+    helper = MANAGER.root / 'installer-helper'
+    if linked(helper) or not helper.is_dir():
+        return []
+    results = []
+    candidates = [('pip-' + PIP_VERSION + '-py3-none-any.whl', 'pip auxiliar', PIP_VERSION,
+                   'MIT e avisos das dependências', 'https://pypi.org/project/pip/', PIP_SHA256)]
+    candidates.extend(('python-3.14.10-embed-' + arch + '.zip', 'CPython auxiliar', '3.14.10',
+                       'PSF e avisos', 'https://www.python.org/downloads/release/python-31410/', sha)
+                      for arch, sha in WINDOWS_PYTHON.values())
+    for filename, name, version, license_label, url, sha in candidates:
+        path = helper / filename
+        try:
+            if linked(path) or not path.is_file() or path.stat().st_size > 32 * 1024**2 or digest(path) != sha:
+                continue
+            docs = []
+            with ZipFile(path) as archive:
+                size = 0
+                for member in archive.infolist():
+                    if not member.is_dir() and legal_name(member.filename):
+                        size += member.file_size
+                        if size > LEGAL_LIMIT:
+                            break
+                        docs.append((member.filename, archive.read(member)))
+            results.append(Component(name, version, 'Cache do auxiliar no perfil atual', license_label, docs, url))
+        except (OSError, BadZipFile):
+            continue
+    return results
 
 def inventory(native_root=None):
     warning = ''
@@ -195,7 +234,8 @@ def inventory(native_root=None):
             _add_unique(docs, 'METADATA / License', meta['License'])
         # Only links to the official registry, no arbitrary URLs from metadata.
         components.append(Component(name, dist.version, origin, declared.splitlines()[0][:160], docs,
-                                    'https://pypi.org/project/' + normalized + '/'))
+                                    'https://pypi.org/project/' + normalized + '/',
+                                    'Presente' if docs else 'Aviso ausente'))
     # Native legal evidence is labelled, not confused with a current binary
     # inventory. Removed drivers' native notices are shown only when installed.
     native = {}
@@ -213,12 +253,18 @@ def inventory(native_root=None):
         docs = native.setdefault((name, label), [])
         _add_unique(docs, row['arquivo'], row['text'])
     for (name, label), docs in native.items():
-        components.append(Component(name, label, 'Referência da auditoria; conferir versão efetiva', 'Texto original', docs))
+        components.append(Component(name, label, 'Acervo da auditoria 1.2.1', 'Texto original', docs,
+                                    status='Referência histórica'))
     sqlcipher = _read(ASSETS_DIR / 'SQLCipher-LICENSE.txt')
     if sqlcipher:
-        components.append(Component('SQLCipher Community (Zetetic LLC)', 'Ver runtime', 'Núcleo criptográfico',
+        from sqlcipher3 import dbapi2
+        with closing(dbapi2.connect(':memory:')) as cipher:
+            version = cipher.execute('PRAGMA cipher_version').fetchone()[0]
+        components.append(Component('SQLCipher Community (Zetetic LLC)', version.split()[0], 'Núcleo criptográfico',
             'Licença Community com atribuição', [('Licença e disclaimer originais', sqlcipher)],
             'https://www.zetetic.net/sqlcipher/community/'))
+    components.append(Component('OpenSSL (CPython)', ssl.OPENSSL_VERSION.split()[1], 'Runtime CPython',
+                                'Termos do OpenSSL', [], 'https://openssl-library.org/source/license/'))
     for label in ('LICENSE.txt', 'LICENSE'):
         python_license = _read(Path(sys.base_prefix) / label)
         if python_license:
@@ -242,17 +288,10 @@ def inventory(native_root=None):
                 components.append(Component('Oracle Instant Client' if kind == 'oracle' else 'Firebird fbclient',
                     version.name, 'Cliente nativo obtido neste perfil', 'Termos do fornecedor', docs,
                     SYSTEM_CLIENTS['Oracle Instant Client' if kind == 'oracle' else 'Firebird fbclient']))
-    helper = MANAGER.root / 'installer-helper'
-    if helper.is_dir() and not linked(helper):
-        for title, folder, version, license_text in (
-                ('CPython auxiliar', helper, '3.14.10', 'PSF e avisos'),
-                ('pip auxiliar', helper / 'pip-bootstrap', '26.3', 'MIT e avisos das dependências')):
-            docs = _docs(folder)
-            components.append(Component(title, version, 'Auxiliar obtido no perfil atual', license_text,
-                                        docs, 'https://www.python.org/' if title.startswith('CPython') else 'https://pypi.org/project/pip/'))
+    components.extend(_helper_inventory())
     for label, url in SYSTEM_CLIENTS.items():
         components.append(Component(label, 'Externo / verificar instalação', 'Pré-requisito opcional do fornecedor',
-                                    'Termos oficiais; não inferidos', [], url))
+                                    'Termos oficiais', [], url, 'Externo'))
     return sorted(components, key=lambda x: (x.name.casefold(), x.version)), warning
 
 def project_license():

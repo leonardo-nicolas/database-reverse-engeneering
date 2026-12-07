@@ -30,6 +30,8 @@ O gerenciador não modifica os arquivos do programa nem o cofre. No Windows, os 
 
 A primeira carga dos módulos Python não exige reiniciar. Troca de versões ou de clientes nativos já carregados pode exigir reinício; não é seguro descarregar DLLs de um processo em uso. A guia Atualizações mantém o gerenciamento existente de Oracle Instant Client e Firebird. Em Linux/macOS, pode ser necessário um Python executável com pip e a mesma ABI do aplicativo.
 
+Para reparar um driver gerenciado, use **Remover** na grade. Feche todas as instâncias se a interface indicar reinício pendente e então use **Obter driver oficial**. A remoção de uma dependência compartilhada exige remover primeiro os componentes que a utilizam.
+
 ## Conexões e segurança
 
 O cofre SQLCipher guarda configurações e históricos por usuário. Não compartilhe arquivos do cofre, chaves ou credenciais. Configure SSH/proxy quando necessário, sem desabilitar verificações de identidade e TLS indiscriminadamente.
@@ -40,6 +42,14 @@ O cofre SQLCipher guarda configurações e históricos por usuário. Não compar
 
 Exporte os inventários de estrutura em formatos disponíveis na aplicação. Revise dados e rotinas antes de compartilhá-los com terceiros ou ferramentas de IA. Utilize somente ambientes e dados autorizados.
 
+Em um banco SQLite descartável, este comando lista as tabelas e visualizações do arquivo atual.
+
+```sql
+SELECT name, type FROM sqlite_schema WHERE type IN ('table', 'view');
+```
+
 ## Licenças e Sobre
 
 Na guia **Licenças de terceiros**, filtre os componentes por nome, versão, origem ou licença. O botão Textos abre outro diálogo com os documentos originais disponíveis. Uma entrada sem textos locais requer consulta ao fornecedor. A guia **Sobre** mostra a versão, autoria e repositório GitHub.
+
+O [repositório do DBRE](https://github.com/leonardo-nicolas/database-reverse-engeneering) reúne a documentação técnica e os resultados de homologação.

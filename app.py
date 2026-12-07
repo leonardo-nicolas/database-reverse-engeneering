@@ -56,6 +56,12 @@ OPTIONS={
     'sqlite':'SQLite / SQLCipher',
 }
 
+ENGINE_DRIVERS = {
+    'sqlserver': 'mssql', 'firebird25': 'fdb', 'firebird3': 'firebird',
+    'mysql': 'mysql', 'mariadb': 'mysql', 'postgresql': 'postgres',
+    'oracle': 'oracle', 'db2': 'db2',
+}
+
 PREVIEW_COLUMNS={
     'banco':['Banco','CharsetBanco','CollationBanco','VersaoSGBD','ComentarioBanco'],
     'tabelas':['Schema','ComentarioSchema','Tabela','ComentarioTabela','CharsetBanco','CollationBanco','CharsetTabela','CollationTabela','OrdemColuna','Coluna','TipoColuna','TamanhoMaximo','PermiteNulo','ChavePrimaria','ValorPadrao','ColunaComputada','CharsetColuna','CollationColuna','ComentarioColuna'],
@@ -482,6 +488,7 @@ def main(page: ft.Page, startup: MainStartupData | None = None):
         is_oracle=kind=='oracle'
         is_sqlserver=kind=='sqlserver'
         is_discoverable=kind in DISCOVERABLE
+        engine_driver.visible = kind in ENGINE_DRIVERS
         if not initializing:
             if is_fb:
                 library_suggestions('firebird')
@@ -600,7 +607,7 @@ def main(page: ft.Page, startup: MainStartupData | None = None):
             conn_status.value='Falha ao listar bancos.'
             error(public_error(exc))
             if isinstance(exc, MissingDriver):
-                open_driver_dialog(page)
+                open_driver_dialog(page, exc.key)
         finally:
             current['busy']=False
             page.update()
@@ -703,12 +710,14 @@ def main(page: ft.Page, startup: MainStartupData | None = None):
             error(message)
             conn_status.value='Falha na conexão final: '+message
             if isinstance(exc, MissingDriver):
-                open_driver_dialog(page)
+                open_driver_dialog(page, exc.key)
         finally:
             current['busy']=False
             page.update()
 
     file_btn=ft.Button('Procurar arquivo...',icon=ft.Icons.FOLDER_OPEN,on_click=browse_db)
+    engine_driver = ft.TextButton('Driver Python', icon=ft.Icons.EXTENSION_OUTLINED,
+                                 on_click=lambda _: open_driver_dialog(page, ENGINE_DRIVERS.get(engine.value)))
     fbclient_btn=ft.Button('Selecionar fbclient...',icon=ft.Icons.FOLDER_OPEN,on_click=browse_fbclient)
     oracle_client_btn=ft.Button('Selecionar diretório...',icon=ft.Icons.FOLDER_OPEN,on_click=browse_oracle_client)
     oracle_dll_btn=ft.Button('Selecionar arquivo OCI...',icon=ft.Icons.FOLDER_OPEN,on_click=browse_oracle_dll)
@@ -944,7 +953,7 @@ def main(page: ft.Page, startup: MainStartupData | None = None):
             except Exception as exc:
                 proxy_test_status.value='❌ Proxy: '+public_error(exc)
                 if isinstance(exc, MissingDriver):
-                    open_driver_dialog(page)
+                    open_driver_dialog(page, exc.key)
             page.update()
 
         hop_syncers=[]
@@ -1102,7 +1111,7 @@ def main(page: ft.Page, startup: MainStartupData | None = None):
                     except Exception as exc:
                         status.value=f'❌ Salto {upto}: {public_error(exc)}'
                         if isinstance(exc, MissingDriver):
-                            open_driver_dialog(page)
+                            open_driver_dialog(page, exc.key)
                     page.update()
 
                 def remove_hop(_,i=index):
@@ -1206,7 +1215,7 @@ def main(page: ft.Page, startup: MainStartupData | None = None):
         ft.Text('1 · Configurar conexão',size=23,weight=ft.FontWeight.BOLD),
         ft.Text('Para SQL Server, MySQL/MariaDB e PostgreSQL: identifique o servidor, busque os bancos e selecione o destino.'),
         ft.Row([engine,ft.Column([ft.Text('Servidor / IP',size=12),host],spacing=3),
-                ft.Column([ft.Text('Porta',size=12),port],spacing=3)],wrap=True),
+                ft.Column([ft.Text('Porta',size=12),port],spacing=3),engine_driver],wrap=True),
         history_search,history,remember,vault_status,recover_vault_button,
         ft.Row([ft.Column([ft.Text('Usuário',size=12),username],spacing=3),password,windows_auth],wrap=True),
         ft.Row([tls,trust_cert],wrap=True),
@@ -2180,6 +2189,8 @@ def main(page: ft.Page, startup: MainStartupData | None = None):
             content=ft.Container(width=max(300,min(1180,(getattr(page,'width',None) or 1450)-110)),
                 height=max(240,min(740,(getattr(page,'height',None) or 920)-160)),content=tabs),
             actions=[ft.TextButton('Cancelar',on_click=close_settings),ft.Button('Salvar',on_click=save)]))
+        if hasattr(page, 'run_task'):
+            page.run_task(driver_panel.load)
 
     # Somente duas etapas de navegação. Exportação e Prompt são MODAIS da tela Explorar.
     export_dialog=ft.AlertDialog(

@@ -36,7 +36,7 @@ class Histories(Offline):
         editor = last_dialog(page)
         tabs = next(node for node in walk(editor) if isinstance(node, ft.Tabs))
         bar, pages = tabs.content.controls
-        check([tab.label for tab in bar.tabs] == ['Geral', 'Prompt IA', 'Conexões salvas', 'Atualizações', 'Backup'],
+        check([tab.label for tab in bar.tabs] == ['Geral', 'Prompt IA', 'Conexões salvas', 'Atualizações', 'Drivers Python', 'Backup'],
               'Guias de Configurações ausentes ou fora da ordem.')
         _replay_context.get().session.apply_patch(tabs._i, {'selected_index': 2})
         check(tabs.selected_index == 2, 'Seleção de guia Flet não refletida.')

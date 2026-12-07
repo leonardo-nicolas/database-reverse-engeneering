@@ -5,24 +5,31 @@ import asyncio
 import flet as ft
 
 from .app_info import APP_TITLE, APP_TITLE_EN, ASSETS_DIR, app_version
-from .driver_ui import _size, open_documents
+from .driver_ui import _size, open_documents, open_https
 from .legal_info import REPOSITORY, APACHE_URL, inventory, project_license
 
 async def open_help(page, native_root=None):
     width, height = _size(page, 1150, 720)
     async def open_repo(_):
-        await ft.UrlLauncher().launch_url(REPOSITORY)
+        await open_https(REPOSITORY)
     async def open_license(_):
-        await ft.UrlLauncher().launch_url(APACHE_URL)
+        await open_https(APACHE_URL)
 
-    help_text = (ASSETS_DIR / 'AJUDA.md').read_text(encoding='utf-8')
+    async def open_help_link(event):
+        await open_https(event.data)
+
+    try:
+        help_text = (ASSETS_DIR / 'AJUDA.md').read_text(encoding='utf-8')
+    except OSError:
+        help_text = 'O manual local está indisponível nesta instalação. Consulte o repositório na guia Sobre.'
     help_page = ft.Column([ft.Markdown(value=help_text, selectable=True,
-        extension_set=ft.MarkdownExtensionSet.GITHUB_FLAVORED, auto_follow_links=False)],
+        extension_set=ft.MarkdownExtensionSet.GITHUB_FLAVORED, auto_follow_links=False,
+        on_tap_link=open_help_link)],
         scroll=ft.ScrollMode.AUTO, expand=True)
     status = ft.Text('Lendo avisos legais locais...', size=12)
     search = ft.TextField(label='Filtrar componentes, versão, origem ou licença', expand=True)
     rows = ft.DataTable(columns=[ft.DataColumn(ft.Text(x)) for x in
-        ('Componente', 'Versão', 'Origem', 'Licença', 'Ações')],
+        ('Componente', 'Versão', 'Origem', 'Licença', 'Situação', 'Ações')],
         rows=[], column_spacing=12, data_row_min_height=56, data_row_max_height=125)
     # Paginate so even hundreds of Flutter notices do not flood the UI tree.
     current = []
@@ -36,7 +43,7 @@ async def open_help(page, native_root=None):
         if reset:
             index = 0
         term = (search.value or '').casefold()
-        filtered = [c for c in current if term in (' '.join((c.name, c.version, c.origin, c.license))).casefold()]
+        filtered = [c for c in current if term in ' '.join((c.name, c.version, c.origin, c.license, c.status)).casefold()]
         pages = max(1, (len(filtered) + per_page - 1) // per_page)
         index = min(index, pages - 1)
         result = []
@@ -45,12 +52,13 @@ async def open_help(page, native_root=None):
                 open_documents(page, comp.name, comp.documents, comp.version + ' | ' + comp.origin + ' | ' + comp.license)
             async def site(_, url=comp.url):
                 if url:
-                    await ft.UrlLauncher().launch_url(url)
+                    await open_https(url)
             result.append(ft.DataRow(cells=[
                 ft.DataCell(ft.Text(comp.name, width=185, weight=ft.FontWeight.BOLD)),
                 ft.DataCell(ft.Text(comp.version, width=105, size=12)),
-                ft.DataCell(ft.Text(comp.origin, width=155, size=12)),
-                ft.DataCell(ft.Text(comp.license, width=170, size=12)),
+                ft.DataCell(ft.Text(comp.origin, width=135, size=12)),
+                ft.DataCell(ft.Text(comp.license, width=145, size=12)),
+                ft.DataCell(ft.Text(comp.status, width=105, size=12)),
                 ft.DataCell(ft.Row([
                     ft.TextButton('Textos (' + str(len(comp.documents)) + ')', on_click=show),
                     ft.IconButton(icon=ft.Icons.OPEN_IN_NEW, tooltip='Fonte oficial', disabled=not comp.url, on_click=site),
@@ -83,8 +91,8 @@ async def open_help(page, native_root=None):
         ft.Text('Licenças, copyrights, disclaimers e avisos de terceiros', weight=ft.FontWeight.BOLD),
         ft.Text('O inventário separa bibliotecas presentes, drivers obtidos por usuário, clientes externos e referências da auditoria. A presença de texto não constitui autorização de redistribuição.', size=12),
         ft.Row([search, ft.IconButton(icon=ft.Icons.REFRESH, tooltip='Atualizar inventário', on_click=refresh)]),
-        status, ft.Row([rows], scroll=ft.ScrollMode.AUTO),
-        ft.Row([prev, counter, nxt]),
+        status, ft.Row([prev, counter, nxt]),
+        ft.Row([rows], scroll=ft.ScrollMode.AUTO),
     ], scroll=ft.ScrollMode.AUTO, expand=True)
     license_label, license_text = project_license()
     about = ft.Column([
@@ -99,7 +107,7 @@ async def open_help(page, native_root=None):
         ft.Text('O código original e as dependências possuem licenças distintas. O perfil de distribuição com drivers opcionais está em homologação.'),
         ft.Row([
             ft.Button('Repositório GitHub', icon=ft.Icons.OPEN_IN_NEW, on_click=open_repo),
-            ft.TextButton('Apache-2.0', on_click=open_license),
+            ft.TextButton('Texto da proposta Apache-2.0', on_click=open_license, visible=license_label.startswith('Apache-2.0 proposta')),
             ft.TextButton('Informações da licença principal', on_click=lambda _: open_documents(page, 'Licença do DBRE', [(license_label, license_text)])),
         ], wrap=True),
         ft.Divider(),
