@@ -288,6 +288,9 @@ def _publish(path: Path, content: bytes, cancel) -> None:
             temp.write(content)
             temp.flush()
             os.fsync(temp.fileno())
+        # Confirm bytes on disk before exposing the final name.
+        if _read(staged) != content:
+            raise BackupError('INTEGRIDADE')
         _cancel_if_requested(cancel)
         if os.name == 'nt':
             os.rename(staged, path)  # No Windows, falha se o destino já existe.
