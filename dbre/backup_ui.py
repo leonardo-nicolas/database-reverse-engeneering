@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import secrets
 from pathlib import Path
 from threading import Event
 
@@ -129,6 +130,7 @@ class BackupPanel:
             approved = ft.Checkbox(label='Revisei esta cópia e confirmo que é pública', value=False)
             validation = ft.Text(size=12, color=ft.Colors.ON_SURFACE_VARIANT)
             authorize = ft.Button('Autorizar backup deste prompt', icon=ft.Icons.CHECK_CIRCLE)
+            challenge = ft.Column(visible=False, spacing=8)
 
             def check_copy(title=title, body=body, approved=approved, validation=validation,
                            authorize=authorize, position=stage.position):
@@ -158,8 +160,8 @@ class BackupPanel:
                         approved.visible = False
                         approved.disabled = True
                         validation.value = ('Autorizado para este backup.' if authorized else
-                            'Padrões ambíguos detectados. Confirme que este texto é público e não contém dados reais ou segredos. '
-                            'O arquivo de backup é legível sem senha.')
+                            'Alerta: há padrões potencialmente sensíveis (inclusive SQL legítimo). '
+                            'Revise o conteúdo. O backup é texto legível, sem senha; não inclua segredos ou dados de clientes.')
                     else:
                         approved.visible = True
                         approved.disabled = False
@@ -169,24 +171,85 @@ class BackupPanel:
                 authorize.content = ('Revogar autorização' if approved.value else 'Autorizar backup deste prompt')
 
             def toggle_authorization(event, title=title, body=body, approved=approved,
-                                     position=stage.position, check_copy=check_copy):
+                                     position=stage.position, check_copy=check_copy, challenge=challenge):
                 if approved.value:
                     review_authorizations.pop(position, None)
                     approved.value = False
-                else:
+                    challenge.visible = False
+                    challenge.controls = []
+                    check_copy()
+                    summarize(event)
+                    self.page.update()
+                    return
+                try:
+                    prompt = validate_prompt(title.value, body.value, allow_review=True)
                     try:
-                        prompt = validate_prompt(title.value, body.value, allow_review=True)
+                        validate_prompt(prompt.title, prompt.body)
                     except BackupError as exc:
-                        self._message(str(exc))
-                        return
+                        if exc.code != 'REVISAO':
+                            raise
+                        needs_challenge = True
+                    else:
+                        needs_challenge = False
+                except BackupError as exc:
+                    self._message(str(exc))
+                    return
+
+                def accept_review():
                     review_authorizations[position] = prompt
                     approved.value = True
-                check_copy()
-                summarize(event)
+                    challenge.visible = False
+                    challenge.controls = []
+                    check_copy()
+                    summarize(event)
+                    self.page.update()
 
-            def edit(event, approved=approved, position=stage.position, check_copy=check_copy):
+                if not needs_challenge:
+                    accept_review()
+                    return
+
+                # Local friction against accidental disclosure, not authentication.
+                code = str(secrets.randbelow(900_000) + 100_000)
+                answer = ft.TextField(label='Código de confirmação', max_length=6)
+                feedback = ft.Text(size=12)
+
+                def cancel_challenge(_):
+                    challenge.visible = False
+                    challenge.controls = []
+                    self.page.update()
+
+                def confirm_challenge(_):
+                    if not challenge.visible:
+                        return
+                    if answer.value != code:
+                        feedback.value = 'Código incorreto. Confira os seis dígitos.'
+                        self.page.update()
+                        return
+                    if (title.value, body.value) != (prompt.title, prompt.body):
+                        cancel_challenge(None)
+                        self._message('O prompt mudou. Revise e autorize novamente.')
+                        return
+                    accept_review()
+
+                challenge.controls = [
+                    ft.Text('ATENÇÃO: esta cópia pode conter informações sensíveis. '
+                            'Você decide se pode exportá-la. O código abaixo evita confirmação acidental, '
+                            'não protege nem criptografa o arquivo.', size=13),
+                    ft.Text(f'Digite o código {code} para autorizar somente este prompt.',
+                            weight=ft.FontWeight.W_600, selectable=True),
+                    answer, feedback,
+                    ft.Row([ft.TextButton('Cancelar autorização', on_click=cancel_challenge),
+                            ft.Button('Confirmar autorização', on_click=confirm_challenge)], wrap=True),
+                ]
+                challenge.visible = True
+                self.page.update()
+
+            def edit(event, approved=approved, position=stage.position, check_copy=check_copy,
+                     challenge=challenge):
                 review_authorizations.pop(position, None)
                 approved.value = False
+                challenge.visible = False
+                challenge.controls = []
                 check_copy()
                 summarize(event)
 
@@ -212,7 +275,7 @@ class BackupPanel:
                     original = ft.Column(visible=False)
 
                     def reveal(_, stage=stage, original=original, title=title, body=body,
-                               approved=approved, check_copy=check_copy, position=stage.position):
+                               approved=approved, check_copy=check_copy, position=stage.position, challenge=challenge):
                         if original.visible:
                             original.visible = False
                             original.controls = []
@@ -227,6 +290,8 @@ class BackupPanel:
                                 body.value = stage.local_body or ''
                                 review_authorizations.pop(position, None)
                                 approved.value = False
+                                challenge.visible = False
+                                challenge.controls = []
                                 check_copy()
                                 summarize(event)
                             original.controls = [
@@ -241,7 +306,7 @@ class BackupPanel:
                     extra = [ft.TextButton('Exibir/ocultar original local', on_click=reveal), original]
             prompt_tiles.append(ft.ExpansionTile(
                 title=ft.Text(heading),
-                controls=[ft.Text(explanation, size=12), *extra, title, body, validation, approved, authorize],
+                controls=[ft.Text(explanation, size=12), *extra, title, body, validation, approved, authorize, challenge],
                 maintain_state=True,
             ))
             prompts.append((stage.position, title, body, approved))
@@ -291,6 +356,7 @@ class BackupPanel:
         self.review.controls = [
             ft.Divider(),
             ft.Text('Seleção para exportação', weight=ft.FontWeight.W_600),
+            ft.Text('Atenção: o arquivo de backup é texto legível, sem criptografia.', size=13),
             ft.Text(f'{len(preferences)} preferências e {len(drivers)} sugestões ODBC elegíveis. '
                     f'{review.omitted} valores omitidos ou sinalizados na projeção local.', size=13),
             *preferences, *drivers,
