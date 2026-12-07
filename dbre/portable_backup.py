@@ -50,6 +50,13 @@ class ExportReview:
 
 
 @dataclass(frozen=True)
+class ExportResult:
+    preferences: int
+    odbc_drivers: int
+    prompts: int
+
+
+@dataclass(frozen=True)
 class RestoreItem:
     section: str
     source: int
@@ -157,7 +164,8 @@ def _export_review(snapshot: dict, cancel) -> ExportReview:
                 candidate = validate_prompt(title, body)
             except BackupError as exc:
                 rejection = exc.code
-                omitted += 1
+                if exc.code != 'REVISAO':
+                    omitted += 1
         else:
             rejection = 'TEXTO'
             omitted += 1
@@ -346,15 +354,23 @@ class PortableBackup:
             review = _export_review(self.vault.backup_settings_snapshot(), cancel)
             _cancel_if_requested(cancel)
             counts.update(preferencias=len(review.preferences), drivers=len(review.odbc_drivers),
-                          prompts=sum(item.candidate is not None for item in review.prompts), omitidos=review.omitted)
+                          prompts=len(review.prompts),
+                          sinalizados=sum(item.rejection == 'REVISAO' for item in review.prompts),
+                          omitidos=review.omitted)
             return review
 
-    def export(self, directory: Path, filename: str, data: BackupData, cancel=None, *, approved_reviews=()) -> None:
+    def export(self, directory: Path, filename: str, data: BackupData, cancel=None, *, approved_reviews=()) -> ExportResult:
         with self._operation('publicar_backup') as counts:
             _cancel_if_requested(cancel)
             content, clean = encode_backup(data, approved_reviews=approved_reviews)
+            # Verify the actual serialized representation before atomic publication.
+            decoded = decode_backup(content)
+            if decoded != clean:
+                raise BackupError('INTEGRIDADE')
             _publish(Path(directory) / _filename(filename), content, cancel)
-            counts.update(preferencias=len(clean.preferences), drivers=len(clean.odbc_drivers), prompts=len(clean.prompts))
+            result = ExportResult(len(decoded.preferences), len(decoded.odbc_drivers), len(decoded.prompts))
+            counts.update(preferencias=result.preferences, drivers=result.odbc_drivers, prompts=result.prompts)
+            return result
 
     def analyze(self, path: Path, cancel=None) -> RestorePlan:
         with self._operation('analisar_backup') as counts:
