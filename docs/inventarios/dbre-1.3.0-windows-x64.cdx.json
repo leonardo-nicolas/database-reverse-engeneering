@@ -1,0 +1,4288 @@
+{
+  "$schema": "https://cyclonedx.org/schema/bom-1.6.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "application",
+      "name": "DBRE",
+      "version": "1.3.0",
+      "bom-ref": "dbre:1.3.0:runtime",
+      "properties": [
+        {
+          "name": "dbre:inventory:scope",
+          "value": "runtime"
+        },
+        {
+          "name": "dbre:source:commit",
+          "value": "1aff414a50b1596850f40abb8b3921a41fa10dbfd1224fcc756870469dc5c6a1"
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "name": "anyio",
+      "version": "4.16.0",
+      "bom-ref": "pkg:pypi/anyio@4.16.0",
+      "purl": "pkg:pypi/anyio@4.16.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/anyio/4.16.0/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "beautifulsoup4",
+      "version": "4.15.0",
+      "bom-ref": "pkg:pypi/beautifulsoup4@4.15.0",
+      "purl": "pkg:pypi/beautifulsoup4@4.15.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/beautifulsoup4/4.15.0/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:metadata",
+          "value": "MIT License"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "certifi",
+      "version": "2026.11.20",
+      "bom-ref": "pkg:pypi/certifi@2026.11.20",
+      "purl": "pkg:pypi/certifi@2026.11.20",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/certifi/2026.11.20/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:metadata",
+          "value": "MPL-2.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "cffi",
+      "version": "2.1.1",
+      "bom-ref": "pkg:pypi/cffi@2.1.1",
+      "purl": "pkg:pypi/cffi@2.1.1",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/cffi/2.1.1/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT-0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "charset-normalizer",
+      "version": "3.5.3",
+      "bom-ref": "pkg:pypi/charset-normalizer@3.5.3",
+      "purl": "pkg:pypi/charset-normalizer@3.5.3",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/charset-normalizer/3.5.3/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:metadata",
+          "value": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "cryptography",
+      "version": "50.0.2",
+      "bom-ref": "pkg:pypi/cryptography@50.0.2",
+      "purl": "pkg:pypi/cryptography@50.0.2",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/cryptography/50.0.2/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "Apache-2.0 OR BSD-3-Clause"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "defusedxml",
+      "version": "0.7.1",
+      "bom-ref": "pkg:pypi/defusedxml@0.7.1",
+      "purl": "pkg:pypi/defusedxml@0.7.1",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/defusedxml/0.7.1/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:metadata",
+          "value": "PSFL"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "flet",
+      "version": "1.1.4",
+      "bom-ref": "pkg:pypi/flet@1.1.4",
+      "purl": "pkg:pypi/flet@1.1.4",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/flet/1.1.4/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "h11",
+      "version": "0.16.0",
+      "bom-ref": "pkg:pypi/h11@0.16.0",
+      "purl": "pkg:pypi/h11@0.16.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/h11/0.16.0/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:metadata",
+          "value": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "httpcore",
+      "version": "1.0.9",
+      "bom-ref": "pkg:pypi/httpcore@1.0.9",
+      "purl": "pkg:pypi/httpcore@1.0.9",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/httpcore/1.0.9/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "httpx",
+      "version": "0.29.0",
+      "bom-ref": "pkg:pypi/httpx@0.29.0",
+      "purl": "pkg:pypi/httpx@0.29.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/httpx/0.29.0/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "idna",
+      "version": "3.21",
+      "bom-ref": "pkg:pypi/idna@3.21",
+      "purl": "pkg:pypi/idna@3.21",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/idna/3.21/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "jaraco.classes",
+      "version": "3.4.0",
+      "bom-ref": "pkg:pypi/jaraco-classes@3.4.0",
+      "purl": "pkg:pypi/jaraco-classes@3.4.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/jaraco-classes/3.4.0/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "jaraco.context",
+      "version": "6.1.2",
+      "bom-ref": "pkg:pypi/jaraco-context@6.1.2",
+      "purl": "pkg:pypi/jaraco-context@6.1.2",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/jaraco-context/6.1.2/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "jaraco.functools",
+      "version": "4.6.0",
+      "bom-ref": "pkg:pypi/jaraco-functools@4.6.0",
+      "purl": "pkg:pypi/jaraco-functools@4.6.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/jaraco-functools/4.6.0/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "keyring",
+      "version": "25.7.0",
+      "bom-ref": "pkg:pypi/keyring@25.7.0",
+      "purl": "pkg:pypi/keyring@25.7.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/keyring/25.7.0/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "more-itertools",
+      "version": "11.2.1",
+      "bom-ref": "pkg:pypi/more-itertools@11.2.1",
+      "purl": "pkg:pypi/more-itertools@11.2.1",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/more-itertools/11.2.1/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "msgpack",
+      "version": "1.2.4",
+      "bom-ref": "pkg:pypi/msgpack@1.2.4",
+      "purl": "pkg:pypi/msgpack@1.2.4",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/msgpack/1.2.4/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "oauthlib",
+      "version": "4.0.1",
+      "bom-ref": "pkg:pypi/oauthlib@4.0.1",
+      "purl": "pkg:pypi/oauthlib@4.0.1",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/oauthlib/4.0.1/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:metadata",
+          "value": "BSD-3-Clause"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "odfpy",
+      "version": "1.4.1",
+      "bom-ref": "pkg:pypi/odfpy@1.4.1",
+      "purl": "pkg:pypi/odfpy@1.4.1",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/odfpy/1.4.1/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "packaging",
+      "version": "26.4",
+      "bom-ref": "pkg:pypi/packaging@26.4",
+      "purl": "pkg:pypi/packaging@26.4",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/packaging/26.4/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "Apache-2.0 OR BSD-2-Clause"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pefile",
+      "version": "2024.8.26",
+      "bom-ref": "pkg:pypi/pefile@2024.8.26",
+      "purl": "pkg:pypi/pefile@2024.8.26",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/pefile/2024.8.26/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:metadata",
+          "value": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "platformdirs",
+      "version": "4.14.9",
+      "bom-ref": "pkg:pypi/platformdirs@4.14.9",
+      "purl": "pkg:pypi/platformdirs@4.14.9",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/platformdirs/4.14.9/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pycparser",
+      "version": "3.12",
+      "bom-ref": "pkg:pypi/pycparser@3.12",
+      "purl": "pkg:pypi/pycparser@3.12",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/pycparser/3.12/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pywin32-ctypes",
+      "version": "0.2.3",
+      "bom-ref": "pkg:pypi/pywin32-ctypes@0.2.3",
+      "purl": "pkg:pypi/pywin32-ctypes@0.2.3",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/pywin32-ctypes/0.2.3/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:metadata",
+          "value": "BSD-3-Clause"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "repath",
+      "version": "0.9.0",
+      "bom-ref": "pkg:pypi/repath@0.9.0",
+      "purl": "pkg:pypi/repath@0.9.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/repath/0.9.0/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:metadata",
+          "value": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "requests",
+      "version": "2.34.2",
+      "bom-ref": "pkg:pypi/requests@2.34.2",
+      "purl": "pkg:pypi/requests@2.34.2",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/requests/2.34.2/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:metadata",
+          "value": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "six",
+      "version": "1.17.0",
+      "bom-ref": "pkg:pypi/six@1.17.0",
+      "purl": "pkg:pypi/six@1.17.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/six/1.17.0/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:metadata",
+          "value": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "soupsieve",
+      "version": "4.1.4",
+      "bom-ref": "pkg:pypi/soupsieve@4.1.4",
+      "purl": "pkg:pypi/soupsieve@4.1.4",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/soupsieve/4.1.4/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "sqlcipher3",
+      "version": "0.6.5",
+      "bom-ref": "pkg:pypi/sqlcipher3@0.6.5",
+      "purl": "pkg:pypi/sqlcipher3@0.6.5",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/sqlcipher3/0.6.5/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "typing_extensions",
+      "version": "4.16.0",
+      "bom-ref": "pkg:pypi/typing-extensions@4.16.0",
+      "purl": "pkg:pypi/typing-extensions@4.16.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/typing-extensions/4.16.0/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "PSF-2.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "urllib3",
+      "version": "2.8.0",
+      "bom-ref": "pkg:pypi/urllib3@2.8.0",
+      "purl": "pkg:pypi/urllib3@2.8.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/urllib3/2.8.0/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "xlsxwriter",
+      "version": "3.3.5",
+      "bom-ref": "pkg:pypi/xlsxwriter@3.3.5",
+      "purl": "pkg:pypi/xlsxwriter@3.3.5",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/xlsxwriter/3.3.5/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "BSD-2-Clause"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:battery_plus_plugin.dll",
+      "name": "battery_plus_plugin.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e2064a853713b2d5f4c2bf4ac127861b3375c37471233ddc2554f789722d0231"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:pe:machine",
+          "value": "0x8664"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "flutter_windows.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "KERNEL32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "USER32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "MSVCP140.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "VCRUNTIME140.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "VCRUNTIME140_1.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-string-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-heap-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-runtime-l1-1-0.dll"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:connectivity_plus_plugin.dll",
+      "name": "connectivity_plus_plugin.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3e2f8eb9e508444e2aff6bf2a86161955a03efbe36e2c50c3ea93311be0fd4b8"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:pe:machine",
+          "value": "0x8664"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "IPHLPAPI.DLL"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "flutter_windows.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "USER32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "ole32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "MSVCP140.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "VCRUNTIME140.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "VCRUNTIME140_1.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-string-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-heap-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-runtime-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "KERNEL32.dll"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:dart_bridge.dll",
+      "name": "dart_bridge.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b1c95717f99da62687e7ebe369b763cdda0f1a349b0cb6b7ddd872d92fda6c82"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:pe:machine",
+          "value": "0x8664"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "python3.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "KERNEL32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "VCRUNTIME140.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-stdio-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-heap-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-environment-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-string-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-convert-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-runtime-l1-1-0.dll"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:dartjni.dll",
+      "name": "dartjni.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ca3764c3f086602d3f82b81ad7d5eb063e0655485a3a93ac106c81f40fc7feeb"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:pe:machine",
+          "value": "0x8664"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "jvm.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "KERNEL32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "ole32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "VCRUNTIME140.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-stdio-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-heap-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-string-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-runtime-l1-1-0.dll"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:data/app.so",
+      "name": "data/app.so",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b352444a115b55ccfdbd0200c9f4ab87b7bd61f23cc0daeffd16d3b8aa41759d"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:data/flutter_assets/AssetManifest.bin",
+      "name": "data/flutter_assets/AssetManifest.bin",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e798ccbb66179b2b82270dd3bb87370f81a9425fa0243181073b549d90f78923"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:data/flutter_assets/fonts/MaterialIcons-Regular.otf",
+      "name": "data/flutter_assets/fonts/MaterialIcons-Regular.otf",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c610b946c7a74cc49c3ffb056d42629903a472fb6e66f28b3a776116f97acb1f"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:data/flutter_assets/NOTICES.Z",
+      "name": "data/flutter_assets/NOTICES.Z",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "496a9fdd9703833ef4963a3aefa8df8f392aa0a31e60341e62960711e27a226a"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:data/flutter_assets/packages/cupertino_icons/assets/CupertinoIcons.ttf",
+      "name": "data/flutter_assets/packages/cupertino_icons/assets/CupertinoIcons.ttf",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "5a1d0f1f17aac91e8f67123295019f73699acf231a5773a7eb3feb49e65e4e57"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:data/flutter_assets/packages/flutter_math_fork/lib/katex_fonts/fonts/KaTeX_AMS-Regular.ttf",
+      "name": "data/flutter_assets/packages/flutter_math_fork/lib/katex_fonts/fonts/KaTeX_AMS-Regular.ttf",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "85f9f2224f9d30491039423bd936340739c6a4fdcf6f313bfdd9a23731785c6c"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:data/flutter_assets/packages/flutter_math_fork/lib/katex_fonts/fonts/KaTeX_Caligraphic-Bold.ttf",
+      "name": "data/flutter_assets/packages/flutter_math_fork/lib/katex_fonts/fonts/KaTeX_Caligraphic-Bold.ttf",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ed6f3b5e041d169286db66d08b4887959d12affa1b39428be03cff3df0b00e0c"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:data/flutter_assets/packages/flutter_math_fork/lib/katex_fonts/fonts/KaTeX_Caligraphic-Regular.ttf",
+      "name": "data/flutter_assets/packages/flutter_math_fork/lib/katex_fonts/fonts/KaTeX_Caligraphic-Regular.ttf",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0ea93868466abdda9d8a7ade5429c333d72604cb8027f45a89109fad56f37db2"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:data/flutter_assets/packages/flutter_math_fork/lib/katex_fonts/fonts/KaTeX_Fraktur-Bold.ttf",
+      "name": "data/flutter_assets/packages/flutter_math_fork/lib/katex_fonts/fonts/KaTeX_Fraktur-Bold.ttf",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1c74228270fff6b69c11207af193ba4a9df3205679d2b5a59ea4c6afa47d5330"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:data/flutter_assets/packages/flutter_math_fork/lib/katex_fonts/fonts/KaTeX_Fraktur-Regular.ttf",
+      "name": "data/flutter_assets/packages/flutter_math_fork/lib/katex_fonts/fonts/KaTeX_Fraktur-Regular.ttf",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7fb43e3bc460c918cc1bc285ba333d918aa94ffd785c61746f04217d2a07c561"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:data/flutter_assets/packages/flutter_math_fork/lib/katex_fonts/fonts/KaTeX_Main-Bold.ttf",
+      "name": "data/flutter_assets/packages/flutter_math_fork/lib/katex_fonts/fonts/KaTeX_Main-Bold.ttf",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "afba779276abb90d01d7dd4fb5690842738900749074106ab2d95efde4f35863"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:data/flutter_assets/packages/flutter_math_fork/lib/katex_fonts/fonts/KaTeX_Main-BoldItalic.ttf",
+      "name": "data/flutter_assets/packages/flutter_math_fork/lib/katex_fonts/fonts/KaTeX_Main-BoldItalic.ttf",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8f7ded0679aabf079c651e003d7bd02b749d62b06feb67cb7a089584bc8b74d9"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:data/flutter_assets/packages/flutter_math_fork/lib/katex_fonts/fonts/KaTeX_Main-Italic.ttf",
+      "name": "data/flutter_assets/packages/flutter_math_fork/lib/katex_fonts/fonts/KaTeX_Main-Italic.ttf",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "5d1f693d3abbfe380ec17587d0127a14389d5d9ad63265575efd692b97c7b046"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:data/flutter_assets/packages/flutter_math_fork/lib/katex_fonts/fonts/KaTeX_Main-Regular.ttf",
+      "name": "data/flutter_assets/packages/flutter_math_fork/lib/katex_fonts/fonts/KaTeX_Main-Regular.ttf",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "334f933a72d058b6c48afffacbdbc26d876a5836caab3ad9a3053e65ab00cd90"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:data/flutter_assets/packages/flutter_math_fork/lib/katex_fonts/fonts/KaTeX_Math-BoldItalic.ttf",
+      "name": "data/flutter_assets/packages/flutter_math_fork/lib/katex_fonts/fonts/KaTeX_Math-BoldItalic.ttf",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "30a340e7be0633c46ab02e8c785b70a0c2af9535b20731eef46edab2cb8e9ab9"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:data/flutter_assets/packages/flutter_math_fork/lib/katex_fonts/fonts/KaTeX_Math-Italic.ttf",
+      "name": "data/flutter_assets/packages/flutter_math_fork/lib/katex_fonts/fonts/KaTeX_Math-Italic.ttf",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d8864703a46f8f8480ce559f0b45e427ea45dc896c83b69650b8d6996b192261"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:data/flutter_assets/packages/flutter_math_fork/lib/katex_fonts/fonts/KaTeX_SansSerif-Bold.ttf",
+      "name": "data/flutter_assets/packages/flutter_math_fork/lib/katex_fonts/fonts/KaTeX_SansSerif-Bold.ttf",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2e16724cc46345311b9bba1df70305cbdd5a7d7c02fadb8012388e3b86a805a1"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:data/flutter_assets/packages/flutter_math_fork/lib/katex_fonts/fonts/KaTeX_SansSerif-Italic.ttf",
+      "name": "data/flutter_assets/packages/flutter_math_fork/lib/katex_fonts/fonts/KaTeX_SansSerif-Italic.ttf",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "181f761261a61c2aca909519f10a1650e5d5c457bf8ab272d9218bb4f68fcb3b"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:data/flutter_assets/packages/flutter_math_fork/lib/katex_fonts/fonts/KaTeX_SansSerif-Regular.ttf",
+      "name": "data/flutter_assets/packages/flutter_math_fork/lib/katex_fonts/fonts/KaTeX_SansSerif-Regular.ttf",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b43cecc782fea7c1f765e3cd434c724230f3d427d8c8fd8c32112d82920f519d"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:data/flutter_assets/packages/flutter_math_fork/lib/katex_fonts/fonts/KaTeX_Script-Regular.ttf",
+      "name": "data/flutter_assets/packages/flutter_math_fork/lib/katex_fonts/fonts/KaTeX_Script-Regular.ttf",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "076ecacccedc95379909bcb77ae8321b3c84e246ac585d7ad48b0d2dd4ce7ea7"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:data/flutter_assets/packages/flutter_math_fork/lib/katex_fonts/fonts/KaTeX_Size1-Regular.ttf",
+      "name": "data/flutter_assets/packages/flutter_math_fork/lib/katex_fonts/fonts/KaTeX_Size1-Regular.ttf",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "55d56f5a9989b75015060e0780a67d077a3e384dc53eeac750f45b1fc3bf80d0"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:data/flutter_assets/packages/flutter_math_fork/lib/katex_fonts/fonts/KaTeX_Size2-Regular.ttf",
+      "name": "data/flutter_assets/packages/flutter_math_fork/lib/katex_fonts/fonts/KaTeX_Size2-Regular.ttf",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7a9f51ca341ba9367d7dd6897a80c7fa371694b0fa97ffd4444256cf8b000c68"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:data/flutter_assets/packages/flutter_math_fork/lib/katex_fonts/fonts/KaTeX_Size3-Regular.ttf",
+      "name": "data/flutter_assets/packages/flutter_math_fork/lib/katex_fonts/fonts/KaTeX_Size3-Regular.ttf",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "82af052b616478aa46a690a1f6337f23b529ee6fd7f6a58fa8939fee31c772e4"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:data/flutter_assets/packages/flutter_math_fork/lib/katex_fonts/fonts/KaTeX_Size4-Regular.ttf",
+      "name": "data/flutter_assets/packages/flutter_math_fork/lib/katex_fonts/fonts/KaTeX_Size4-Regular.ttf",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "bb58709dd6babc8831cbcd714db69a90ed60da20f4e37bf7b06e680ee007a180"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:data/flutter_assets/packages/flutter_math_fork/lib/katex_fonts/fonts/KaTeX_Typewriter-Regular.ttf",
+      "name": "data/flutter_assets/packages/flutter_math_fork/lib/katex_fonts/fonts/KaTeX_Typewriter-Regular.ttf",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ef8bbd91d323fef1ec40bc046fe1e90dfc6c332619c59d912a893eb9a9fcea1d"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:data/flutter_assets/packages/material_ui/shaders/ink_sparkle.frag",
+      "name": "data/flutter_assets/packages/material_ui/shaders/ink_sparkle.frag",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1fe8436a743884cb65078fe8c7b38e18f5365f2a2961270916f426fd13c604af"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:data/flutter_assets/shaders/ink_sparkle.frag",
+      "name": "data/flutter_assets/shaders/ink_sparkle.frag",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1fe8436a743884cb65078fe8c7b38e18f5365f2a2961270916f426fd13c604af"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:data/flutter_assets/shaders/stretch_effect.frag",
+      "name": "data/flutter_assets/shaders/stretch_effect.frag",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "bc7599dbbbaab310efe41520574138d21fb18a88c8fe4495ed79315309336f6f"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:database_reverse_engineering.exe",
+      "name": "database_reverse_engineering.exe",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f6465ede8d9f18149cfea83ec999c5558530aa92d6a33096f170535ae9918f89"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:pe:machine",
+          "value": "0x8664"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "dwmapi.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "battery_plus_plugin.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "connectivity_plus_plugin.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "pasteboard_plugin.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "screen_retriever_windows_plugin.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "serious_python_windows_plugin.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "share_plus_plugin.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "url_launcher_windows_plugin.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "window_manager_plugin.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "flutter_windows.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "KERNEL32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "USER32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "SHELL32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "ole32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "ADVAPI32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "MSVCP140.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "VCRUNTIME140_1.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "VCRUNTIME140.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-string-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-stdio-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-heap-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-runtime-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-math-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-locale-l1-1-0.dll"
+        }
+      ],
+      "version": "1.3.0.0"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:DLLs/_asyncio.pyd",
+      "name": "DLLs/_asyncio.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9794d3b144290d29c9a583dc760f6488258fcd33f262afd169f4c9deff09d29a"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:pe:machine",
+          "value": "0x8664"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "python314.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "VCRUNTIME140.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-runtime-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "KERNEL32.dll"
+        }
+      ],
+      "version": "3.14.10150.1013"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:DLLs/_bz2.pyd",
+      "name": "DLLs/_bz2.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "713be5da5c3abc907c0672f86269b4bedfc0c895b6aa46d6fb03ac47f536b3b1"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:pe:machine",
+          "value": "0x8664"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "python314.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "VCRUNTIME140.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-stdio-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-runtime-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-heap-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "KERNEL32.dll"
+        }
+      ],
+      "version": "3.14.10150.1013"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:DLLs/_ctypes.pyd",
+      "name": "DLLs/_ctypes.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "47da0f0973e7d2d2cffc795071a2862c868201b19982e3e43f3666adb26f8800"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:pe:machine",
+          "value": "0x8664"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "libffi-8.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "ole32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "OLEAUT32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "KERNEL32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "python314.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "VCRUNTIME140.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-stdio-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-runtime-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-string-l1-1-0.dll"
+        }
+      ],
+      "version": "3.14.10150.1013"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:DLLs/_decimal.pyd",
+      "name": "DLLs/_decimal.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "71b705d5a6bcfc395c28d5f1b15b015949611a190203527b948e0553177d843b"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:pe:machine",
+          "value": "0x8664"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "python314.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "VCRUNTIME140.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-convert-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-math-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-stdio-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-runtime-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-string-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-locale-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-heap-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "KERNEL32.dll"
+        }
+      ],
+      "version": "3.14.10150.1013"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:DLLs/_elementtree.pyd",
+      "name": "DLLs/_elementtree.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "725004b3d7991dc726cecf21a7ac1e98d536bc2a83b1d3d7e61d215d6e0e69cc"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:pe:machine",
+          "value": "0x8664"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "KERNEL32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "python314.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "VCRUNTIME140.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-string-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-runtime-l1-1-0.dll"
+        }
+      ],
+      "version": "3.14.10150.1013"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:DLLs/_hashlib.pyd",
+      "name": "DLLs/_hashlib.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0406afdf23843052d9558582a0216ee7236c3a61532909b9e7c8773eabac6dc2"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:pe:machine",
+          "value": "0x8664"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "libcrypto-3.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "python314.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "VCRUNTIME140.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-string-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-runtime-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "KERNEL32.dll"
+        }
+      ],
+      "version": "3.14.10150.1013"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:DLLs/_lzma.pyd",
+      "name": "DLLs/_lzma.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9202e47656ad7aef44cff3acb61751bae8aa6e0c46ca80569c32a03a8e3ca250"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:pe:machine",
+          "value": "0x8664"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "python314.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "VCRUNTIME140.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-heap-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-runtime-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "KERNEL32.dll"
+        }
+      ],
+      "version": "3.14.10150.1013"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:DLLs/_multiprocessing.pyd",
+      "name": "DLLs/_multiprocessing.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1cc54e4610d676c1c56fd497231d27b117528e2d7513558d82da46134de4d9a4"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:pe:machine",
+          "value": "0x8664"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "WS2_32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "KERNEL32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "python314.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "VCRUNTIME140.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-runtime-l1-1-0.dll"
+        }
+      ],
+      "version": "3.14.10150.1013"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:DLLs/_overlapped.pyd",
+      "name": "DLLs/_overlapped.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "67bd585829ba39fdb0b3942bc80b5bcfd62583fdb8a1f6662dee51fc33d79a51"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:pe:machine",
+          "value": "0x8664"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "WS2_32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "KERNEL32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "python314.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "VCRUNTIME140.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-string-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-runtime-l1-1-0.dll"
+        }
+      ],
+      "version": "3.14.10150.1013"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:DLLs/_queue.pyd",
+      "name": "DLLs/_queue.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b804c2fb0cb63d55c3194be65c2b754cc9a3c59a84a5d68270d755c17b06645a"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:pe:machine",
+          "value": "0x8664"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "python314.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "VCRUNTIME140.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-runtime-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "KERNEL32.dll"
+        }
+      ],
+      "version": "3.14.10150.1013"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:DLLs/_remote_debugging.pyd",
+      "name": "DLLs/_remote_debugging.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "6d2774f8f4678678d124ba90bfc260807c5c5a13cb7ef9d41e71447061c82583"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:pe:machine",
+          "value": "0x8664"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "KERNEL32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "python314.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "VCRUNTIME140.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-string-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-runtime-l1-1-0.dll"
+        }
+      ],
+      "version": "3.14.10150.1013"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:DLLs/_socket.pyd",
+      "name": "DLLs/_socket.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2ac8e72c8986034130c1a2e8b2c100d35ca5fceacd1bf1d84d6614689d86c082"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:pe:machine",
+          "value": "0x8664"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "WS2_32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "IPHLPAPI.DLL"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "RPCRT4.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "KERNEL32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "python314.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "VCRUNTIME140.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-runtime-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-stdio-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-string-l1-1-0.dll"
+        }
+      ],
+      "version": "3.14.10150.1013"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:DLLs/_sqlite3.pyd",
+      "name": "DLLs/_sqlite3.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "cee77efc044f9ecf7c4577ec13cb1886397dbdad4999c4ab3f7caeab76ec4a26"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:pe:machine",
+          "value": "0x8664"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "python314.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "sqlite3.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "VCRUNTIME140.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-runtime-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-string-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "KERNEL32.dll"
+        }
+      ],
+      "version": "3.14.10150.1013"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:DLLs/_ssl.pyd",
+      "name": "DLLs/_ssl.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "00fee476c2b3a691a09a0ef1ee23718e6f814ffd18f7f9da60259bea30efb0cb"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:pe:machine",
+          "value": "0x8664"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "WS2_32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "CRYPT32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "libcrypto-3.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "libssl-3.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "KERNEL32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "python314.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "VCRUNTIME140.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-stdio-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-runtime-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-string-l1-1-0.dll"
+        }
+      ],
+      "version": "3.14.10150.1013"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:DLLs/_uuid.pyd",
+      "name": "DLLs/_uuid.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ceb64bbdb90e2a5471b8f6f51146cd2cffa27a1a176c3efd8b40e5316ace39a4"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:pe:machine",
+          "value": "0x8664"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "RPCRT4.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "python314.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "VCRUNTIME140.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-runtime-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "KERNEL32.dll"
+        }
+      ],
+      "version": "3.14.10150.1013"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:DLLs/_wmi.pyd",
+      "name": "DLLs/_wmi.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e59e743590735a1aeb34dfd3a8c0a3cd186526cfd17bfd4602457de0b212768c"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:pe:machine",
+          "value": "0x8664"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "PROPSYS.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "OLEAUT32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "KERNEL32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "python314.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "VCRUNTIME140_1.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "VCRUNTIME140.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-string-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-heap-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-runtime-l1-1-0.dll"
+        }
+      ],
+      "version": "3.14.10150.1013"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:DLLs/_zoneinfo.pyd",
+      "name": "DLLs/_zoneinfo.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "013b6133a8de79d735a3d0e126df9a409ea255f456c71d8e2293b98a52aa444c"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:pe:machine",
+          "value": "0x8664"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "python314.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "VCRUNTIME140.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-runtime-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "KERNEL32.dll"
+        }
+      ],
+      "version": "3.14.10150.1013"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:DLLs/_zstd.pyd",
+      "name": "DLLs/_zstd.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "da4c1513ae9043d1825952a9c199250183d8352d69fbc2227874419c2ede2b61"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:pe:machine",
+          "value": "0x8664"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "KERNEL32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "python314.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "VCRUNTIME140.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-heap-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-runtime-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-time-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-stdio-l1-1-0.dll"
+        }
+      ],
+      "version": "3.14.10150.1013"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:DLLs/libcrypto-3.dll",
+      "name": "DLLs/libcrypto-3.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "75495fe0e079ab00d49be740d3c710a0b94e3f74f9648cb7cc9f768fc7f52319"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:pe:machine",
+          "value": "0x8664"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "WS2_32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "ADVAPI32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "CRYPT32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "USER32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "KERNEL32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "VCRUNTIME140.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-string-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-stdio-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-convert-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-time-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-utility-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-heap-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-runtime-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-filesystem-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-environment-l1-1-0.dll"
+        }
+      ],
+      "version": "3.5.9.0"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:DLLs/libffi-8.dll",
+      "name": "DLLs/libffi-8.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "eff52743773eb550fcc6ce3efc37c85724502233b6b002a35496d828bd7b280a"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:pe:machine",
+          "value": "0x8664"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "KERNEL32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "VCRUNTIME140.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-runtime-l1-1-0.dll"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:DLLs/libssl-3.dll",
+      "name": "DLLs/libssl-3.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8957182a9c385bfd9f3f790921de2ddc614cf91f99edbed4e9e5446a46504e32"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:pe:machine",
+          "value": "0x8664"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "libcrypto-3.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "WS2_32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "KERNEL32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "VCRUNTIME140.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-heap-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-environment-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-runtime-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-time-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-string-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-utility-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-filesystem-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-convert-l1-1-0.dll"
+        }
+      ],
+      "version": "3.5.9.0"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:DLLs/libtommath.dll",
+      "name": "DLLs/libtommath.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2d760fefb452665b6af8c8d9d29f3a8378f10fc0847cdd9938ea0cb5edf1d573"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:pe:machine",
+          "value": "0x8664"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-heap-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-private-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-runtime-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-stdio-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-string-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "ADVAPI32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "KERNEL32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-environment-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-time-l1-1-0.dll"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:DLLs/pyexpat.pyd",
+      "name": "DLLs/pyexpat.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c67dbe2a8d9d2327905eca0792d16e14cdd767723d90fe5653c5cd3e5ac616bf"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:pe:machine",
+          "value": "0x8664"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "KERNEL32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "python314.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "VCRUNTIME140.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-string-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-stdio-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-heap-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-convert-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-runtime-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-environment-l1-1-0.dll"
+        }
+      ],
+      "version": "3.14.10150.1013"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:DLLs/select.pyd",
+      "name": "DLLs/select.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8b613bde692e4f801318fb60b89ae94c52474ca283039e9f8509ff7e4d41b8dc"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:pe:machine",
+          "value": "0x8664"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "WS2_32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "python314.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "VCRUNTIME140.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-runtime-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "KERNEL32.dll"
+        }
+      ],
+      "version": "3.14.10150.1013"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:DLLs/sqlite3.dll",
+      "name": "DLLs/sqlite3.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "010b64199b6a2133a19923446a8f80c195f909f8156fbc73e277c48115b68076"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:pe:machine",
+          "value": "0x8664"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "KERNEL32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "VCRUNTIME140.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-math-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-runtime-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-time-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-heap-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-string-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-utility-l1-1-0.dll"
+        }
+      ],
+      "version": "3.50.4.0"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:DLLs/tcl90.dll",
+      "name": "DLLs/tcl90.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a1fb45f963b05cb083a97df1449c2023b484eb921d40a463da7501b0f60e0f70"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:pe:machine",
+          "value": "0x8664"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "KERNEL32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "ADVAPI32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "NETAPI32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "USER32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "USERENV.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "WS2_32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-stdio-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-utility-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-string-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-convert-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-math-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-runtime-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-environment-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-time-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-heap-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "zlib1.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "libtommath.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "VCRUNTIME140.dll"
+        }
+      ],
+      "version": "9.0.2.4"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:DLLs/tcl9tk90.dll",
+      "name": "DLLs/tcl9tk90.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "31f625c52e65d29d126e710ed8bab2ec964cb770e4fc59bc329dfff02cb6ddcf"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:pe:machine",
+          "value": "0x8664"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "KERNEL32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "ADVAPI32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "GDI32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "USER32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "WINSPOOL.DRV"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "SHELL32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "ole32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-math-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-stdio-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-string-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-convert-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-time-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-utility-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-heap-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-locale-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "COMDLG32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "COMCTL32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "IMM32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "VCRUNTIME140.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-runtime-l1-1-0.dll"
+        }
+      ],
+      "version": "9.0.2.4"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:DLLs/unicodedata.pyd",
+      "name": "DLLs/unicodedata.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f3a539aac65e9e4fbc751d4d00539ea409f85d463661e2e1ea1ec4d890d69861"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:pe:machine",
+          "value": "0x8664"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "python314.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "VCRUNTIME140.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-stdio-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-runtime-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-string-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "KERNEL32.dll"
+        }
+      ],
+      "version": "3.14.10150.1013"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:DLLs/winsound.pyd",
+      "name": "DLLs/winsound.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4b72bdfdc9780edd0122aedb5cf3c45a84ccb0cd3f79f97efdf082602e4b6ecb"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:pe:machine",
+          "value": "0x8664"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "WINMM.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "KERNEL32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "USER32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "python314.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "VCRUNTIME140.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-runtime-l1-1-0.dll"
+        }
+      ],
+      "version": "3.14.10150.1013"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:flutter_windows.dll",
+      "name": "flutter_windows.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "30494fb08f9f101a8fbe42568110aaa160efbd7341f3cfe877dc14214be3a233"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:pe:machine",
+          "value": "0x8664"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "ADVAPI32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "IPHLPAPI.DLL"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "ole32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "OLEAUT32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "PSAPI.DLL"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "SHLWAPI.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "RPCRT4.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "WINMM.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "WS2_32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "IMM32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "USER32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "OPENGL32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "bcrypt.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-core-path-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "ntdll.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "GDI32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "KERNEL32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "CRYPT32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "UIAutomationCore.DLL"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "OLEACC.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "PROPSYS.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "dxgi.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "d3d9.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-core-synch-l1-2-0.dll"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:msvcp140.dll",
+      "name": "msvcp140.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7c26614e1d733892c2deac7e245ce115504b1d80592dd0a01b08e3e5a55f89ca"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:pe:machine",
+          "value": "0x8664"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "VCRUNTIME140.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "VCRUNTIME140_1.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-heap-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-runtime-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-string-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-locale-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-stdio-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-filesystem-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-time-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-environment-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-math-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-convert-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-utility-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "KERNEL32.dll"
+        }
+      ],
+      "version": "14.51.36247.0"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:pasteboard_plugin.dll",
+      "name": "pasteboard_plugin.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d324c9f793a06a690bb10f9a9ec41990dc8f41bc8e02266cef8044d1bd0202d1"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:pe:machine",
+          "value": "0x8664"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "flutter_windows.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "KERNEL32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "USER32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "GDI32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "SHELL32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "MSVCP140.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "gdiplus.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "VCRUNTIME140.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "VCRUNTIME140_1.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-string-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-heap-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-runtime-l1-1-0.dll"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:python3.dll",
+      "name": "python3.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "bd5025c350e2f90a013c98767012f21b0bdb6423020184c52d4804d1eaec94a4"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:pe:machine",
+          "value": "0x8664"
+        }
+      ],
+      "version": "3.14.10150.1013"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:python314.dll",
+      "name": "python314.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8da0cdc1469c4195eeb570e3734acda3e01f9288e0c4973ef953fc5b5d51bec7"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:pe:machine",
+          "value": "0x8664"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "VERSION.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "WS2_32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-core-path-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "bcrypt.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "ADVAPI32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "KERNEL32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "VCRUNTIME140.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-stdio-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-environment-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-string-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-runtime-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-heap-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-locale-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-convert-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-math-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-time-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-process-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-conio-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-filesystem-l1-1-0.dll"
+        }
+      ],
+      "version": "3.14.10150.1013"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:screen_retriever_windows_plugin.dll",
+      "name": "screen_retriever_windows_plugin.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9e26d2d0d2f68017db2a9ff9d08fe6b1ad5b474120fb2cf24dfff047c08699a2"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:pe:machine",
+          "value": "0x8664"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "flutter_windows.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "USER32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "MSVCP140.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "VCRUNTIME140.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "VCRUNTIME140_1.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-math-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-heap-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-string-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-runtime-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "KERNEL32.dll"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:serious_python_windows_plugin.dll",
+      "name": "serious_python_windows_plugin.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ca141339a367ee618d88a07d31586f697e0dcbe99db751e07c0b6b592c90083d"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:pe:machine",
+          "value": "0x8664"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "flutter_windows.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "MSVCP140.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "VCRUNTIME140.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "VCRUNTIME140_1.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-string-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-heap-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-runtime-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "KERNEL32.dll"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:share_plus_plugin.dll",
+      "name": "share_plus_plugin.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d41972e3f8e1f60f09e127eeef5cf0f760dc115b328f6c86a1b224563af86ff7"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:pe:machine",
+          "value": "0x8664"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "flutter_windows.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "KERNEL32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "USER32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "ole32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "MSVCP140.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-core-winrt-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-core-winrt-string-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-core-winrt-error-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "VCRUNTIME140.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "VCRUNTIME140_1.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-string-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-runtime-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-heap-l1-1-0.dll"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:site-packages/_cffi_backend.cp314-win_amd64.pyd",
+      "name": "site-packages/_cffi_backend.cp314-win_amd64.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9e99b2184c60f21a88cafc374386ded3559e8694ed7cf111f2869e066d303334"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:pe:machine",
+          "value": "0x8664"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "python314.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "USER32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "KERNEL32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "VCRUNTIME140.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-heap-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-stdio-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-convert-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-string-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-runtime-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-math-l1-1-0.dll"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:site-packages/bin/cffi-gen-src.exe",
+      "name": "site-packages/bin/cffi-gen-src.exe",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "68d7ee9c93731484808d7956e2d552d495ae66750b150b09606501e76f605192"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:pe:machine",
+          "value": "0x8664"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "KERNEL32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "SHLWAPI.dll"
+        }
+      ],
+      "version": "1.1.0.14"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:site-packages/bin/flet.exe",
+      "name": "site-packages/bin/flet.exe",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "164a09f838539aa8ed7ce246fee4faabcd419efe856f1395c0687b086874781e"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:pe:machine",
+          "value": "0x8664"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "KERNEL32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "SHLWAPI.dll"
+        }
+      ],
+      "version": "1.1.0.14"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:site-packages/bin/httpx.exe",
+      "name": "site-packages/bin/httpx.exe",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "fb44fe35dcb5375203ee86dd837d555659b5e8e96a74501b7851b427c8a1cbcf"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:pe:machine",
+          "value": "0x8664"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "KERNEL32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "SHLWAPI.dll"
+        }
+      ],
+      "version": "1.1.0.14"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:site-packages/bin/idna.exe",
+      "name": "site-packages/bin/idna.exe",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "67cc3e8279d5e3fb9a12dd58f71c15c540c4f86743625bdcf1ed4695038829f4"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:pe:machine",
+          "value": "0x8664"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "KERNEL32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "SHLWAPI.dll"
+        }
+      ],
+      "version": "1.1.0.14"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:site-packages/bin/keyring.exe",
+      "name": "site-packages/bin/keyring.exe",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "13e9b4349f5708639010590a6a8d4dce14011cce6d5f4836a75df0c6803e2213"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:pe:machine",
+          "value": "0x8664"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "KERNEL32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "SHLWAPI.dll"
+        }
+      ],
+      "version": "1.1.0.14"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:site-packages/bin/normalizer.exe",
+      "name": "site-packages/bin/normalizer.exe",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "316084643c8ed054042558cc38aac99bd1adf6fef4c2aae331b711e1e7f4a25d"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:pe:machine",
+          "value": "0x8664"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "KERNEL32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "SHLWAPI.dll"
+        }
+      ],
+      "version": "1.1.0.14"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:site-packages/charset_normalizer/cd.cp314-win_amd64.pyd",
+      "name": "site-packages/charset_normalizer/cd.cp314-win_amd64.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8ce062b754e1353dec99501732dc1c8a035e1d2cd7b80d99018f5c642b71f959"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:pe:machine",
+          "value": "0x8664"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "python314.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "KERNEL32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "VCRUNTIME140.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-runtime-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-math-l1-1-0.dll"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:site-packages/charset_normalizer/md.cp314-win_amd64.pyd",
+      "name": "site-packages/charset_normalizer/md.cp314-win_amd64.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c900c85bf56d94e801f4596e790eef8274530443848ba943aa9df93a0702f8a8"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:pe:machine",
+          "value": "0x8664"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "python314.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "KERNEL32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "VCRUNTIME140.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-runtime-l1-1-0.dll"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:site-packages/cryptography/hazmat/bindings/_rust.pyd",
+      "name": "site-packages/cryptography/hazmat/bindings/_rust.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1d4332a447cab13dec8e3a533ad579e0e562b79e40822c931f33769758fc7156"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:pe:machine",
+          "value": "0x8664"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "python3.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-core-synch-l1-2-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "bcryptprimitives.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "USER32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "CRYPT32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "WS2_32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "ADVAPI32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "KERNEL32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "ntdll.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "VCRUNTIME140.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-string-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-runtime-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-utility-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-heap-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-time-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-stdio-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-convert-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-filesystem-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-environment-l1-1-0.dll"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:site-packages/msgpack/_cmsgpack.cp314-win_amd64.pyd",
+      "name": "site-packages/msgpack/_cmsgpack.cp314-win_amd64.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d68010e6f1ce8b38af81f6526788114a4d5fae40617f8a671a37e0d0e807817b"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:pe:machine",
+          "value": "0x8664"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "python314.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "KERNEL32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "VCRUNTIME140.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-runtime-l1-1-0.dll"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:site-packages/sqlcipher3/_sqlite3.cp314-win_amd64.pyd",
+      "name": "site-packages/sqlcipher3/_sqlite3.cp314-win_amd64.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "fb50f8676b76135e28ee823c97249ba4b3be3bc5fad29693869cd02dbe2e7402"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:pe:machine",
+          "value": "0x8664"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "python314.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "KERNEL32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "VCRUNTIME140.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-stdio-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-runtime-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-time-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-heap-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-string-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-utility-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-convert-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-environment-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-filesystem-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "WS2_32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "ADVAPI32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "CRYPT32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "USER32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-math-l1-1-0.dll"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:url_launcher_windows_plugin.dll",
+      "name": "url_launcher_windows_plugin.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b2dd73e824fcdbd32fbf6b9f3d1c3686d62bf6fe0e7e214bc593d6c80c75fa72"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:pe:machine",
+          "value": "0x8664"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "SHLWAPI.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "flutter_windows.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "KERNEL32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "SHELL32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "ADVAPI32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "MSVCP140.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "VCRUNTIME140.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "VCRUNTIME140_1.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-string-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-heap-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-runtime-l1-1-0.dll"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:vcruntime140.dll",
+      "name": "vcruntime140.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d1f4225df2cd877dbf130d5668a021dce3f94118455ff5ec952061c30afc9ce7"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:pe:machine",
+          "value": "0x8664"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-runtime-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-heap-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-string-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-stdio-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-convert-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "KERNEL32.dll"
+        }
+      ],
+      "version": "14.51.36247.0"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:vcruntime140_1.dll",
+      "name": "vcruntime140_1.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a7146c08f89fe5b04541ab507cdb59ff7b44534d4ba3c668a426c6450a03434e"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:pe:machine",
+          "value": "0x8664"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-runtime-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-heap-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-string-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "VCRUNTIME140.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "KERNEL32.dll"
+        }
+      ],
+      "version": "14.51.36247.0"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:window_manager_plugin.dll",
+      "name": "window_manager_plugin.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "cc015ec8a21eefd1e82578e9b99b5c1639d7c4ad8a3a0183bc0809e8cc9be89c"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:pe:machine",
+          "value": "0x8664"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "flutter_windows.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "KERNEL32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "USER32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "SHELL32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "ole32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "ADVAPI32.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "MSVCP140.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "dwmapi.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "VCRUNTIME140.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "VCRUNTIME140_1.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-heap-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-string-l1-1-0.dll"
+        },
+        {
+          "name": "dbre:pe:import",
+          "value": "api-ms-win-crt-runtime-l1-1-0.dll"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "dbre:1.3.0:runtime",
+      "dependsOn": [
+        "pkg:pypi/beautifulsoup4@4.15.0",
+        "pkg:pypi/cryptography@50.0.2",
+        "pkg:pypi/flet@1.1.4",
+        "pkg:pypi/keyring@25.7.0",
+        "pkg:pypi/odfpy@1.4.1",
+        "pkg:pypi/packaging@26.4",
+        "pkg:pypi/pefile@2024.8.26",
+        "pkg:pypi/platformdirs@4.14.9",
+        "pkg:pypi/requests@2.34.2",
+        "pkg:pypi/sqlcipher3@0.6.5",
+        "pkg:pypi/xlsxwriter@3.3.5"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/anyio@4.16.0",
+      "dependsOn": [
+        "pkg:pypi/idna@3.21",
+        "pkg:pypi/typing-extensions@4.16.0"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/beautifulsoup4@4.15.0",
+      "dependsOn": [
+        "pkg:pypi/soupsieve@4.1.4",
+        "pkg:pypi/typing-extensions@4.16.0"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/certifi@2026.11.20",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/cffi@2.1.1",
+      "dependsOn": [
+        "pkg:pypi/pycparser@3.12"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/charset-normalizer@3.5.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/cryptography@50.0.2",
+      "dependsOn": [
+        "pkg:pypi/cffi@2.1.1"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/defusedxml@0.7.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/flet@1.1.4",
+      "dependsOn": [
+        "pkg:pypi/httpx@0.29.0",
+        "pkg:pypi/msgpack@1.2.4",
+        "pkg:pypi/oauthlib@4.0.1",
+        "pkg:pypi/repath@0.9.0"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/h11@0.16.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/httpcore@1.0.9",
+      "dependsOn": [
+        "pkg:pypi/certifi@2026.11.20",
+        "pkg:pypi/h11@0.16.0"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/httpx@0.29.0",
+      "dependsOn": [
+        "pkg:pypi/anyio@4.16.0",
+        "pkg:pypi/certifi@2026.11.20",
+        "pkg:pypi/httpcore@1.0.9",
+        "pkg:pypi/idna@3.21"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/idna@3.21",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/jaraco-classes@3.4.0",
+      "dependsOn": [
+        "pkg:pypi/more-itertools@11.2.1"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/jaraco-context@6.1.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/jaraco-functools@4.6.0",
+      "dependsOn": [
+        "pkg:pypi/more-itertools@11.2.1"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/keyring@25.7.0",
+      "dependsOn": [
+        "pkg:pypi/jaraco-classes@3.4.0",
+        "pkg:pypi/jaraco-context@6.1.2",
+        "pkg:pypi/jaraco-functools@4.6.0",
+        "pkg:pypi/pywin32-ctypes@0.2.3"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/more-itertools@11.2.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/msgpack@1.2.4",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/oauthlib@4.0.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/odfpy@1.4.1",
+      "dependsOn": [
+        "pkg:pypi/defusedxml@0.7.1"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/packaging@26.4",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/pefile@2024.8.26",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/platformdirs@4.14.9",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/pycparser@3.12",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/pywin32-ctypes@0.2.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/repath@0.9.0",
+      "dependsOn": [
+        "pkg:pypi/six@1.17.0"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/requests@2.34.2",
+      "dependsOn": [
+        "pkg:pypi/certifi@2026.11.20",
+        "pkg:pypi/charset-normalizer@3.5.3",
+        "pkg:pypi/idna@3.21",
+        "pkg:pypi/urllib3@2.8.0"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/six@1.17.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/soupsieve@4.1.4",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/sqlcipher3@0.6.5",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/typing-extensions@4.16.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/urllib3@2.8.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/xlsxwriter@3.3.5",
+      "dependsOn": []
+    }
+  ]
+}

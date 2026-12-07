@@ -1,0 +1,232 @@
+{
+  "$schema": "https://cyclonedx.org/schema/bom-1.6.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "application",
+      "name": "DBRE",
+      "version": "1.3.0",
+      "bom-ref": "dbre:1.3.0:optional",
+      "properties": [
+        {
+          "name": "dbre:inventory:scope",
+          "value": "optional"
+        },
+        {
+          "name": "dbre:source:commit",
+          "value": "1aff414a50b1596850f40abb8b3921a41fa10dbfd1224fcc756870469dc5c6a1"
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "name": "mssql-python",
+      "version": "1.19.0",
+      "scope": "optional",
+      "bom-ref": "pkg:pypi/mssql-python@1.19.0",
+      "purl": "pkg:pypi/mssql-python@1.19.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/mssql-python/1.19.0/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "release catalog; platform availability varies"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pymysql",
+      "version": "1.2.4",
+      "scope": "optional",
+      "bom-ref": "pkg:pypi/pymysql@1.2.4",
+      "purl": "pkg:pypi/pymysql@1.2.4",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/pymysql/1.2.4/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "release catalog; platform availability varies"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "psycopg2-binary",
+      "version": "2.9.13",
+      "scope": "optional",
+      "bom-ref": "pkg:pypi/psycopg2-binary@2.9.13",
+      "purl": "pkg:pypi/psycopg2-binary@2.9.13",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/psycopg2-binary/2.9.13/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "release catalog; platform availability varies"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "fdb",
+      "version": "2.0.4",
+      "scope": "optional",
+      "bom-ref": "pkg:pypi/fdb@2.0.4",
+      "purl": "pkg:pypi/fdb@2.0.4",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/fdb/2.0.4/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "release catalog; platform availability varies"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "firebird-driver",
+      "version": "2.1.2",
+      "scope": "optional",
+      "bom-ref": "pkg:pypi/firebird-driver@2.1.2",
+      "purl": "pkg:pypi/firebird-driver@2.1.2",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/firebird-driver/2.1.2/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "release catalog; platform availability varies"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "oracledb",
+      "version": "3.4.2",
+      "scope": "optional",
+      "bom-ref": "pkg:pypi/oracledb@3.4.2",
+      "purl": "pkg:pypi/oracledb@3.4.2",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/oracledb/3.4.2/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "release catalog; platform availability varies"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "ibm-db",
+      "version": "3.4.0",
+      "scope": "optional",
+      "bom-ref": "pkg:pypi/ibm-db@3.4.0",
+      "purl": "pkg:pypi/ibm-db@3.4.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/ibm-db/3.4.0/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "release catalog; platform availability varies"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pyodbc",
+      "version": "5.5.0",
+      "scope": "optional",
+      "bom-ref": "pkg:pypi/pyodbc@5.5.0",
+      "purl": "pkg:pypi/pyodbc@5.5.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/pyodbc/5.5.0/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "release catalog; platform availability varies"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "paramiko",
+      "version": "4.0.0",
+      "scope": "optional",
+      "bom-ref": "pkg:pypi/paramiko@4.0.0",
+      "purl": "pkg:pypi/paramiko@4.0.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/paramiko/4.0.0/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "release catalog; platform availability varies"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pysocks",
+      "version": "1.7.1",
+      "scope": "optional",
+      "bom-ref": "pkg:pypi/pysocks@1.7.1",
+      "purl": "pkg:pypi/pysocks@1.7.1",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/pysocks/1.7.1/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "release catalog; platform availability varies"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "dbre:1.3.0:optional",
+      "dependsOn": []
+    }
+  ]
+}

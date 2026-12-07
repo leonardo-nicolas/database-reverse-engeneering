@@ -1,5 +1,22 @@
 # Dependências de runtime, build e desenvolvimento
 
+## DBRE 1.3.0
+
+O build usa uma área de staging explicitamente selecionada. As bibliotecas do núcleo e as dependências transitivas são medidas nos arquivos efetivos do pacote. Flet CLI, compilador, WiX e ferramentas de empacotamento são registrados à parte. As ações WiX incorporadas nas tabelas do MSI integram a auditoria do instalador.
+
+| Escopo | Inventário |
+| --- | --- |
+| Payload Windows x64 de homologação | 33 bibliotecas e 86 arquivos. [CycloneDX do payload](inventarios/dbre-1.3.0-windows-x64.cdx.json) |
+| Ambiente de desenvolvimento | 81 distribuições Python. [CycloneDX da venv](inventarios/dbre-1.3.0-desenvolvimento.cdx.json) |
+| Ferramentas de compilação | 30 componentes. [CycloneDX de build](inventarios/dbre-1.3.0-build.cdx.json) |
+| Catálogo de drivers | 10 grupos disponíveis. [CycloneDX de opcionais](inventarios/dbre-1.3.0-opcionais.cdx.json) |
+| Componentes instalados no laboratório | 23 distribuições verificadas em manifestos. [CycloneDX de drivers instalados](inventarios/dbre-1.3.0-drivers-laboratorio.cdx.json) |
+| Recursos internos do MSI | 12 streams Binary e dois Icon com tamanhos e SHA-256. [Inventário dos streams](inventarios/dbre-1.3.0-msi-streams.json) |
+
+Os cinco SBOMs foram validados contra o schema CycloneDX 1.6. Os drivers e o auxiliar CPython/pip pertencem à conta que fez a obtenção. A venv completa permanece fora da entrada Flet.
+
+## Histórico de dependências do DBRE 1.2.1
+
 ## Declarações e presença real
 
 O `pyproject.toml` e `requirements.txt` declaram o mesmo conjunto de runtime. `requirements-drivers.txt` documenta o caminho de instalação e os clientes externos. Não há requisitos adicionais ativos nesse arquivo. O backend de build do pacote é `setuptools.build_meta` com `setuptools>=77`. A distribuição Flet tem uma cadeia de build separada para Flutter, SDK nativo e empacotamento Python.

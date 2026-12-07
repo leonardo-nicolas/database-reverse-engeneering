@@ -1,0 +1,2411 @@
+{
+  "$schema": "https://cyclonedx.org/schema/bom-1.6.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "application",
+      "name": "DBRE",
+      "version": "1.3.0",
+      "bom-ref": "dbre:1.3.0:development",
+      "properties": [
+        {
+          "name": "dbre:inventory:scope",
+          "value": "development"
+        },
+        {
+          "name": "dbre:source:commit",
+          "value": "1aff414a50b1596850f40abb8b3921a41fa10dbfd1224fcc756870469dc5c6a1"
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "name": "anyio",
+      "version": "4.16.0",
+      "bom-ref": "pkg:pypi/anyio@4.16.0",
+      "purl": "pkg:pypi/anyio@4.16.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/anyio/4.16.0/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "arrow",
+      "version": "1.4.0",
+      "bom-ref": "pkg:pypi/arrow@1.4.0",
+      "purl": "pkg:pypi/arrow@1.4.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/arrow/1.4.0/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "azure-core",
+      "version": "1.41.0",
+      "bom-ref": "pkg:pypi/azure-core@1.41.0",
+      "purl": "pkg:pypi/azure-core@1.41.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/azure-core/1.41.0/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "azure-identity",
+      "version": "1.27.1",
+      "bom-ref": "pkg:pypi/azure-identity@1.27.1",
+      "purl": "pkg:pypi/azure-identity@1.27.1",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/azure-identity/1.27.1/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "bcrypt",
+      "version": "5.1.0",
+      "bom-ref": "pkg:pypi/bcrypt@5.1.0",
+      "purl": "pkg:pypi/bcrypt@5.1.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/bcrypt/5.1.0/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:metadata",
+          "value": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "beautifulsoup4",
+      "version": "4.15.0",
+      "bom-ref": "pkg:pypi/beautifulsoup4@4.15.0",
+      "purl": "pkg:pypi/beautifulsoup4@4.15.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/beautifulsoup4/4.15.0/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:metadata",
+          "value": "MIT License"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "binaryornot",
+      "version": "0.4.4",
+      "bom-ref": "pkg:pypi/binaryornot@0.4.4",
+      "purl": "pkg:pypi/binaryornot@0.4.4",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/binaryornot/0.4.4/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:metadata",
+          "value": "BSD"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "certifi",
+      "version": "2026.11.20",
+      "bom-ref": "pkg:pypi/certifi@2026.11.20",
+      "purl": "pkg:pypi/certifi@2026.11.20",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/certifi/2026.11.20/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:metadata",
+          "value": "MPL-2.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "cffi",
+      "version": "2.1.1",
+      "bom-ref": "pkg:pypi/cffi@2.1.1",
+      "purl": "pkg:pypi/cffi@2.1.1",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/cffi/2.1.1/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT-0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "chardet",
+      "version": "5.2.0",
+      "bom-ref": "pkg:pypi/chardet@5.2.0",
+      "purl": "pkg:pypi/chardet@5.2.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/chardet/5.2.0/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:metadata",
+          "value": "LGPL"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "charset-normalizer",
+      "version": "3.5.3",
+      "bom-ref": "pkg:pypi/charset-normalizer@3.5.3",
+      "purl": "pkg:pypi/charset-normalizer@3.5.3",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/charset-normalizer/3.5.3/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:metadata",
+          "value": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "click",
+      "version": "8.5.1",
+      "bom-ref": "pkg:pypi/click@8.5.1",
+      "purl": "pkg:pypi/click@8.5.1",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/click/8.5.1/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "colorama",
+      "version": "0.4.6",
+      "bom-ref": "pkg:pypi/colorama@0.4.6",
+      "purl": "pkg:pypi/colorama@0.4.6",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/colorama/0.4.6/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "cookiecutter",
+      "version": "2.7.1",
+      "bom-ref": "pkg:pypi/cookiecutter@2.7.1",
+      "purl": "pkg:pypi/cookiecutter@2.7.1",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/cookiecutter/2.7.1/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "cryptography",
+      "version": "50.0.2",
+      "bom-ref": "pkg:pypi/cryptography@50.0.2",
+      "purl": "pkg:pypi/cryptography@50.0.2",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/cryptography/50.0.2/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "Apache-2.0 OR BSD-3-Clause"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "defusedxml",
+      "version": "0.7.1",
+      "bom-ref": "pkg:pypi/defusedxml@0.7.1",
+      "purl": "pkg:pypi/defusedxml@0.7.1",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/defusedxml/0.7.1/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:metadata",
+          "value": "PSFL"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "fdb",
+      "version": "2.0.4",
+      "bom-ref": "pkg:pypi/fdb@2.0.4",
+      "purl": "pkg:pypi/fdb@2.0.4",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/fdb/2.0.4/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:metadata",
+          "value": "======="
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "firebird-base",
+      "version": "2.0.4",
+      "bom-ref": "pkg:pypi/firebird-base@2.0.4",
+      "purl": "pkg:pypi/firebird-base@2.0.4",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/firebird-base/2.0.4/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:metadata",
+          "value": "MIT License"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "firebird-driver",
+      "version": "2.1.2",
+      "bom-ref": "pkg:pypi/firebird-driver@2.1.2",
+      "purl": "pkg:pypi/firebird-driver@2.1.2",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/firebird-driver/2.1.2/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:metadata",
+          "value": "MIT License"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "flet",
+      "version": "1.1.4",
+      "bom-ref": "pkg:pypi/flet@1.1.4",
+      "purl": "pkg:pypi/flet@1.1.4",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/flet/1.1.4/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "flet-cli",
+      "version": "1.1.4",
+      "bom-ref": "pkg:pypi/flet-cli@1.1.4",
+      "purl": "pkg:pypi/flet-cli@1.1.4",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/flet-cli/1.1.4/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "flet-platform-assets",
+      "version": "1.1.4",
+      "bom-ref": "pkg:pypi/flet-platform-assets@1.1.4",
+      "purl": "pkg:pypi/flet-platform-assets@1.1.4",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/flet-platform-assets/1.1.4/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "h11",
+      "version": "0.16.0",
+      "bom-ref": "pkg:pypi/h11@0.16.0",
+      "purl": "pkg:pypi/h11@0.16.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/h11/0.16.0/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:metadata",
+          "value": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "httpcore",
+      "version": "1.0.9",
+      "bom-ref": "pkg:pypi/httpcore@1.0.9",
+      "purl": "pkg:pypi/httpcore@1.0.9",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/httpcore/1.0.9/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "httpx",
+      "version": "0.29.0",
+      "bom-ref": "pkg:pypi/httpx@0.29.0",
+      "purl": "pkg:pypi/httpx@0.29.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/httpx/0.29.0/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "ibm_db",
+      "version": "3.4.0",
+      "bom-ref": "pkg:pypi/ibm-db@3.4.0",
+      "purl": "pkg:pypi/ibm-db@3.4.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/ibm-db/3.4.0/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:metadata",
+          "value": "Apache License 2.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "idna",
+      "version": "3.21",
+      "bom-ref": "pkg:pypi/idna@3.21",
+      "purl": "pkg:pypi/idna@3.21",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/idna/3.21/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "invoke",
+      "version": "3.0.3",
+      "bom-ref": "pkg:pypi/invoke@3.0.3",
+      "purl": "pkg:pypi/invoke@3.0.3",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/invoke/3.0.3/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "BSD-2-Clause"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "jaraco.classes",
+      "version": "3.4.0",
+      "bom-ref": "pkg:pypi/jaraco-classes@3.4.0",
+      "purl": "pkg:pypi/jaraco-classes@3.4.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/jaraco-classes/3.4.0/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "jaraco.context",
+      "version": "6.1.2",
+      "bom-ref": "pkg:pypi/jaraco-context@6.1.2",
+      "purl": "pkg:pypi/jaraco-context@6.1.2",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/jaraco-context/6.1.2/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "jaraco.functools",
+      "version": "4.6.0",
+      "bom-ref": "pkg:pypi/jaraco-functools@4.6.0",
+      "purl": "pkg:pypi/jaraco-functools@4.6.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/jaraco-functools/4.6.0/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "Jinja2",
+      "version": "3.1.6",
+      "bom-ref": "pkg:pypi/jinja2@3.1.6",
+      "purl": "pkg:pypi/jinja2@3.1.6",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/jinja2/3.1.6/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "keyring",
+      "version": "25.7.0",
+      "bom-ref": "pkg:pypi/keyring@25.7.0",
+      "purl": "pkg:pypi/keyring@25.7.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/keyring/25.7.0/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "markdown-it-py",
+      "version": "4.3.0",
+      "bom-ref": "pkg:pypi/markdown-it-py@4.3.0",
+      "purl": "pkg:pypi/markdown-it-py@4.3.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/markdown-it-py/4.3.0/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "MarkupSafe",
+      "version": "3.0.4",
+      "bom-ref": "pkg:pypi/markupsafe@3.0.4",
+      "purl": "pkg:pypi/markupsafe@3.0.4",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/markupsafe/3.0.4/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "mdurl",
+      "version": "0.1.2",
+      "bom-ref": "pkg:pypi/mdurl@0.1.2",
+      "purl": "pkg:pypi/mdurl@0.1.2",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/mdurl/0.1.2/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "more-itertools",
+      "version": "11.2.1",
+      "bom-ref": "pkg:pypi/more-itertools@11.2.1",
+      "purl": "pkg:pypi/more-itertools@11.2.1",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/more-itertools/11.2.1/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "msal",
+      "version": "1.39.0",
+      "bom-ref": "pkg:pypi/msal@1.39.0",
+      "purl": "pkg:pypi/msal@1.39.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/msal/1.39.0/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:metadata",
+          "value": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "msal-extensions",
+      "version": "1.3.1",
+      "bom-ref": "pkg:pypi/msal-extensions@1.3.1",
+      "purl": "pkg:pypi/msal-extensions@1.3.1",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/msal-extensions/1.3.1/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:metadata",
+          "value": "MIT License"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "msgpack",
+      "version": "1.2.4",
+      "bom-ref": "pkg:pypi/msgpack@1.2.4",
+      "purl": "pkg:pypi/msgpack@1.2.4",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/msgpack/1.2.4/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "mssql-python",
+      "version": "1.19.0",
+      "bom-ref": "pkg:pypi/mssql-python@1.19.0",
+      "purl": "pkg:pypi/mssql-python@1.19.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/mssql-python/1.19.0/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "mssql-python-odbc",
+      "version": "18.6.2.2",
+      "bom-ref": "pkg:pypi/mssql-python-odbc@18.6.2.2",
+      "purl": "pkg:pypi/mssql-python-odbc@18.6.2.2",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/mssql-python-odbc/18.6.2.2/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:metadata",
+          "value": "Other/Proprietary License"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "mssql-python-rs",
+      "version": "0.5.0",
+      "bom-ref": "pkg:pypi/mssql-python-rs@0.5.0",
+      "purl": "pkg:pypi/mssql-python-rs@0.5.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/mssql-python-rs/0.5.0/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:metadata",
+          "value": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "oauthlib",
+      "version": "4.0.1",
+      "bom-ref": "pkg:pypi/oauthlib@4.0.1",
+      "purl": "pkg:pypi/oauthlib@4.0.1",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/oauthlib/4.0.1/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:metadata",
+          "value": "BSD-3-Clause"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "odfpy",
+      "version": "1.4.1",
+      "bom-ref": "pkg:pypi/odfpy@1.4.1",
+      "purl": "pkg:pypi/odfpy@1.4.1",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/odfpy/1.4.1/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "oracledb",
+      "version": "3.4.2",
+      "bom-ref": "pkg:pypi/oracledb@3.4.2",
+      "purl": "pkg:pypi/oracledb@3.4.2",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/oracledb/3.4.2/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "UPL-1.0 OR Apache-2.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "packaging",
+      "version": "26.4",
+      "bom-ref": "pkg:pypi/packaging@26.4",
+      "purl": "pkg:pypi/packaging@26.4",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/packaging/26.4/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "Apache-2.0 OR BSD-2-Clause"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "paramiko",
+      "version": "4.0.0",
+      "bom-ref": "pkg:pypi/paramiko@4.0.0",
+      "purl": "pkg:pypi/paramiko@4.0.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/paramiko/4.0.0/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "LGPL-2.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pefile",
+      "version": "2024.8.26",
+      "bom-ref": "pkg:pypi/pefile@2024.8.26",
+      "purl": "pkg:pypi/pefile@2024.8.26",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/pefile/2024.8.26/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:metadata",
+          "value": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pillow",
+      "version": "13.0.0",
+      "bom-ref": "pkg:pypi/pillow@13.0.0",
+      "purl": "pkg:pypi/pillow@13.0.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/pillow/13.0.0/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT-CMU"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pip",
+      "version": "26.3",
+      "bom-ref": "pkg:pypi/pip@26.3",
+      "purl": "pkg:pypi/pip@26.3",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/pip/26.3/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "platformdirs",
+      "version": "4.14.9",
+      "bom-ref": "pkg:pypi/platformdirs@4.14.9",
+      "purl": "pkg:pypi/platformdirs@4.14.9",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/platformdirs/4.14.9/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "protobuf",
+      "version": "5.29.6",
+      "bom-ref": "pkg:pypi/protobuf@5.29.6",
+      "purl": "pkg:pypi/protobuf@5.29.6",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/protobuf/5.29.6/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:metadata",
+          "value": "3-Clause BSD License"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "psycopg2-binary",
+      "version": "2.9.13",
+      "bom-ref": "pkg:pypi/psycopg2-binary@2.9.13",
+      "purl": "pkg:pypi/psycopg2-binary@2.9.13",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/psycopg2-binary/2.9.13/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:metadata",
+          "value": "LGPL with exceptions"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pycparser",
+      "version": "3.12",
+      "bom-ref": "pkg:pypi/pycparser@3.12",
+      "purl": "pkg:pypi/pycparser@3.12",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/pycparser/3.12/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "Pygments",
+      "version": "2.21.0",
+      "bom-ref": "pkg:pypi/pygments@2.21.0",
+      "purl": "pkg:pypi/pygments@2.21.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/pygments/2.21.0/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "BSD-2-Clause"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "PyJWT",
+      "version": "2.15.1",
+      "bom-ref": "pkg:pypi/pyjwt@2.15.1",
+      "purl": "pkg:pypi/pyjwt@2.15.1",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/pyjwt/2.15.1/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "PyMySQL",
+      "version": "1.2.4",
+      "bom-ref": "pkg:pypi/pymysql@1.2.4",
+      "purl": "pkg:pypi/pymysql@1.2.4",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/pymysql/1.2.4/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "PyNaCl",
+      "version": "1.6.2",
+      "bom-ref": "pkg:pypi/pynacl@1.6.2",
+      "purl": "pkg:pypi/pynacl@1.6.2",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/pynacl/1.6.2/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:metadata",
+          "value": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pyodbc",
+      "version": "5.5.0",
+      "bom-ref": "pkg:pypi/pyodbc@5.5.0",
+      "purl": "pkg:pypi/pyodbc@5.5.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/pyodbc/5.5.0/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT-0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "PySocks",
+      "version": "1.7.1",
+      "bom-ref": "pkg:pypi/pysocks@1.7.1",
+      "purl": "pkg:pypi/pysocks@1.7.1",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/pysocks/1.7.1/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:metadata",
+          "value": "BSD"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "python-dateutil",
+      "version": "2.9.0.post0",
+      "bom-ref": "pkg:pypi/python-dateutil@2.9.0.post0",
+      "purl": "pkg:pypi/python-dateutil@2.9.0.post0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/python-dateutil/2.9.0.post0/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:metadata",
+          "value": "Dual License"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "python-slugify",
+      "version": "9.2.0",
+      "bom-ref": "pkg:pypi/python-slugify@9.2.0",
+      "purl": "pkg:pypi/python-slugify@9.2.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/python-slugify/9.2.0/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pywin32-ctypes",
+      "version": "0.2.3",
+      "bom-ref": "pkg:pypi/pywin32-ctypes@0.2.3",
+      "purl": "pkg:pypi/pywin32-ctypes@0.2.3",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/pywin32-ctypes/0.2.3/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:metadata",
+          "value": "BSD-3-Clause"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "PyYAML",
+      "version": "6.0.4",
+      "bom-ref": "pkg:pypi/pyyaml@6.0.4",
+      "purl": "pkg:pypi/pyyaml@6.0.4",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/pyyaml/6.0.4/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:metadata",
+          "value": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "qrcode",
+      "version": "8.2",
+      "bom-ref": "pkg:pypi/qrcode@8.2",
+      "purl": "pkg:pypi/qrcode@8.2",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/qrcode/8.2/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:metadata",
+          "value": "BSD"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "repath",
+      "version": "0.9.0",
+      "bom-ref": "pkg:pypi/repath@0.9.0",
+      "purl": "pkg:pypi/repath@0.9.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/repath/0.9.0/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:metadata",
+          "value": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "requests",
+      "version": "2.34.2",
+      "bom-ref": "pkg:pypi/requests@2.34.2",
+      "purl": "pkg:pypi/requests@2.34.2",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/requests/2.34.2/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:metadata",
+          "value": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "resvg_py",
+      "version": "0.5.0",
+      "bom-ref": "pkg:pypi/resvg-py@0.5.0",
+      "purl": "pkg:pypi/resvg-py@0.5.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/resvg-py/0.5.0/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "rich",
+      "version": "15.0.0",
+      "bom-ref": "pkg:pypi/rich@15.0.0",
+      "purl": "pkg:pypi/rich@15.0.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/rich/15.0.0/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:metadata",
+          "value": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "setuptools",
+      "version": "84.2.1",
+      "bom-ref": "pkg:pypi/setuptools@84.2.1",
+      "purl": "pkg:pypi/setuptools@84.2.1",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/setuptools/84.2.1/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "six",
+      "version": "1.17.0",
+      "bom-ref": "pkg:pypi/six@1.17.0",
+      "purl": "pkg:pypi/six@1.17.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/six/1.17.0/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:metadata",
+          "value": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "soupsieve",
+      "version": "4.1.4",
+      "bom-ref": "pkg:pypi/soupsieve@4.1.4",
+      "purl": "pkg:pypi/soupsieve@4.1.4",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/soupsieve/4.1.4/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "sqlcipher3",
+      "version": "0.6.5",
+      "bom-ref": "pkg:pypi/sqlcipher3@0.6.5",
+      "purl": "pkg:pypi/sqlcipher3@0.6.5",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/sqlcipher3/0.6.5/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "text-unidecode",
+      "version": "1.3",
+      "bom-ref": "pkg:pypi/text-unidecode@1.3",
+      "purl": "pkg:pypi/text-unidecode@1.3",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/text-unidecode/1.3/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:metadata",
+          "value": "Artistic License"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "typing_extensions",
+      "version": "4.16.0",
+      "bom-ref": "pkg:pypi/typing-extensions@4.16.0",
+      "purl": "pkg:pypi/typing-extensions@4.16.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/typing-extensions/4.16.0/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "PSF-2.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "tzdata",
+      "version": "2026.6",
+      "bom-ref": "pkg:pypi/tzdata@2026.6",
+      "purl": "pkg:pypi/tzdata@2026.6",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/tzdata/2026.6/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:metadata",
+          "value": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "urllib3",
+      "version": "2.8.0",
+      "bom-ref": "pkg:pypi/urllib3@2.8.0",
+      "purl": "pkg:pypi/urllib3@2.8.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/urllib3/2.8.0/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "watchdog",
+      "version": "7.1.1",
+      "bom-ref": "pkg:pypi/watchdog@7.1.1",
+      "purl": "pkg:pypi/watchdog@7.1.1",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/watchdog/7.1.1/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        },
+        {
+          "name": "dbre:license:metadata",
+          "value": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "wheel",
+      "version": "0.48.0",
+      "bom-ref": "pkg:pypi/wheel@0.48.0",
+      "purl": "pkg:pypi/wheel@0.48.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/wheel/0.48.0/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "xlsxwriter",
+      "version": "3.3.5",
+      "bom-ref": "pkg:pypi/xlsxwriter@3.3.5",
+      "purl": "pkg:pypi/xlsxwriter@3.3.5",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/xlsxwriter/3.3.5/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dbre:inventory:evidence",
+          "value": "installed dist-info"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "BSD-2-Clause"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "dbre:1.3.0:development",
+      "dependsOn": [
+        "pkg:pypi/anyio@4.16.0",
+        "pkg:pypi/arrow@1.4.0",
+        "pkg:pypi/azure-core@1.41.0",
+        "pkg:pypi/azure-identity@1.27.1",
+        "pkg:pypi/bcrypt@5.1.0",
+        "pkg:pypi/beautifulsoup4@4.15.0",
+        "pkg:pypi/binaryornot@0.4.4",
+        "pkg:pypi/certifi@2026.11.20",
+        "pkg:pypi/cffi@2.1.1",
+        "pkg:pypi/chardet@5.2.0",
+        "pkg:pypi/charset-normalizer@3.5.3",
+        "pkg:pypi/click@8.5.1",
+        "pkg:pypi/colorama@0.4.6",
+        "pkg:pypi/cookiecutter@2.7.1",
+        "pkg:pypi/cryptography@50.0.2",
+        "pkg:pypi/defusedxml@0.7.1",
+        "pkg:pypi/fdb@2.0.4",
+        "pkg:pypi/firebird-base@2.0.4",
+        "pkg:pypi/firebird-driver@2.1.2",
+        "pkg:pypi/flet@1.1.4",
+        "pkg:pypi/flet-cli@1.1.4",
+        "pkg:pypi/flet-platform-assets@1.1.4",
+        "pkg:pypi/h11@0.16.0",
+        "pkg:pypi/httpcore@1.0.9",
+        "pkg:pypi/httpx@0.29.0",
+        "pkg:pypi/ibm-db@3.4.0",
+        "pkg:pypi/idna@3.21",
+        "pkg:pypi/invoke@3.0.3",
+        "pkg:pypi/jaraco-classes@3.4.0",
+        "pkg:pypi/jaraco-context@6.1.2",
+        "pkg:pypi/jaraco-functools@4.6.0",
+        "pkg:pypi/jinja2@3.1.6",
+        "pkg:pypi/keyring@25.7.0",
+        "pkg:pypi/markdown-it-py@4.3.0",
+        "pkg:pypi/markupsafe@3.0.4",
+        "pkg:pypi/mdurl@0.1.2",
+        "pkg:pypi/more-itertools@11.2.1",
+        "pkg:pypi/msal@1.39.0",
+        "pkg:pypi/msal-extensions@1.3.1",
+        "pkg:pypi/msgpack@1.2.4",
+        "pkg:pypi/mssql-python@1.19.0",
+        "pkg:pypi/mssql-python-odbc@18.6.2.2",
+        "pkg:pypi/mssql-python-rs@0.5.0",
+        "pkg:pypi/oauthlib@4.0.1",
+        "pkg:pypi/odfpy@1.4.1",
+        "pkg:pypi/oracledb@3.4.2",
+        "pkg:pypi/packaging@26.4",
+        "pkg:pypi/paramiko@4.0.0",
+        "pkg:pypi/pefile@2024.8.26",
+        "pkg:pypi/pillow@13.0.0",
+        "pkg:pypi/pip@26.3",
+        "pkg:pypi/platformdirs@4.14.9",
+        "pkg:pypi/protobuf@5.29.6",
+        "pkg:pypi/psycopg2-binary@2.9.13",
+        "pkg:pypi/pycparser@3.12",
+        "pkg:pypi/pygments@2.21.0",
+        "pkg:pypi/pyjwt@2.15.1",
+        "pkg:pypi/pymysql@1.2.4",
+        "pkg:pypi/pynacl@1.6.2",
+        "pkg:pypi/pyodbc@5.5.0",
+        "pkg:pypi/pysocks@1.7.1",
+        "pkg:pypi/python-dateutil@2.9.0.post0",
+        "pkg:pypi/python-slugify@9.2.0",
+        "pkg:pypi/pywin32-ctypes@0.2.3",
+        "pkg:pypi/pyyaml@6.0.4",
+        "pkg:pypi/qrcode@8.2",
+        "pkg:pypi/repath@0.9.0",
+        "pkg:pypi/requests@2.34.2",
+        "pkg:pypi/resvg-py@0.5.0",
+        "pkg:pypi/rich@15.0.0",
+        "pkg:pypi/setuptools@84.2.1",
+        "pkg:pypi/six@1.17.0",
+        "pkg:pypi/soupsieve@4.1.4",
+        "pkg:pypi/sqlcipher3@0.6.5",
+        "pkg:pypi/text-unidecode@1.3",
+        "pkg:pypi/typing-extensions@4.16.0",
+        "pkg:pypi/tzdata@2026.6",
+        "pkg:pypi/urllib3@2.8.0",
+        "pkg:pypi/watchdog@7.1.1",
+        "pkg:pypi/wheel@0.48.0",
+        "pkg:pypi/xlsxwriter@3.3.5"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/anyio@4.16.0",
+      "dependsOn": [
+        "pkg:pypi/idna@3.21",
+        "pkg:pypi/typing-extensions@4.16.0"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/arrow@1.4.0",
+      "dependsOn": [
+        "pkg:pypi/python-dateutil@2.9.0.post0",
+        "pkg:pypi/tzdata@2026.6"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/azure-core@1.41.0",
+      "dependsOn": [
+        "pkg:pypi/requests@2.34.2",
+        "pkg:pypi/typing-extensions@4.16.0"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/azure-identity@1.27.1",
+      "dependsOn": [
+        "pkg:pypi/azure-core@1.41.0",
+        "pkg:pypi/cryptography@50.0.2",
+        "pkg:pypi/msal@1.39.0",
+        "pkg:pypi/msal-extensions@1.3.1",
+        "pkg:pypi/typing-extensions@4.16.0"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/bcrypt@5.1.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/beautifulsoup4@4.15.0",
+      "dependsOn": [
+        "pkg:pypi/soupsieve@4.1.4",
+        "pkg:pypi/typing-extensions@4.16.0"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/binaryornot@0.4.4",
+      "dependsOn": [
+        "pkg:pypi/chardet@5.2.0"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/certifi@2026.11.20",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/cffi@2.1.1",
+      "dependsOn": [
+        "pkg:pypi/pycparser@3.12"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/chardet@5.2.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/charset-normalizer@3.5.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/click@8.5.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/colorama@0.4.6",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/cookiecutter@2.7.1",
+      "dependsOn": [
+        "pkg:pypi/arrow@1.4.0",
+        "pkg:pypi/binaryornot@0.4.4",
+        "pkg:pypi/click@8.5.1",
+        "pkg:pypi/jinja2@3.1.6",
+        "pkg:pypi/python-slugify@9.2.0",
+        "pkg:pypi/pyyaml@6.0.4",
+        "pkg:pypi/requests@2.34.2",
+        "pkg:pypi/rich@15.0.0"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/cryptography@50.0.2",
+      "dependsOn": [
+        "pkg:pypi/cffi@2.1.1"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/defusedxml@0.7.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/fdb@2.0.4",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/firebird-base@2.0.4",
+      "dependsOn": [
+        "pkg:pypi/protobuf@5.29.6"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/firebird-driver@2.1.2",
+      "dependsOn": [
+        "pkg:pypi/firebird-base@2.0.4",
+        "pkg:pypi/python-dateutil@2.9.0.post0"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/flet@1.1.4",
+      "dependsOn": [
+        "pkg:pypi/httpx@0.29.0",
+        "pkg:pypi/msgpack@1.2.4",
+        "pkg:pypi/oauthlib@4.0.1",
+        "pkg:pypi/repath@0.9.0"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/flet-cli@1.1.4",
+      "dependsOn": [
+        "pkg:pypi/binaryornot@0.4.4",
+        "pkg:pypi/chardet@5.2.0",
+        "pkg:pypi/cookiecutter@2.7.1",
+        "pkg:pypi/flet@1.1.4",
+        "pkg:pypi/flet-platform-assets@1.1.4",
+        "pkg:pypi/packaging@26.4",
+        "pkg:pypi/qrcode@8.2",
+        "pkg:pypi/rich@15.0.0",
+        "pkg:pypi/watchdog@7.1.1"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/flet-platform-assets@1.1.4",
+      "dependsOn": [
+        "pkg:pypi/pillow@13.0.0",
+        "pkg:pypi/resvg-py@0.5.0"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/h11@0.16.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/httpcore@1.0.9",
+      "dependsOn": [
+        "pkg:pypi/certifi@2026.11.20",
+        "pkg:pypi/h11@0.16.0"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/httpx@0.29.0",
+      "dependsOn": [
+        "pkg:pypi/anyio@4.16.0",
+        "pkg:pypi/certifi@2026.11.20",
+        "pkg:pypi/httpcore@1.0.9",
+        "pkg:pypi/idna@3.21"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/ibm-db@3.4.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/idna@3.21",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/invoke@3.0.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/jaraco-classes@3.4.0",
+      "dependsOn": [
+        "pkg:pypi/more-itertools@11.2.1"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/jaraco-context@6.1.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/jaraco-functools@4.6.0",
+      "dependsOn": [
+        "pkg:pypi/more-itertools@11.2.1"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/jinja2@3.1.6",
+      "dependsOn": [
+        "pkg:pypi/markupsafe@3.0.4"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/keyring@25.7.0",
+      "dependsOn": [
+        "pkg:pypi/jaraco-classes@3.4.0",
+        "pkg:pypi/jaraco-context@6.1.2",
+        "pkg:pypi/jaraco-functools@4.6.0",
+        "pkg:pypi/pywin32-ctypes@0.2.3"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/markdown-it-py@4.3.0",
+      "dependsOn": [
+        "pkg:pypi/mdurl@0.1.2"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/markupsafe@3.0.4",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/mdurl@0.1.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/more-itertools@11.2.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/msal@1.39.0",
+      "dependsOn": [
+        "pkg:pypi/cryptography@50.0.2",
+        "pkg:pypi/pyjwt@2.15.1",
+        "pkg:pypi/requests@2.34.2"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/msal-extensions@1.3.1",
+      "dependsOn": [
+        "pkg:pypi/msal@1.39.0"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/msgpack@1.2.4",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/mssql-python@1.19.0",
+      "dependsOn": [
+        "pkg:pypi/azure-identity@1.27.1",
+        "pkg:pypi/mssql-python-odbc@18.6.2.2",
+        "pkg:pypi/mssql-python-rs@0.5.0"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/mssql-python-odbc@18.6.2.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/mssql-python-rs@0.5.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/oauthlib@4.0.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/odfpy@1.4.1",
+      "dependsOn": [
+        "pkg:pypi/defusedxml@0.7.1"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/oracledb@3.4.2",
+      "dependsOn": [
+        "pkg:pypi/cryptography@50.0.2",
+        "pkg:pypi/typing-extensions@4.16.0"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/packaging@26.4",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/paramiko@4.0.0",
+      "dependsOn": [
+        "pkg:pypi/bcrypt@5.1.0",
+        "pkg:pypi/cryptography@50.0.2",
+        "pkg:pypi/invoke@3.0.3",
+        "pkg:pypi/pynacl@1.6.2"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/pefile@2024.8.26",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/pillow@13.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/pip@26.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/platformdirs@4.14.9",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/protobuf@5.29.6",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/psycopg2-binary@2.9.13",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/pycparser@3.12",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/pygments@2.21.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/pyjwt@2.15.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/pymysql@1.2.4",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/pynacl@1.6.2",
+      "dependsOn": [
+        "pkg:pypi/cffi@2.1.1"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/pyodbc@5.5.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/pysocks@1.7.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/python-dateutil@2.9.0.post0",
+      "dependsOn": [
+        "pkg:pypi/six@1.17.0"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/python-slugify@9.2.0",
+      "dependsOn": [
+        "pkg:pypi/text-unidecode@1.3"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/pywin32-ctypes@0.2.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/pyyaml@6.0.4",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/qrcode@8.2",
+      "dependsOn": [
+        "pkg:pypi/colorama@0.4.6"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/repath@0.9.0",
+      "dependsOn": [
+        "pkg:pypi/six@1.17.0"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/requests@2.34.2",
+      "dependsOn": [
+        "pkg:pypi/certifi@2026.11.20",
+        "pkg:pypi/charset-normalizer@3.5.3",
+        "pkg:pypi/idna@3.21",
+        "pkg:pypi/urllib3@2.8.0"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/resvg-py@0.5.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/rich@15.0.0",
+      "dependsOn": [
+        "pkg:pypi/markdown-it-py@4.3.0",
+        "pkg:pypi/pygments@2.21.0"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/setuptools@84.2.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/six@1.17.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/soupsieve@4.1.4",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/sqlcipher3@0.6.5",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/text-unidecode@1.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/typing-extensions@4.16.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/tzdata@2026.6",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/urllib3@2.8.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/watchdog@7.1.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/wheel@0.48.0",
+      "dependsOn": [
+        "pkg:pypi/packaging@26.4"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/xlsxwriter@3.3.5",
+      "dependsOn": []
+    }
+  ]
+}
