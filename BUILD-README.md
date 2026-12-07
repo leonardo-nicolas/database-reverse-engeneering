@@ -11,7 +11,7 @@ Instale Python 3.14 x64, Flutter com desktop Windows e Visual Studio com **Deskt
 .\gerar-executavel.bat -NoEmoji
 ```
 
-Em uma `.venv` já preparada com os requisitos do projeto e `flet[cli]`, use `-ReuseVenv`. A saída é uma pasta nova em `dist/windows-x64` com `database_reverse_engineering.exe`, a aplicação e o runtime. Distribua a pasta completa ou gere o MSI a partir dela.
+Em uma `.venv` já preparada com os requisitos do projeto e `flet[cli]`, use `-ReuseVenv`. A saída é uma pasta nova em `dist/windows-x64` com `database_reverse_engineering.exe`, a aplicação e o runtime. Use a pasta completa para homologação ou gere o MSI de laboratório. Não publique antes de uma nova auditoria de licenciamento.
 
 ## Linux e macOS
 
@@ -25,9 +25,9 @@ Use `--reuse-venv` com um ambiente já preparado. O PowerShell 7 também pode ch
 
 ## Proteção da distribuição
 
-Use os scripts da raiz. O manifesto em `scripts/auditar_publicacao.py` copia somente o entry point, os módulos de runtime, os ícones originais e os exemplos SQL distribuíveis. O arquivo TOML da raiz aponta para uma entrada preparada e os scripts usam uma cópia com o caminho ajustado no temporário. A auditoria pós-build percorre a distribuição mesmo quando seus arquivos seriam ignorados pelo Git.
+Use os scripts da raiz. O manifesto em `scripts/auditar_publicacao.py` copia somente o entry point, os módulos de runtime, os ícones originais, a ajuda Markdown, os textos legais selecionados e os exemplos SQL distribuíveis. O manifesto não inclui requirements-drivers.txt nem os componentes instalados no perfil do usuário. O arquivo TOML da raiz aponta para uma entrada preparada e os scripts usam uma cópia com o caminho ajustado no temporário. A auditoria pós-build percorre a distribuição mesmo quando seus arquivos seriam ignorados pelo Git.
 
-O empacotador preserva as fontes Python do aplicativo e das bibliotecas para evitar gravar os caminhos da máquina em metadados de bytecode. O finalizador remove o log de diagnóstico gerado pelo runtime de Db2 na pasta de saída. Os avisos legais e o bundle de certificados públicos de terceiros continuam no payload. Os logs de build ficam em `PosInstalacao` no perfil do usuário, com destino alternativo por `-LogDirectory` no PowerShell ou `DBRE_BUILD_LOG_DIR` no shell.
+O empacotador preserva as fontes Python do aplicativo e das bibliotecas para evitar gravar os caminhos da máquina em metadados de bytecode. A auditoria bloqueia a presença de drivers opcionais (inclusive IBM CLI, Microsoft ODBC avulso e bibliotecas associadas) no novo payload, mesmo se originários de um build reutilizado. O gerenciador de drivers obtém esses componentes diretamente na máquina de cada usuário. O acervo público licenses/MANIFESTO.json, quando disponível, é validado por hash e usado para gerar o catálogo legal offline. A falta do acervo não é uma aprovação de licença. Os avisos legais e o bundle de certificados públicos de terceiros continuam no payload. Os logs de build ficam em `PosInstalacao` no perfil do usuário, com destino alternativo por `-LogDirectory` no PowerShell ou `DBRE_BUILD_LOG_DIR` no shell.
 
 ```powershell
 $pythonBuild = (Resolve-Path -LiteralPath '.\.venv\Scripts\python.exe').Path
@@ -41,7 +41,7 @@ As opções de ambiente `DBRE_PYTHON`, `DBRE_NO_EMOJI` e `DBRE_NO_PAUSE` permite
 
 Use WiX Toolset **7.0.1** e as extensões **UI e Util 7.0.1**. As fontes ficam em `installer/` e `installer-assets/`. O script aplica a auditoria do payload e a validação ICE independente, extrai o CAB incorporado para confirmar seus arquivos e gera SHA-256 na pasta `installer-output/msi`.
 
-Cada pasta de distribuição contém o MSI aprovado e o arquivo SHA-256. As fontes geradas, as notas intermediárias e os símbolos WiX ficam junto aos logs locais de compilação.
+Cada pasta de saída contém o MSI tecnicamente validado e o arquivo SHA-256. A aprovação técnica não significa autorização de redistribuição. As fontes geradas, as notas intermediárias e os símbolos WiX ficam junto aos logs locais de compilação.
 
 ```powershell
 .\gerar-instalador-msi.ps1 -BuildDir '<pasta-do-build>' -Version '1.2.1' -NoPause

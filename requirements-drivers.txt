@@ -1,7 +1,15 @@
-# Todos os drivers Python fazem parte do requirements.txt e do pyproject.toml.
-# Instale UMA vez, sem escolhas por SGBD:
-#   python -m pip install -r requirements.txt
-# Drivers de sistema operacional NÃO são wheels Python; Firebird fbclient,
-# Oracle Instant Client no modo Thick e ODBC nativo legado podem exigir
-# componentes compatíveis com o servidor e arquitetura utilizada.
-# SQLCipher do cofre é obrigatório; não há fallback para sqlite3 puro.
+# Optional laboratory/development environment only.
+# The public Flet/MSI build MUST NOT install this file into its payload.
+# Review and accept each vendor's applicable terms before installing.
+# python -m pip install -r requirements.txt
+# python -m pip install -r requirements-drivers.txt
+mssql-python==1.19.0
+PyMySQL==1.2.4
+psycopg2-binary==2.9.13
+fdb==2.0.4
+firebird-driver==2.1.2
+oracledb==3.4.2
+ibm_db==3.4.0
+pyodbc==5.5.0
+paramiko==4.0.0
+PySocks==1.7.1

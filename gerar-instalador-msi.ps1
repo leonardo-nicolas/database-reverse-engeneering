@@ -167,6 +167,7 @@ try {
     $audit = Join-Path $projectRoot 'scripts\auditar_publicacao.py'
     & $python -I -X utf8 $audit --root $source --mode payload
     if ($LASTEXITCODE -ne 0) { throw 'A auditoria do payload Flet bloqueou o MSI.' }
+    Write-Warning 'MSI para homologacao. A exclusao dos drivers opcionais nao comprova as licencas do runtime, CRT, Flutter, SQLCipher, MPL e WiX. Nao publicar antes de nova auditoria.'
     $package = Join-Path $PSScriptRoot 'installer\Package.wxs'
     $ui = Join-Path $PSScriptRoot 'installer\ScopeUI.wxs'
     $localization = Join-Path $PSScriptRoot 'installer\ScopeFix.pt-BR.wxl'

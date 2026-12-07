@@ -232,7 +232,7 @@ try {
     if (-not (Test-Path -LiteralPath $flet -PathType Leaf)) { throw 'Flet CLI ausente no ambiente de build.' }
     Invoke-Native $venvPython @('-I','-c',$probeCode)
     Invoke-Native $venvPython @('-m','pip','check')
-    Invoke-Native $venvPython @('-c',"import flet, sqlcipher3.dbapi2, keyring, paramiko, mssql_python, pymysql, psycopg2, fdb, firebird.driver, oracledb, ibm_db, pyodbc; print('Imports obrigatorios OK')")
+    Invoke-Native $venvPython @('-c',"import flet, sqlcipher3.dbapi2, keyring, cryptography, requests, packaging, xlsxwriter, odf; print('Imports do nucleo OK')")
     $targetDir = Join-Path (Join-Path $root 'dist') "$platform-$arch"
     [void](New-Item -ItemType Directory -Path $targetDir -Force)
     $outDir = Join-Path $targetDir ((Get-Date -Format 'yyyyMMdd-HHmmss') + '-' + [Guid]::NewGuid().ToString('N').Substring(0,8))
@@ -254,7 +254,7 @@ try {
     if ($platform -eq 'linux') { Invoke-Native 'chmod' @('+x',$artifact); Invoke-Native 'test' @('-x',$artifact) }
     Invoke-Native $venvPython @('-I','-X','utf8',$audit,'--root',$outDir,'--mode','payload','--finalize-payload')
     Write-Step "Build concluído: $artifact" '✅'
-    Write-Step "Distribua a pasta completa: $outDir" '📁'
+    Write-Step "Artefato de homologacao (nao publicar sem nova auditoria de licencas): $outDir" '📁'
     $exitCode = 0
 } catch {
     Write-Host "[ERRO] $($_.Exception.Message)" -ForegroundColor Red
