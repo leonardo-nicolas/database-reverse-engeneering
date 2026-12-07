@@ -2,6 +2,9 @@
 
 ## 1.3.0 · em homologação
 
+- Backup portátil: sete preferências gerais selecionáveis, barra de progresso e confirmação visual de sucesso ou erro; testes dirigidos de conteúdo gravado e integridade.
+- Backup portátil: seleção de prompts independente dos controles visuais, autorização individual ou em lote por código local, confirmação de exportação parcial, verificação dos bytes e contagens efetivamente gravadas, seleção de restauração por categoria. Alertas de conteúdo sem veto por heurística; até 1 milhão de caracteres por corpo (4 MiB por arquivo). Históricos e credenciais do cofre continuam excluídos.
+
 - Formalização da licença Apache-2.0 do código original, com NOTICE, metadados do pacote e consulta local na guia Sobre.
 - Suporte a caminhos longos no executável Windows e nas operações de drivers; instalação do conjunto SQL Server validada pelo mantenedor.
 

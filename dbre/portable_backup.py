@@ -35,6 +35,10 @@ _AUDIT_LOCK = threading.Lock()
 class PromptReview:
     position: int
     candidate: PublicPrompt | None
+    # Local-only values: never include these in BackupData, the checksum or logs.
+    local_title: str | None = None
+    local_body: str | None = None
+    rejection: str | None = None
 
 
 @dataclass(frozen=True, repr=False)
@@ -43,6 +47,13 @@ class ExportReview:
     odbc_drivers: tuple[str, ...]
     prompts: tuple[PromptReview, ...]
     omitted: int
+
+
+@dataclass(frozen=True)
+class ExportResult:
+    preferences: int
+    odbc_drivers: int
+    prompts: int
 
 
 @dataclass(frozen=True)
@@ -143,14 +154,22 @@ def _export_review(snapshot: dict, cancel) -> ExportReview:
     for index, stage in enumerate(stages, start=2):
         _cancel_if_requested(cancel)
         candidate = None
+        title = body = None
+        rejection = None
         if type(stage) is dict:
+            raw_title, raw_body = stage.get('title'), stage.get('body')
+            title = raw_title if type(raw_title) is str else None
+            body = raw_body if type(raw_body) is str else None
             try:
-                candidate = validate_prompt(stage.get('title'), stage.get('body'))
-            except BackupError:
-                omitted += 1
+                candidate = validate_prompt(title, body)
+            except BackupError as exc:
+                rejection = exc.code
+                if exc.code != 'REVISAO':
+                    omitted += 1
         else:
+            rejection = 'TEXTO'
             omitted += 1
-        prompts.append(PromptReview(index, candidate))
+        prompts.append(PromptReview(index, candidate, title, body, rejection))
     return ExportReview(preferences, odbc, tuple(prompts), omitted)
 
 
@@ -186,7 +205,7 @@ def _plan(data: BackupData, snapshot: dict) -> RestorePlan:
             if len(matches) == 1:
                 local = stages[matches[0]]
                 try:
-                    validate_prompt(local.get('title'), local.get('body'))
+                    validate_prompt(local.get('title'), local.get('body'), allow_review=True)
                 except BackupError:
                     pass  # Não oferece substituir uma etapa que a política não pode mostrar.
                 else:
@@ -269,6 +288,9 @@ def _publish(path: Path, content: bytes, cancel) -> None:
             temp.write(content)
             temp.flush()
             os.fsync(temp.fileno())
+        # Confirm bytes on disk before exposing the final name.
+        if _read(staged) != content:
+            raise BackupError('INTEGRIDADE')
         _cancel_if_requested(cancel)
         if os.name == 'nt':
             os.rename(staged, path)  # No Windows, falha se o destino já existe.
@@ -335,15 +357,23 @@ class PortableBackup:
             review = _export_review(self.vault.backup_settings_snapshot(), cancel)
             _cancel_if_requested(cancel)
             counts.update(preferencias=len(review.preferences), drivers=len(review.odbc_drivers),
-                          prompts=sum(item.candidate is not None for item in review.prompts), omitidos=review.omitted)
+                          prompts=len(review.prompts),
+                          sinalizados=sum(item.rejection == 'REVISAO' for item in review.prompts),
+                          omitidos=review.omitted)
             return review
 
-    def export(self, directory: Path, filename: str, data: BackupData, cancel=None) -> None:
+    def export(self, directory: Path, filename: str, data: BackupData, cancel=None, *, approved_reviews=()) -> ExportResult:
         with self._operation('publicar_backup') as counts:
             _cancel_if_requested(cancel)
-            content, clean = encode_backup(data)
+            content, clean = encode_backup(data, approved_reviews=approved_reviews)
+            # Verify the actual serialized representation before atomic publication.
+            decoded = decode_backup(content)
+            if decoded != clean:
+                raise BackupError('INTEGRIDADE')
             _publish(Path(directory) / _filename(filename), content, cancel)
-            counts.update(preferencias=len(clean.preferences), drivers=len(clean.odbc_drivers), prompts=len(clean.prompts))
+            result = ExportResult(len(decoded.preferences), len(decoded.odbc_drivers), len(decoded.prompts))
+            counts.update(preferencias=result.preferences, drivers=result.odbc_drivers, prompts=result.prompts)
+            return result
 
     def analyze(self, path: Path, cancel=None) -> RestorePlan:
         with self._operation('analisar_backup') as counts:
@@ -367,7 +397,7 @@ class PortableBackup:
                 raise BackupError('SELECAO')
             # Entradas externas já foram validadas na análise. A aplicação valida novamente
             # e recalcula identidades e conflitos sob o mesmo lock que protege o commit.
-            if validate_payload(plan.data.payload()) != plan.data:
+            if validate_payload(plan.data.payload(), allow_review=True) != plan.data:
                 raise BackupError('FORMATO')
 
             def merge(snapshot):
