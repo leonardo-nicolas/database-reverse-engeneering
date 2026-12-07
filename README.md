@@ -1,12 +1,14 @@
 # Assistente de Engenharia Reversa
 
+O DBRE 1.3.0 está em [homologação](docs/RELATORIO_HOMOLOGACAO_DBRE_1_3_0.md). O núcleo inclui Flet, SQLite, SQLCipher, o cofre e as exportações. Para outros SGBDs ou SSH/proxy, use **Configurações → Drivers Python**. A [documentação de drivers](docs/DRIVERS_SOB_DEMANDA.md) descreve instalação, reparo, remoção e requisitos de cada plataforma.
+
 **Database Reverse Engineering Assistant (DBRE)** é um aplicativo desktop independente para inventariar e documentar bancos de dados. Catalogar tabelas, colunas, views, índices, relacionamentos e rotinas ajuda a entender regras de negócio e a preparar metadados para análise humana ou por IA. A interface usa Flet e consulta as origens em leitura.
 
-O pacote Python é `dbre`. O nome sugerido para um repositório público futuro é `database-reverse-engineering-assistant`.
+O pacote Python é `dbre`. Repositório: https://github.com/leonardo-nicolas/database-reverse-engeneering.
 
-## Instalação: um único conjunto de dependências
+## Instalação: núcleo e drivers sob demanda
 
-Use CPython 3.11 ou superior com wheels compatíveis dos drivers. Para o build distribuível, use CPython 3.14 estável de 64 bits. Os drivers fazem parte de `requirements.txt` e `pyproject.toml`.
+Use CPython 3.11 ou superior com wheels compatíveis dos drivers. Para o build distribuível, use CPython 3.14 estável de 64 bits. O núcleo está em `requirements.txt`. Os drivers Python são opcionais e podem ser obtidos na guia Configurações → Drivers Python. Para desenvolvimento e homologação, `requirements-drivers.txt` permite instalar o conjunto completo na venv, após revisar os termos dos fornecedores. Esse arquivo não integra o build distribuível.
 
 ```powershell
 # Windows / PowerShell 7
@@ -23,6 +25,12 @@ python3 -m venv .venv
 ```
 
 Também há `iniciar.ps1` e `iniciar.sh`. Firebird pode exigir `fbclient`, Oracle 11g requer Instant Client em modo Thick, e o fallback ODBC do SQL Server 2008 R2 exige um driver ODBC nativo. `sqlcipher3` requer wheel compatível com o Python e o sistema. Os scripts de build preparam a entrada auditada do Flet e usam o ícone de banco de dados de `assets/icon.svg`. [Compilação e instalador](BUILD-README.md)
+
+## Gerenciamento de componentes e ajuda
+
+Cada perfil de usuário baixa diretamente do PyPI os wheels oficiais dos drivers opcionais. O DBRE prepara e verifica os pacotes, apresenta os avisos legais e instala somente após confirmação. No Windows, a pasta é LocalAppData/AssistenteEngenhariaReversa/drivers_python, segregada por ABI. O primeiro carregamento usa a mesma sessão do aplicativo; versões ou bibliotecas nativas já carregadas não são substituídas em memória. O auxiliar Python/pip também é obtido por usuário quando necessário (Windows CPython 3.14).
+
+A janela **Ajuda**, depois da engrenagem, contém as guias Ajuda (Markdown), Licenças de terceiros (grid com filtro, paginação e modais de textos) e Sobre. Os componentes nativos externos continuam sujeitos aos procedimentos oficiais. A auditoria de licenciamento da versão anterior não libera o novo MSI: refaça a verificação dos binários e avisos restantes antes da distribuição.
 
 ## Inicialização do aplicativo
 

@@ -17,9 +17,8 @@
     <Binary Id="DBRERemoveBanner" SourceFile="$(var.BrandingDir)\banner-remove.bmp" />
     <Binary Id="DBREDialog" SourceFile="$(var.BrandingDir)\dialog.bmp" />
     <Binary Id="DBRERemoveDialog" SourceFile="$(var.BrandingDir)\dialog-remove.bmp" />
-    <!-- UI-only immediate actions; delegate to the interactive Windows shell without elevation. -->
+    <!-- Launch the application from the interactive Windows shell without elevation. -->
     <CustomAction Id="DBRELaunchApp" BinaryRef="Wix4UtilCA_$(sys.BUILDARCHSHORT)" DllEntry="WixUnelevatedShellExec" Execute="immediate" Return="ignore" />
-    <CustomAction Id="DBREOpenNotes" BinaryRef="Wix4UtilCA_$(sys.BUILDARCHSHORT)" DllEntry="WixUnelevatedShellExec" Execute="immediate" Return="ignore" />
     <?if $(var.HasLicense) = 1 ?>
     <Property Id="DBRE_ACCEPT_LICENSE" Secure="yes" />
     <Launch Condition="Installed OR DBRE_ACCEPT_LICENSE = 1" Message="A aceitação da licença é necessária para instalar. Em instalação silenciosa, use DBRE_ACCEPT_LICENSE=1 somente após aceitar os termos." />

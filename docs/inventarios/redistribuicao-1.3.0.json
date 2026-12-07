@@ -1,0 +1,11 @@
+{
+  "versao": "1.3.0",
+  "decisao": "BLOQUEADO",
+  "obrigacoes": [
+    {"item": "Titularidade e licença do código e ativos originais", "situacao": "INDETERMINADO"},
+    {"item": "Direitos de redistribuição do runtime Visual C++", "situacao": "INDETERMINADO"},
+    {"item": "Avisos, fontes correspondentes e termos de Flutter, Certifi e bibliotecas nativas", "situacao": "APROVADO COM CONDIÇÕES"},
+    {"item": "Ações WiX incorporadas, fontes correspondentes, avisos e incidência da OSMF", "situacao": "APROVADO COM CONDIÇÕES"}
+  ],
+  "artefatos_aprovados": {}
+}

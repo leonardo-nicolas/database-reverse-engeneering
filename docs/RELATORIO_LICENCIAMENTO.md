@@ -1,4 +1,22 @@
-# Auditoria de licenciamento do DBRE 1.2.1
+# Auditoria de licenciamento do DBRE
+
+## DBRE 1.3.0 · classificação de redistribuição
+
+**Publicação bloqueada.** A auditoria do payload Windows não encontrou IBM CLI, GSKit ou os drivers opcionais selecionados. Os binários de laboratório continuam sujeitos à comprovação de redistribuição dos CRTs, ao fechamento de avisos e fontes correspondentes e à revisão da titularidade do código e dos ativos. A Apache-2.0 segue como proposta.
+
+Os bytes dos avisos do acervo recuperado foram confrontados com 188 SHA-256. Foram recuperados os finais de linha originais de 18 avisos e as cópias exatas do texto Pillow e do NOTICES do Flutter. A atribuição SQLCipher coincide byte a byte com o texto upstream catalogado para 4.20.0. O motor reportou 4.20.0 em memória. [Licença original do SQLCipher 4.20.0](https://github.com/sqlcipher/sqlcipher/blob/v4.20.0/LICENSE.md)
+
+A auditoria técnica registra separadamente uso, obtenção via fornecedor, instalação local e redistribuição. O PyPI é canal documentado para a instalação do mssql-python com os pacotes acompanhantes e para o ibm_db com CLI nas plataformas elegíveis. O aplicativo mostra os documentos originais e preserva o aceite requerido pelo fornecedor. Os termos de distribuição de ODBC, VC Runtime, IBM CLI e GSKit continuam específicos dos respectivos binários. [Instalação Microsoft](https://learn.microsoft.com/en-us/sql/connect/python/mssql-python/installation) · [Instalação IBM](https://github.com/ibmdb/python-ibmdb/blob/master/INSTALL.md)
+
+O código do WiX permanece sob MS-RL. A incidência de OSMF para uso da ferramenta e a entrega de fonte e avisos para as ações incluídas no MSI são avaliações separadas. O conjunto de fontes correspondentes, as condições aplicáveis de CRT e MPL e o fechamento dos avisos do Flutter permanecem pendentes. [MS-RL WiX 7.0.1](https://github.com/wixtoolset/wix/blob/v7.0.1/LICENSE.TXT) · [OSMF WiX 7.0.1](https://github.com/wixtoolset/wix/blob/v7.0.1/OSMFEULA.txt) · [MPL 2.0](https://www.mozilla.org/en-US/MPL/2.0/) · [REDIST Visual Studio](https://learn.microsoft.com/en-us/visualstudio/releases/2026/redistribution)
+
+No Certifi 2026.11.20, o SHA-256 da distribuição de código-fonte conferiu com o publicado pelo PyPI. O bundle `cacert.pem` coincide byte a byte com o payload final e o LICENSE coincide com o acervo. A comunicação da disponibilidade da fonte e da licença aos destinatários ainda integra as condições de distribuição. [Arquivos oficiais do Certifi 2026.11.20](https://pypi.org/project/certifi/2026.11.20/#files)
+
+O Oracle Instant Client Basic Light 23.26.4 x64 foi obtido separadamente para a homologação Thick. O `BASIC_LITE_LICENSE` dessa distribuição traz os termos Oracle Free Distribution, Hosting, and Use 1.0. Para eventual redistribuição sob esses termos, a licença condiciona a entrega à versão inalterada, à inclusão do contrato, à preservação de avisos, às regras de cobrança e de exportação. O cliente OCI utilizado e o servidor Oracle Free do laboratório ficaram fora do MSI. [Download e SHA-256 Oracle](https://www.oracle.com/uk/database/technologies/instant-client/winx64-64-downloads.html) · [Termos Oracle Free](https://www.oracle.com/downloads/licenses/oracle-free-license.html)
+
+A auditoria técnica retornou zero erros e zero alertas para o payload de 1.815 arquivos. A verificação de redistribuição retornou código 2 por falta de autorização para o SHA-256 do MSI. A matriz registra também as condições aplicáveis à eventual distribuição do código e dos ativos. [Matriz atualizada](MATRIZ_REDISTRIBUICAO.md) · [Decisão de redistribuição](inventarios/redistribuicao-1.3.0.json)
+
+## Histórico da auditoria DBRE 1.2.1
 
 **Conclusão para os binários Windows atuais: NÃO REDISTRIBUÍVEL no formato auditado.** O conjunto IBM CLI contém arquivos fora da relação autorizada. O formato atual do ODBC Microsoft, parte do runtime Visual C++ e a entrega de fontes e avisos também têm pendências. Ambos os MSIs contêm o mesmo payload nesses pontos. **A Apache-2.0 para o código original do DBRE permanece uma proposta pendente de autorização expressa.**
 

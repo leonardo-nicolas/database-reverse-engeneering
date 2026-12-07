@@ -1,30 +1,17 @@
-# Dependências completas da aplicação e todos os drivers Python suportados.
+# Core only. Optional drivers are fetched on demand in the current user's profile.
 flet>=1.0,<1.2
-mssql-python>=1.19,<2
 XlsxWriter>=3.2,<4
 odfpy>=1.4,<2
 
-# Drivers suportados (instalados junto à aplicação; nenhum ODBC obrigatório)
-PyMySQL>=1.1,<2
-psycopg2-binary>=2.9,<3
-fdb>=2,<3
-firebird-driver>=1.10,<3
-oracledb>=2,<4
-ibm_db>=3.2,<4
-pyodbc>=5.2,<7
-
-# Cofre de configurações obrigatório para persistência
+# Mandatory security and encrypted storage. Never fall back to plaintext.
 platformdirs>=4,<5
 keyring>=25,<27
-cryptography>=43
+# PyMySQL RSA requires >=46.0.7. MSAL 1.39.0 (SQL Server) requires <51.
+cryptography>=46.0.7,<51
 sqlcipher3>=0.6.2,<1
-
-# Roteamento TCP: SSH em múltiplos saltos e proxy SOCKS4/5/HTTP CONNECT
-paramiko>=3.5,<5
-PySocks>=1.7,<2
 secretstorage>=3.3,<4; sys_platform == "linux"
 
-# Atualização de clientes nativos
+# Official native-client downloads, verification and wheel compatibility.
 requests>=2.32,<3
 beautifulsoup4>=4.12,<5
 packaging>=24,<27

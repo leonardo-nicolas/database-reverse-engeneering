@@ -6,6 +6,7 @@ param(
     [string]$LicenseFile,
     [string]$ReleaseNotesFile,
     [string]$LogDirectory,
+    [switch]$ParaDistribuicao,
     [switch]$NoPause
 )
 $ErrorActionPreference = 'Stop'
@@ -43,7 +44,7 @@ function Read-InstallerText([string]$Path) {
     if ($text -match '[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]') { throw 'Arquivo TXT contém caracteres de controle inválidos.' }
     return $text
 }
-function ConvertTo-LicenseRtf([string]$Text) {
+function ConvertTo-InstallerRtf([string]$Text) {
     $buffer = New-Object System.Text.StringBuilder
     [void]$buffer.Append('{\rtf1\ansi\ansicpg1252\uc1\deff0{\fonttbl{\f0\fnil Segoe UI;}}\f0\fs18 ')
     $normalized = $Text.Replace("`r`n", "`n").Replace("`r", "`n")
@@ -148,7 +149,7 @@ try {
     if ($Version -notmatch '^(0|[1-9][0-9]{0,2})\.(0|[1-9][0-9]{0,2})\.(0|[1-9][0-9]{0,4})$') { throw 'Versão MSI inválida. Informe três componentes numéricos, ex.: 1.2.0.' }
     $parts = $Version.Split('.')
     if ([int]$parts[0] -gt 255 -or [int]$parts[1] -gt 255 -or [int]$parts[2] -gt 65535) { throw 'Versão MSI fora do limite 255.255.65535.' }
-    if ([version]$Version -lt [version]'1.2.1') { throw 'A família neutralizada exige versão MSI 1.2.1 ou superior para atualizar instalações anteriores.' }
+    if ([version]$Version -lt [version]'1.3.0') { throw 'O perfil de drivers sob demanda exige versão MSI 1.3.0 ou superior; não reutilize o ProductCode anterior.' }
     if (-not $BuildDir) { throw 'Pasta de build não informada.' }
     $sourceItem = Get-Item -LiteralPath $BuildDir -Force
     if (-not $sourceItem.PSIsContainer -or ($sourceItem.Attributes -band [IO.FileAttributes]::ReparsePoint)) { throw 'A origem deve ser um diretório real, sem junction/symlink.' }
@@ -159,14 +160,21 @@ try {
         if (-not (Test-Path -LiteralPath $path -PathType Leaf)) { throw "Build incompleto: $required ausente." }
         Assert-X64 $path
     }
+    $exeVersion = (Get-Item -LiteralPath (Join-Path $source $expected[0])).VersionInfo
+    $payloadVersion = '{0}.{1}.{2}' -f $exeVersion.ProductMajorPart,$exeVersion.ProductMinorPart,$exeVersion.ProductBuildPart
+    if ($payloadVersion -ne $Version) { throw "O executável declara $payloadVersion e o MSI foi solicitado para $Version." }
     if (-not (Test-Path -LiteralPath (Join-Path $source 'data') -PathType Container)) { throw 'Build incompleto: pasta data ausente.' }
     $python = Join-Path $projectRoot '.venv\Scripts\python.exe'
     if (-not (Test-Path -LiteralPath $python -PathType Leaf)) {
         throw 'Prepare a .venv do projeto para executar a auditoria obrigatória do payload.'
     }
+    $manifestCheck = Join-Path $projectRoot 'scripts\enable_windows_long_paths.py'
+    & $python -B -I -X utf8 $manifestCheck (Join-Path $source $expected[0]) --check
+    if ($LASTEXITCODE -ne 0) { throw 'O manifesto Windows do build não suporta caminhos longos. Gere um novo build.' }
     $audit = Join-Path $projectRoot 'scripts\auditar_publicacao.py'
     & $python -I -X utf8 $audit --root $source --mode payload
     if ($LASTEXITCODE -ne 0) { throw 'A auditoria do payload Flet bloqueou o MSI.' }
+    Write-Warning 'MSI para homologacao. A exclusao dos drivers opcionais nao comprova as licencas do runtime, CRT, Flutter, SQLCipher, MPL e WiX. Nao publicar antes de nova auditoria.'
     $package = Join-Path $PSScriptRoot 'installer\Package.wxs'
     $ui = Join-Path $PSScriptRoot 'installer\ScopeUI.wxs'
     $localization = Join-Path $PSScriptRoot 'installer\ScopeFix.pt-BR.wxl'
@@ -226,7 +234,7 @@ try {
         & $python -I -X utf8 $audit --root $source --mode payload --extra-text $LicenseFile
         if ($LASTEXITCODE -ne 0) { throw 'A auditoria bloqueou o texto de licença ou o payload.' }
         $licenseText = Read-InstallerText $LicenseFile
-        [IO.File]::WriteAllText($licenseRtf, (ConvertTo-LicenseRtf $licenseText), [Text.Encoding]::ASCII)
+        [IO.File]::WriteAllText($licenseRtf, (ConvertTo-InstallerRtf $licenseText), [Text.Encoding]::ASCII)
         $hasLicense = 1
         Write-Host '📄 Licença TXT incluída; a aceitação será solicitada antes da instalação.'
     } else {
@@ -257,7 +265,9 @@ Estas notas descrevem o instalador, não um changelog completo da aplicação Fl
     }
     # A BOM is intentional for compatibility with older Windows text editors.
     [IO.File]::WriteAllText($notesFile, $notes, (New-Object System.Text.UTF8Encoding($true)))
-    foreach ($path in @($branding, $licenseRtf, $notesFile)) {
+    $notesRtf = Join-Path $buildWork 'release-notes.rtf'
+    [IO.File]::WriteAllText($notesRtf, (ConvertTo-InstallerRtf $notes), [Text.Encoding]::ASCII)
+    foreach ($path in @($branding, $licenseRtf, $notesFile, $notesRtf)) {
         if ($path.Contains('$(') -or $path.Contains('!(')) { throw 'Caminho contém sintaxe reservada ao WiX.' }
     }
     # WXS gerado, com identidade estável por caminho relativo e arquivos individuais.
@@ -311,7 +321,7 @@ Estas notas descrevem o instalador, não um changelog completo da aplicação Fl
     $oldPreference = $ErrorActionPreference
     try {
         $ErrorActionPreference = 'Continue'
-        & $compiler build -arch x64 -culture pt-BR -loc $localization -ext WixToolset.UI.wixext/7.0.1 -ext WixToolset.Util.wixext/7.0.1 -d "BrandingDir=$branding" -d "HasLicense=$hasLicense" -d "LicenseRtf=$licenseRtf" -d "NotesFile=$notesFile" -d "ReleaseVersion=$Version" -d "ReleaseProductCode=$productCode" -out $artifact $package $ui $generated 2>&1 | ForEach-Object {
+        & $compiler build -arch x64 -culture pt-BR -loc $localization -ext WixToolset.UI.wixext/7.0.1 -ext WixToolset.Util.wixext/7.0.1 -d "BrandingDir=$branding" -d "HasLicense=$hasLicense" -d "LicenseRtf=$licenseRtf" -d "NotesFile=$notesFile" -d "NotesRtf=$notesRtf" -d "ReleaseVersion=$Version" -d "ReleaseProductCode=$productCode" -out $artifact $package $ui $generated 2>&1 | ForEach-Object {
             $line = $_.ToString()
             $compilerWriter.WriteLine($line)
             $compilerWriter.Flush()
@@ -356,6 +366,10 @@ Estas notas descrevem o instalador, não um changelog completo da aplicação Fl
         }
     }
     $hash = (Get-FileHash -LiteralPath $artifact -Algorithm SHA256).Hash.ToLowerInvariant()
+    if ($ParaDistribuicao) {
+        & $python -B -I -X utf8 (Join-Path $projectRoot 'scripts\auditar_redistribuicao.py') --version $Version $artifact
+        if ($LASTEXITCODE -ne 0) { throw 'A barreira de redistribuição bloqueou o MSI.' }
+    }
     $hash | Set-Content -LiteralPath "$artifact.sha256" -Encoding ASCII
     New-Item -ItemType Directory -Path $outDir | Out-Null
     $published = Join-Path $outDir $artifactName

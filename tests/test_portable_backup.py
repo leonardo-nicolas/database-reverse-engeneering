@@ -397,7 +397,7 @@ class BackupTabTests(BackupVaultFixture, unittest.IsolatedAsyncioTestCase):
         dialog = page.dialogs[-1]
         bar, views = dialog.content.content.content.controls
         self.assertEqual([tab.label for tab in bar.tabs],
-                         ['Geral', 'Prompt IA', 'Conexões salvas', 'Atualizações', 'Backup'])
+                         ['Geral', 'Prompt IA', 'Conexões salvas', 'Atualizações', 'Drivers Python', 'Backup'])
         return page, views.controls[-1].content
 
     async def test_export_review_import_confirmation_and_live_refresh(self):

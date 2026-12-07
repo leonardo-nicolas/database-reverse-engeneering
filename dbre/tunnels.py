@@ -64,10 +64,8 @@ def _port(value: Any) -> int:
 def _tcp_socket(host: str, port: int, proxy: dict[str, Any]) -> socket.socket:
     if proxy.get('kind', 'none') == 'none':
         return socket.create_connection((host, port), timeout=20)
-    try:
-        import socks
-    except ImportError as exc:
-        raise RuntimeError('PySocks é obrigatório para conexões via proxy.') from exc
+    from .optional_drivers import MANAGER
+    socks = MANAGER.require('socks')
     types = {'socks5': socks.SOCKS5, 'socks4': socks.SOCKS4, 'http': socks.HTTP}
     conn = socks.socksocket()
     conn.settimeout(20)
@@ -149,11 +147,13 @@ class RouteSession:
         try:
             hops = self.profile.ssh_hops
             proxy = self.profile.proxy or {}
+            if proxy.get('kind', 'none') != 'none':
+                # Diagnose a missing optional proxy module before starting a listener.
+                from .optional_drivers import MANAGER
+                MANAGER.require('socks')
             if hops:
-                try:
-                    import paramiko
-                except ImportError as exc:
-                    raise RuntimeError('Paramiko é obrigatório para conexões SSH.') from exc
+                from .optional_drivers import MANAGER
+                paramiko = MANAGER.require('paramiko')
                 previous = None
                 for hop in hops:
                     client = paramiko.SSHClient()

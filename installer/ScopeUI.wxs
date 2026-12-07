@@ -171,15 +171,25 @@
         <Control Id="RemoveTitle" Type="Text" X="135" Y="18" Width="220" Height="48" Transparent="yes" Text="{\WixUI_Font_Bigger}Desinstalação concluída" Hidden="yes" ShowCondition="REMOVE~=&quot;ALL&quot; OR WixUI_InstallMode = &quot;Remove&quot;" />
         <Control Id="Description" Type="Text" X="135" Y="72" Width="220" Height="53" Transparent="yes" Text="A operação foi concluída. Seus dados pessoais e credenciais permanecem separados dos arquivos do aplicativo." />
         <Control Id="LaunchApp" Type="CheckBox" X="135" Y="136" Width="220" Height="25" Property="DBRE_OPEN_APP" CheckBoxValue="1" Hidden="yes" ShowCondition="NOT Installed AND NOT (REMOVE~=&quot;ALL&quot; OR WixUI_InstallMode = &quot;Remove&quot;)" Text="Abrir o Assistente de Engenharia Reversa" />
-        <Control Id="OpenNotes" Type="CheckBox" X="135" Y="165" Width="220" Height="22" Property="DBRE_OPEN_NOTES" CheckBoxValue="1" Hidden="yes" ShowCondition="NOT Installed AND NOT (REMOVE~=&quot;ALL&quot; OR WixUI_InstallMode = &quot;Remove&quot;)" Text="Abrir notas de versão" />
-        <Control Id="LaunchNote" Type="Text" X="135" Y="190" Width="220" Height="38" Transparent="yes" Hidden="yes" ShowCondition="NOT Installed AND NOT (REMOVE~=&quot;ALL&quot; OR WixUI_InstallMode = &quot;Remove&quot;)" Text="A abertura será solicitada ao shell do usuário, sem elevação. Se necessário, use o Menu Iniciar." />
+        <Control Id="OpenNotes" Type="PushButton" X="135" Y="165" Width="123" Height="22" Hidden="yes" ShowCondition="NOT Installed AND NOT (REMOVE~=&quot;ALL&quot; OR WixUI_InstallMode = &quot;Remove&quot;)" Text="Abrir notas de versão">
+          <Publish Event="SpawnDialog" Value="DBREReleaseNotesDlg" />
+        </Control>
         <Control Id="BottomLine" Type="Line" X="0" Y="234" Width="370" Height="0" />
         <Control Id="Finish" Type="PushButton" X="286" Y="242" Width="66" Height="18" Default="yes" Cancel="yes" Text="Concluir">
           <Publish Property="WixUnelevatedShellExecTarget" Value="[#MainExe]" Order="1" Condition="DBRE_OPEN_APP = 1 AND NOT Installed AND NOT (REMOVE~=&quot;ALL&quot; OR WixUI_InstallMode = &quot;Remove&quot;)" />
           <Publish Event="DoAction" Value="DBRELaunchApp" Order="2" Condition="DBRE_OPEN_APP = 1 AND NOT Installed AND NOT (REMOVE~=&quot;ALL&quot; OR WixUI_InstallMode = &quot;Remove&quot;)" />
-          <Publish Property="WixUnelevatedShellExecTarget" Value="[#DBREReleaseNotes]" Order="3" Condition="DBRE_OPEN_NOTES = 1 AND NOT Installed AND NOT (REMOVE~=&quot;ALL&quot; OR WixUI_InstallMode = &quot;Remove&quot;)" />
-          <Publish Event="DoAction" Value="DBREOpenNotes" Order="4" Condition="DBRE_OPEN_NOTES = 1 AND NOT Installed AND NOT (REMOVE~=&quot;ALL&quot; OR WixUI_InstallMode = &quot;Remove&quot;)" />
           <Publish Event="EndDialog" Value="Return" Order="999" />
+        </Control>
+      </Dialog>
+      <Dialog Id="DBREReleaseNotesDlg" Width="370" Height="270" Title="[ProductName] - Notas de versão">
+        <Control Id="Banner" Type="Bitmap" X="0" Y="0" Width="370" Height="44" TabSkip="no" Text="DBREBanner" />
+        <Control Id="Title" Type="Text" X="18" Y="12" Width="290" Height="21" Transparent="yes" Text="{\WixUI_Font_Bigger}Notas de versão" />
+        <Control Id="NotesText" Type="ScrollableText" X="18" Y="53" Width="334" Height="169" Sunken="yes" TabSkip="no">
+          <Text SourceFile="$(var.NotesRtf)" />
+        </Control>
+        <Control Id="BottomLine" Type="Line" X="0" Y="234" Width="370" Height="0" />
+        <Control Id="Close" Type="PushButton" X="286" Y="242" Width="66" Height="18" Default="yes" Cancel="yes" Text="Fechar">
+          <Publish Event="EndDialog" Value="Return" />
         </Control>
       </Dialog>
       <DialogRef Id="ErrorDlg" />

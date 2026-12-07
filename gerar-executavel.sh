@@ -146,7 +146,7 @@ fi
 [ -x "$FLET" ] || fail 'Flet CLI ausente no ambiente de build.'
 "$VPY" -I -c "$probe"
 "$VPY" -m pip check
-"$VPY" -c "import flet, sqlcipher3.dbapi2, keyring, paramiko, mssql_python, pymysql, psycopg2, fdb, firebird.driver, oracledb, ibm_db, pyodbc; print('Imports obrigatorios OK')"
+"$VPY" -c "import flet, sqlcipher3.dbapi2, keyring, cryptography, requests, packaging, xlsxwriter, odf; print('Imports do nucleo OK')"
 TARGET="$ROOT/dist/$PLATFORM-$ARCH"
 mkdir -p "$TARGET"
 # Saída inédita: não remove builds anteriores.
@@ -180,4 +180,4 @@ PY
 fi
 "$VPY" -I -X utf8 "$AUDIT" --root "$OUT" --mode payload --finalize-payload
 step '✅' "Build concluído: $ARTIFACT"
-step '📁' "Distribua a pasta completa: $OUT"
+step '📁' "Artefato de homologacao (nao publicar sem nova auditoria de licencas): $OUT"

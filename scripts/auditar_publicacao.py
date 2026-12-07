@@ -5,6 +5,8 @@ from __future__ import annotations
 import argparse
 from dataclasses import dataclass
 import gzip
+import hashlib
+import json
 import io
 import ipaddress
 from pathlib import Path, PurePosixPath
@@ -23,20 +25,23 @@ MODULES = frozenset(name + '.py' for name in (
     'connectors', 'credential_binding', 'discovery', 'errors', 'export_selection', 'exports',
     'model', 'native_updates', 'portable_backup', 'prompts', 'saved_connections',
     'self_contained', 'service', 'settings', 'sqlite_catalog', 'startup', 'tunnels',
+    'optional_drivers', 'driver_ui', 'legal_info', 'help_ui',
 ))
 ASSETS = frozenset({
     'database.ico', 'database.png', 'icon.png', 'icon.svg', 'icon_windows.ico',
+    'AJUDA.md', 'SQLCipher-LICENSE.txt',
 })
 SQL = frozenset({
     'Firebird_2_0_Contagem_Exata.sql', 'Firebird_2_1_5_6_Contagem_Exata.sql',
     'Oracle_11g_23ai_Diagnostico_Catalogo_Schemas.sql',
 })
 REQUIRED = APP_FILES | {'assets/' + name for name in ASSETS}
+GENERATED_LEGAL = frozenset({'assets/LEGAL-CATALOG.json', 'assets/PROJECT-LICENSE.txt'})
 LOCAL_DIRS = frozenset({
     '.git', '.venv', 'venv', '.local', '.private', '.agents', '.codex', '.nox', '.tox',
     '.vscode', '.vs', '.idea', '__pycache__', '.pytest_cache', '.ruff_cache', '.mypy_cache',
     '.flet', 'build', 'dist', 'installer-output', 'exportacoes', 'evidencias', 'native_clients',
-    'posinstalacao', '.ssh', '.aws', '.azure', '.kube',
+    'posinstalacao', 'drivers_python', '.ssh', '.aws', '.azure', '.kube',
 })
 PRIVATE_EXT = frozenset({
     '.db', '.sqlite', '.sqlite3', '.fdb', '.fbk', '.keycheck', '.env', '.pem', '.key', '.pub',
@@ -93,7 +98,7 @@ INTERNAL_NETWORKS = tuple(ipaddress.ip_network(net) for net in (
     '10.0.0.0/8', '172.16.0.0/12', '192.168.0.0/16', '100.64.0.0/10', '169.254.0.0/16',
     'fc00::/7', 'fe80::/10',
 ))
-VENDOR_CERTS = frozenset({'site-packages/certifi/cacert.pem', 'site-packages/certs/ibm_certs.pem'})
+VENDOR_CERTS = frozenset({'site-packages/certifi/cacert.pem'})
 DATEUTIL_TZ = 'site-packages/dateutil/zoneinfo/dateutil-zoneinfo.tar.gz'
 FLUTTER_NOTICES = 'data/flutter_assets/NOTICES.Z'
 LEGACY_TERMS = frozenset({
@@ -112,14 +117,38 @@ def runtime_path(name: str, *, compiled: bool = False) -> bool:
     if compiled and name.endswith('.pyc'):
         name = name[:-1]
     parts = name.split('/')
-    return (name in REQUIRED or (len(parts) == 2 and (
+    return (name in REQUIRED or name in GENERATED_LEGAL or (len(parts) == 2 and (
         (parts[0] == 'dbre' and parts[1] in MODULES)
         or (parts[0] == 'sql' and parts[1] in SQL)
     )))
 
 
+# Paths and distribution metadata, not textual mentions in help/licensing.
+# Keep the core SQLCipher and sqlite runtime: those are NOT optional.
+_OPTIONAL_DRIVER_PATH = re.compile(
+    r'(?:^|/)(?:mssql[_-]python(?:[_-](?:odbc|rs))?|ibm[_-]db(?:[_-]dbi)?|'
+    r'clidriver|pyodbc|pymysql|psycopg2(?:[_-]binary)?|fdb|firebird[_-](?:base|driver)|'
+    r'oracledb|paramiko|pysocks|bcrypt|pynacl|msal(?:[_-]extensions)?|azure[_-](?:core|identity))'
+    r'(?:[./_-]|$)|(?:^|/)(?:firebird|azure/(?:core|identity)|nacl|google/protobuf)(?:/|$)|'
+    r'(?:^|/)socks\.py(?:c)?$', re.I)
+_OPTIONAL_DLL = re.compile(
+    r'(?:^|/)(?:msodbcsql[^/]*|msodbcdiag[^/]*|mssql-auth|gsk[^/]*|db2cli[^/]*|'
+    r'(?:lib)?(?:fbclient|clntsh|pq)|oci)(?:[-.][^/]*)?'
+    r'(?:\.dll|\.so(?:\.[0-9.]+)?|\.dylib)(?:$|/)', re.I)
+
+
+def optional_driver_payload(name: str) -> bool:
+    if name.casefold().endswith('site-packages/urllib3/contrib/socks.py'):
+        return False
+    return bool(_OPTIONAL_DRIVER_PATH.search(name) or _OPTIONAL_DLL.search(name))
+
+
 def is_link(path: Path) -> bool:
-    return path.is_symlink() or (hasattr(path, 'is_junction') and path.is_junction())
+    try:
+        info = path.lstat()
+    except FileNotFoundError:
+        return False
+    return stat.S_ISLNK(info.st_mode) or bool(getattr(info, 'st_file_attributes', 0) & 0x400)
 
 
 def archive_kind(name: str) -> str:
@@ -293,6 +322,11 @@ class Audit:
         self.files += 1
         suffix = PurePosixPath(name).suffix.lower()
         leaf_name = name.split('!')[-1]
+        # This privacy audit also prevents accidental redistribution of the
+        # optional-driver profile, even in nested app ZIPs or reused builds.
+        if payload and optional_driver_payload(leaf_name):
+            self.issue('driver_opcional_no_payload', name)
+            return
         policy_name = re.sub(r'(?i)(^|/)lib/venv/', r'\1Lib/', leaf_name) if vendor else leaf_name
         if private_path(policy_name) and not (vendor and any(
                 leaf_name.lower().endswith(permit) for permit in VENDOR_CERTS)):
@@ -439,10 +473,53 @@ def scan(root: Path, mode: str) -> Audit:
             audit.file(name, path.stat().st_size, lambda: path.open('rb'), payload=mode == 'payload',
                        vendor=mode == 'payload' and vendor_path(name))
     if mode == 'source' and (root / '.git').exists():
+        for path in git_output(root, 'ls-files', '-z', '-ci', '--exclude-standard').split(b'\0'):
+            if path:
+                audit.issue('arquivo_ignorado_rastreado', path.decode('utf-8'))
         scan_index_differences(root, audit)
     if mode == 'payload' and not audit.application:
         audit.issue('payload_python_nao_identificado', '<distribuição>')
     return audit
+
+
+def prepare_legal_catalog(root: Path, target: Path) -> None:
+    """Copy only the manifest's public legal evidence, verifying the original bytes.
+
+    No paths from the private legal archive or current user's installed drivers
+    enter this build. Historical references remain explicitly labelled.
+    """
+    source = root / 'licenses'
+    manifest = source / 'MANIFESTO.json'
+    rows = []
+    if manifest.is_file():
+        if is_link(source) or is_link(manifest):
+            raise ValueError('Acervo legal redirecionado.')
+        entries = json.loads(manifest.read_text(encoding='utf-8'))['textos_publicaveis']
+        total = 0
+        for item in entries:
+            relative = PurePosixPath(item['arquivo'])
+            if relative.is_absolute() or '..' in relative.parts or '\\' in item['arquivo']:
+                raise ValueError('Caminho de aviso legal inválido.')
+            path = source.joinpath(*relative.parts)
+            if is_link(path) or path.resolve(strict=True) != path or not path.is_file():
+                raise ValueError('Aviso legal ausente ou redirecionado.')
+            data = path.read_bytes()
+            total += len(data)
+            if total > MAX_TEXT or hashlib.sha256(data).hexdigest() != item['sha256']:
+                raise ValueError('Hash ou tamanho de aviso legal divergente.')
+            if path.suffix.lower() == '.pdf':
+                # This public text catalog must not turn PDFs into garbled text.
+                continue
+            text = data.decode('utf-16' if data.startswith((b'\xff\xfe', b'\xfe\xff')) else 'utf-8-sig', errors='replace')
+            rows.append({**item, 'text': text})
+    (target / 'assets' / 'LEGAL-CATALOG.json').write_text(
+        json.dumps({'entries': rows, 'historical_reference': True}, ensure_ascii=False, indent=2),
+        encoding='utf-8')
+    license_path = root / 'LICENSE'
+    if license_path.is_file():
+        if is_link(license_path) or license_path.resolve(strict=True) != license_path:
+            raise ValueError('Licença principal redirecionada.')
+        shutil.copy2(license_path, target / 'assets' / 'PROJECT-LICENSE.txt')
 
 
 def prepare(root: Path, target: Path) -> Audit:
@@ -464,6 +541,7 @@ def prepare(root: Path, target: Path) -> Audit:
     if changed != 1:
         raise ValueError('Entrada Flet do staging não pôde ser configurada.')
     config.write_text(text, encoding='utf-8')
+    prepare_legal_catalog(root, target)
     return scan(target, 'stage')
 
 
@@ -484,7 +562,7 @@ def main(argv=None) -> int:
             if diagnostic.exists():
                 if not diagnostic.is_file() or diagnostic.resolve() != diagnostic:
                     raise ValueError('Log de diagnóstico redirecionado.')
-                diagnostic.unlink()
+                raise ValueError('Os clientes opcionais não podem compor a entrada do instalador.')
         audit = prepare(root, args.prepare.absolute()) if args.prepare else scan(root, args.mode)
         for path in args.extra_text:
             with path.open('rb') as stream:

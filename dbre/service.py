@@ -105,11 +105,11 @@ def _enrich_view_columns(conn, p: Profile, ds: Dataset):
     lê somente tipos/colunas, para não agregar nem operar sobre os LOBs.
     """
     if p.kind in ('firebird25','firebird3'):
-        sql = """SELECT rf.RDB$RELATION_NAME AS "Tabela",rf.RDB$FIELD_POSITION+1 AS "OrdemColuna",
-                rf.RDB$FIELD_NAME AS "Coluna",rf.RDB$DESCRIPTION AS "ComentarioColuna",
+        sql = """SELECT CAST(rf.RDB$RELATION_NAME AS VARCHAR(63)) AS "Tabela",rf.RDB$FIELD_POSITION+1 AS "OrdemColuna",
+                CAST(rf.RDB$FIELD_NAME AS VARCHAR(63)) AS "Coluna",rf.RDB$DESCRIPTION AS "ComentarioColuna",
                 f.RDB$FIELD_TYPE AS "TipoInterno",f.RDB$FIELD_LENGTH AS "TamanhoBytes",
-                f.RDB$CHARACTER_LENGTH AS "TamanhoMaximo",cs.RDB$CHARACTER_SET_NAME AS "CharsetColuna",
-                co.RDB$COLLATION_NAME AS "CollationColuna"
+                f.RDB$CHARACTER_LENGTH AS "TamanhoMaximo",CAST(cs.RDB$CHARACTER_SET_NAME AS VARCHAR(63)) AS "CharsetColuna",
+                CAST(co.RDB$COLLATION_NAME AS VARCHAR(63)) AS "CollationColuna"
             FROM RDB$RELATIONS r JOIN RDB$RELATION_FIELDS rf
               ON rf.RDB$RELATION_NAME=r.RDB$RELATION_NAME
             JOIN RDB$FIELDS f ON f.RDB$FIELD_NAME=rf.RDB$FIELD_SOURCE
@@ -313,7 +313,7 @@ def _list_count_tables(conn, p: Profile) -> list[tuple[str | None, str]]:
         'sqlite': """SELECT 'main' AS "Schema",name AS "Tabela" FROM main.sqlite_master
             WHERE type='table' AND name NOT LIKE 'sqlite_%' ORDER BY name""",
         'firebird25': """SELECT CAST(NULL AS VARCHAR(31)) AS "Schema",
-             TRIM(RDB$RELATION_NAME) AS "Tabela" FROM RDB$RELATIONS
+             CAST(RDB$RELATION_NAME AS VARCHAR(63)) AS "Tabela" FROM RDB$RELATIONS
              WHERE (RDB$SYSTEM_FLAG=0 OR RDB$SYSTEM_FLAG IS NULL)
              AND RDB$VIEW_BLR IS NULL AND RDB$EXTERNAL_FILE IS NULL
              ORDER BY RDB$RELATION_NAME""",

@@ -35,7 +35,7 @@ class PromptMarkdownUITests(unittest.TestCase):
             settings=page.dialogs[-1]
             tabs=settings.content.content
             bar,views=tabs.content.controls
-            self.assertEqual([t.label for t in bar.tabs],['Geral','Prompt IA','Conexões salvas','Atualizações','Backup'])
+            self.assertEqual([t.label for t in bar.tabs],['Geral','Prompt IA','Conexões salvas','Atualizações','Drivers Python','Backup'])
             self.assertGreater(settings.content.width,850)
             prompts=views.controls[1].content
             card=prompts.controls[2].controls[0].content

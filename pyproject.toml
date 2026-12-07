@@ -4,47 +4,57 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "dbre"
-version = "1.2.1"
+version = "1.3.0"
 description = "Database Reverse Engineering Assistant — inventário, documentação e análise de bancos de dados"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
     "flet>=1.0,<1.2",
-    "mssql-python>=1.19,<2",
     "XlsxWriter>=3.2,<4",
     "odfpy>=1.4,<2",
-    "PyMySQL>=1.1,<2",
-    "psycopg2-binary>=2.9,<3",
-    "fdb>=2,<3",
-    "firebird-driver>=1.10,<3",
-    "oracledb>=2,<4",
-    "ibm_db>=3.2,<4",
-    "pyodbc>=5.2,<7",
     "platformdirs>=4,<5",
     "requests>=2.32,<3",
     "beautifulsoup4>=4.12,<5",
     "packaging>=24,<27",
     "pefile>=2023.2.7; sys_platform == \"win32\"",
     "keyring>=25,<27",
-    "cryptography>=43",
+    "cryptography>=46.0.7,<51",
     "sqlcipher3>=0.6.2,<1",
-    "paramiko>=3.5,<5",
-    "PySocks>=1.7,<2",
     "secretstorage>=3.3,<4; sys_platform == \"linux\"",
 ]
+
+# Optional full development/laboratory environment. Flet builds only core.
+[project.optional-dependencies]
+drivers = [
+    "mssql-python==1.19.0",
+    "PyMySQL[rsa,ed25519]==1.2.4",
+    "psycopg2-binary==2.9.13",
+    "fdb==2.0.4",
+    "firebird-driver==2.1.2",
+    "oracledb==3.4.2",
+    "ibm_db==3.4.0",
+    "pyodbc==5.5.0",
+    "paramiko==4.0.0",
+    "PySocks==1.7.1",
+]
+
+[project.urls]
+Repository = "https://github.com/leonardo-nicolas/database-reverse-engeneering"
 
 [project.gui-scripts]
 dbre = "dbre.startup:run_desktop"
 
 [tool.setuptools]
-packages = ["dbre", "dbre.assets"]
+packages = ["dbre", "dbre.assets", "dbre.sql"]
 py-modules = ["app"]
 
 [tool.setuptools.package-dir]
 "dbre.assets" = "assets"
+"dbre.sql" = "sql"
 
 [tool.setuptools.package-data]
-"dbre.assets" = ["database.ico", "database.png", "icon.png", "icon.svg", "icon_windows.ico"]
+"dbre.assets" = ["database.ico", "database.png", "icon.png", "icon.svg", "icon_windows.ico", "AJUDA.md", "SQLCipher-LICENSE.txt", "LEGAL-CATALOG.json", "PROJECT-LICENSE.txt"]
+"dbre.sql" = ["*.sql"]
 
 [tool.flet]
 org = "org.dbre"
@@ -58,7 +68,7 @@ module = "app.py"
 exclude = [
     ".git", ".venv", ".agents", ".codex", ".local", ".private", ".vscode", ".idea",
     "build", "dist", "installer-output", "installer", "installer-assets", "scripts",
-    "tests", "examples", "docs", "homologacao_local", "exportacoes", "native_clients", "PosInstalacao",
+    "tests", "examples", "docs", "homologacao_local", "exportacoes", "native_clients", "drivers_python", "PosInstalacao",
     "**/__pycache__", "**/.env*", "**/*.db*", "**/*.sqlite*", "**/*.keycheck", "**/*.log",
     "**/*.pem", "**/*.key", "**/*.pfx", "**/*.p12", "**/*.sdrebackup", "**/*.dbrebackup",
 ]

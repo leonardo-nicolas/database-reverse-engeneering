@@ -40,6 +40,9 @@ else:
     from dbre.errors import public_error
     from dbre.credential_binding import SecretBinding, database_identity, ssh_identity, proxy_identity, route_identity
     from dbre.tunnels import validate_route, has_route, probe_ssh_hop, probe_proxy
+    from dbre.optional_drivers import MissingDriver
+    from dbre.driver_ui import DriverPanel, open_driver_dialog
+    from dbre.help_ui import open_help
 
 OPTIONS={
     'sqlserver':'SQL Server (2008 R2+)',
@@ -51,6 +54,12 @@ OPTIONS={
     'oracle':'Oracle legado (11g R2+)',
     'db2':'IBM Db2 LUW',
     'sqlite':'SQLite / SQLCipher',
+}
+
+ENGINE_DRIVERS = {
+    'sqlserver': 'mssql', 'firebird25': 'fdb', 'firebird3': 'firebird',
+    'mysql': 'mysql', 'mariadb': 'mysql', 'postgresql': 'postgres',
+    'oracle': 'oracle', 'db2': 'db2',
 }
 
 PREVIEW_COLUMNS={
@@ -479,6 +488,7 @@ def main(page: ft.Page, startup: MainStartupData | None = None):
         is_oracle=kind=='oracle'
         is_sqlserver=kind=='sqlserver'
         is_discoverable=kind in DISCOVERABLE
+        engine_driver.visible = kind in ENGINE_DRIVERS
         if not initializing:
             if is_fb:
                 library_suggestions('firebird')
@@ -596,6 +606,8 @@ def main(page: ft.Page, startup: MainStartupData | None = None):
         except Exception as exc:
             conn_status.value='Falha ao listar bancos.'
             error(public_error(exc))
+            if isinstance(exc, MissingDriver):
+                open_driver_dialog(page, exc.key)
         finally:
             current['busy']=False
             page.update()
@@ -697,11 +709,15 @@ def main(page: ft.Page, startup: MainStartupData | None = None):
             message=str(exc) if isinstance(exc,NativeLibraryError) else public_error(exc)
             error(message)
             conn_status.value='Falha na conexão final: '+message
+            if isinstance(exc, MissingDriver):
+                open_driver_dialog(page, exc.key)
         finally:
             current['busy']=False
             page.update()
 
     file_btn=ft.Button('Procurar arquivo...',icon=ft.Icons.FOLDER_OPEN,on_click=browse_db)
+    engine_driver = ft.TextButton('Driver Python', icon=ft.Icons.EXTENSION_OUTLINED,
+                                 on_click=lambda _: open_driver_dialog(page, ENGINE_DRIVERS.get(engine.value)))
     fbclient_btn=ft.Button('Selecionar fbclient...',icon=ft.Icons.FOLDER_OPEN,on_click=browse_fbclient)
     oracle_client_btn=ft.Button('Selecionar diretório...',icon=ft.Icons.FOLDER_OPEN,on_click=browse_oracle_client)
     oracle_dll_btn=ft.Button('Selecionar arquivo OCI...',icon=ft.Icons.FOLDER_OPEN,on_click=browse_oracle_dll)
@@ -936,6 +952,8 @@ def main(page: ft.Page, startup: MainStartupData | None = None):
                     proxy_host.suggestions=suggestions(p.get('host') for p in proxy_saved)+saved_aliases('proxy',proxy_saved)
             except Exception as exc:
                 proxy_test_status.value='❌ Proxy: '+public_error(exc)
+                if isinstance(exc, MissingDriver):
+                    open_driver_dialog(page, exc.key)
             page.update()
 
         hop_syncers=[]
@@ -1092,6 +1110,8 @@ def main(page: ft.Page, startup: MainStartupData | None = None):
                             hop_host.suggestions=suggestions(p.get('host') for p in ssh_saved)+saved_aliases('ssh',ssh_saved)
                     except Exception as exc:
                         status.value=f'❌ Salto {upto}: {public_error(exc)}'
+                        if isinstance(exc, MissingDriver):
+                            open_driver_dialog(page, exc.key)
                     page.update()
 
                 def remove_hop(_,i=index):
@@ -1195,7 +1215,7 @@ def main(page: ft.Page, startup: MainStartupData | None = None):
         ft.Text('1 · Configurar conexão',size=23,weight=ft.FontWeight.BOLD),
         ft.Text('Para SQL Server, MySQL/MariaDB e PostgreSQL: identifique o servidor, busque os bancos e selecione o destino.'),
         ft.Row([engine,ft.Column([ft.Text('Servidor / IP',size=12),host],spacing=3),
-                ft.Column([ft.Text('Porta',size=12),port],spacing=3)],wrap=True),
+                ft.Column([ft.Text('Porta',size=12),port],spacing=3),engine_driver],wrap=True),
         history_search,history,remember,vault_status,recover_vault_button,
         ft.Row([ft.Column([ft.Text('Usuário',size=12),username],spacing=3),password,windows_auth],wrap=True),
         ft.Row([tls,trust_cert],wrap=True),
@@ -1874,7 +1894,7 @@ def main(page: ft.Page, startup: MainStartupData | None = None):
                 editor.controls.append(ft.Text('Nenhum prompt personalizado. Adicione uma etapa para começar.'))
         def add(_): draft.append({'title':'Nova etapa','body':''}); render_editor(); page.update()
         def save(_):
-            if backup_panel.busy:
+            if backup_panel.busy or driver_panel.busy:
                 return
             new={'engine':default_engine.value,'host':default_host.value,'output':default_output.value,
                  'cache':bool(cache.value),'theme':theme_choice.value or 'dark',
@@ -2155,19 +2175,22 @@ def main(page: ft.Page, startup: MainStartupData | None = None):
                 apply_library_suggestions('sqlserver_odbc',restored.driver_hints,[])
 
         backup_panel=BackupPanel(page,vault,apply_restored_backup,lambda: draft!=stages)
+        driver_panel=DriverPanel(page)
 
         def close_settings(_):
-            if not backup_panel.busy:
+            if not backup_panel.busy and not driver_panel.busy:
                 page.pop_dialog()
 
         sections=[ft.Container(padding=ft.Padding.only(top=8),content=control)
-                  for control in (general,prompts,saved,updates,backup_panel.view)]
+                  for control in (general,prompts,saved,updates,driver_panel.view,backup_panel.view)]
         tabs=ft.Tabs(length=len(sections),content=ft.Column([ft.TabBar([ft.Tab(label=label) for label in
-            ('Geral','Prompt IA','Conexões salvas','Atualizações','Backup')]),ft.TabBarView(sections,expand=True)],spacing=12))
+            ('Geral','Prompt IA','Conexões salvas','Atualizações','Drivers Python','Backup')]),ft.TabBarView(sections,expand=True)],spacing=12))
         page.show_dialog(ft.AlertDialog(modal=True,title=ft.Text('Configurações'),
             content=ft.Container(width=max(300,min(1180,(getattr(page,'width',None) or 1450)-110)),
                 height=max(240,min(740,(getattr(page,'height',None) or 920)-160)),content=tabs),
             actions=[ft.TextButton('Cancelar',on_click=close_settings),ft.Button('Salvar',on_click=save)]))
+        if hasattr(page, 'run_task'):
+            page.run_task(driver_panel.load)
 
     # Somente duas etapas de navegação. Exportação e Prompt são MODAIS da tela Explorar.
     export_dialog=ft.AlertDialog(
@@ -2236,8 +2259,11 @@ def main(page: ft.Page, startup: MainStartupData | None = None):
     page.scroll=ft.ScrollMode.AUTO
     page.bgcolor=None
     page.theme_mode=ft.ThemeMode.LIGHT if prefs.get('theme','dark')=='light' else ft.ThemeMode.DARK
+    async def show_help(_):
+        await open_help(page, native_root)
     page.appbar=ft.AppBar(title=ft.Text('Engenharia Reversa de Bancos'),bgcolor=ft.Colors.SURFACE_CONTAINER,
-        actions=[ft.IconButton(icon=ft.Icons.SETTINGS,tooltip='Configurações',on_click=open_settings)])
+        actions=[ft.IconButton(icon=ft.Icons.SETTINGS,tooltip='Configurações',on_click=open_settings),
+                 ft.IconButton(icon=ft.Icons.HELP_OUTLINE,tooltip='Ajuda e informações',on_click=show_help)])
     page.controls[:]=[ft.Column(controls=[nav,ft.Divider(),body],spacing=12,expand=True)]
     page.update()
     if vault and vault.recovery_notice:

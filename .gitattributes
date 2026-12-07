@@ -37,3 +37,6 @@
 *.db binary
 *.sqlite binary
 *.sqlite3 binary
+
+# These originals are covered by the byte hashes in licenses/MANIFESTO.json.
+licenses/** -text

@@ -26,6 +26,7 @@ Thumbs.db
 /exportacoes/
 /homologacao_local/evidencias/
 native_clients/
+drivers_python/
 PosInstalacao/
 config.db*
 *.db

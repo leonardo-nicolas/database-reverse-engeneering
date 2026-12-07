@@ -1,4 +1,28 @@
-# Matriz de redistribuição do DBRE 1.2.1
+# Matriz de redistribuição do DBRE
+
+## DBRE 1.3.0 · pacote Windows de homologação
+
+| Componente | Classificação para o pacote principal | Evidência ou condição |
+| --- | --- | --- |
+| IBM CLI e GSKit | NÃO APLICÁVEL | Ausentes no payload auditado. A redistribuição do conjunto 1.2.1 permanece bloqueada. |
+| mssql-python, mssql-python-odbc, mssql-python-rs e mssql-auth.dll | NÃO APLICÁVEL | Ausentes no payload auditado. Uso e obtenção local seguem o canal e os termos Microsoft. Reempacotar DLLs exige avaliação própria. |
+| Oracle Instant Client e Firebird fbclient | NÃO APLICÁVEL | Ausentes no pacote principal. Instalação sob os termos de cada fornecedor. |
+| Psycopg2 e libpq | NÃO APLICÁVEL | Ausentes no pacote principal. Distribuição futura exigiria conferir licença, avisos e fontes correspondentes aplicáveis. |
+| Paramiko | NÃO APLICÁVEL | Ausente no pacote principal. Obrigações LGPL continuam aplicáveis se houver redistribuição em outro perfil. |
+| Microsoft Visual C++ Runtime | INDETERMINADO | Conferir identidade de cada cópia, grant de redistribuição aplicável ao distribuidor e obrigações para os destinatários. |
+| Certifi | APROVADO COM CONDIÇÕES | Preservar MPL e avisos e indicar como obter a forma fonte correspondente. |
+| SQLCipher Community | APROVADO COM CONDIÇÕES | Atribuição e texto original preservados. A revisão final deve conferir todos os avisos do wrapper e do provedor. |
+| Wrapper `sqlcipher3` 0.6.5 | APROVADO COM CONDIÇÕES | Licença Zlib. Preservar o texto do wrapper e os avisos próprios do motor e do provedor. |
+| Odfpy 1.4.1 | APROVADO COM CONDIÇÕES | `Apache-2.0 OR GPL-2.0-or-later`. Preservar a licença aplicável ao código e revisar os avisos OASIS dos schemas. |
+| pywin32-ctypes 0.2.3 | APROVADO COM CONDIÇÕES | BSD-3-Clause. Preservar o copyright, a licença e o disclaimer. |
+| OpenSSL | APROVADO COM CONDIÇÕES | Aplicar os termos e avisos da versão efetiva em cada runtime e extensão incorporada. |
+| Python | APROVADO COM CONDIÇÕES | Confirmar versão, licença PSF e avisos dos módulos nativos da distribuição. |
+| Flutter, Dart, plugins e fontes | APROVADO COM CONDIÇÕES | Verificar avisos, fontes correspondentes quando exigidas e recursos gráficos no artefato exato. |
+| Ações WiX, WiX Util, MS-RL | APROVADO COM CONDIÇÕES | Identificar streams incorporados, disponibilizar fontes correspondentes e preservar os avisos exigidos. |
+| OSMF | INDETERMINADO | Avaliar elegibilidade de quem usa a ferramenta e identificar os termos efetivamente aplicáveis. |
+| Código e ativos originais | INDETERMINADO | Titularidade e formalização da proposta Apache-2.0 pendentes. |
+
+## Histórico DBRE 1.2.1
 
 A classificação se refere à distribuição Windows x64 inspecionada. A declaração de licença do adaptador Python se aplica ao adaptador. DLLs aninhadas, dados e ações MSI têm linhas próprias. As colunas de situação registram a conclusão quanto à redistribuição e as exigências observadas.
 
