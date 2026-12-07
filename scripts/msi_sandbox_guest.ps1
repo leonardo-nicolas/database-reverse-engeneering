@@ -1,8 +1,11 @@
 #requires -Version 5.1
 [CmdletBinding()]
 param(
-    [ValidateSet('Sandbox','User','Profile')][string]$Mode = 'Sandbox',
-    [ValidateSet('seed','verify','remove','after-remove')][string]$Stage = 'seed'
+    [ValidateSet('Sandbox','User','Profile','UserPackage')][string]$Mode = 'Sandbox',
+    [ValidateSet('seed','verify','remove','after-remove')][string]$Stage = 'seed',
+    [switch]$IsolationOnly,
+    [switch]$UserInstall,
+    [switch]$RemoveUserPackage
 )
 $ErrorActionPreference = 'Stop'
 $study = 'C:\DBRE-Probe'
@@ -105,22 +108,31 @@ function Start-LabUser([string]$User, [string[]]$Options, [int]$TimeoutMs=900000
     }
     $process = Start-Process @launch
     Confirm-Result ($process.WaitForExit($TimeoutMs)) 'Processo da conta de laboratorio excedeu o prazo.'
-    Confirm-Result ($process.ExitCode -eq 0) "Processo da conta de laboratorio retornou $($process.ExitCode)."
+    $exitCode = $process.ExitCode
+    Confirm-Result ($null -eq $exitCode -or $exitCode -eq 0) "Processo da conta $User retornou $exitCode."
 }
 
-function Test-IsolationStage([string]$Phase, [string[]]$Users=@('DBRELabStandard','DBRELabOther')) {
+function Test-IsolationStage([string]$Phase, [string[]]$Users=@('DBRELabStandard','DBRELabOther'), [switch]$Individual) {
+    $tag = if ($Individual) { '-individual' } else { '' }
     foreach ($user in $Users) {
-        Start-LabUser $user @('-Mode','Profile','-Stage',$Phase)
-        $evidence = Join-Path $results "$user-$Phase.json"
-        Confirm-Result (Test-Path -LiteralPath $evidence -PathType Leaf) 'Evidência de isolamento ausente.'
+        $options = @('-Mode','Profile','-Stage',$Phase)
+        if ($Individual) { $options += '-UserInstall' }
+        try {
+            Start-LabUser $user $options
+        } catch {
+            throw "Fase $Phase para ${user}: $($_.Exception.Message)"
+        }
+        $evidence = Join-Path $results "$user-$Phase$tag.json"
+        Confirm-Result (Test-Path -LiteralPath $evidence -PathType Leaf) "Evidencia de $Phase ausente para $user."
         Confirm-Result ((Get-Content -LiteralPath $evidence -Raw | ConvertFrom-Json).ok) 'A conta de laboratório não confirmou o isolamento.'
     }
 }
 
 function Invoke-Profile([string]$Phase) {
     Confirm-Result ($env:USERNAME -in @('DBRELabStandard','DBRELabOther') -and -not (Test-Admin)) 'Token de perfil inadequado.'
-    $install = Join-Path $env:ProgramFiles 'AssistenteEngenhariaReversa-MSI\payload'
     $local = [Environment]::GetFolderPath('LocalApplicationData')
+    $base = if ($UserInstall) { Join-Path $local 'Programs' } else { $env:ProgramFiles }
+    $install = Join-Path $base 'AssistenteEngenhariaReversa-MSI\payload'
     if ($Phase -eq 'seed') {
         [void](Boot-Disposable (Join-Path $install $appName) (Join-Path $local 'AssistenteEngenhariaReversa'))
         $archive = Join-Path $study 'profiles\python-3.14.10-embed-amd64.zip'
@@ -130,8 +142,71 @@ function Invoke-Profile([string]$Phase) {
     }
     $python = Join-Path $local 'DBRELabAux\python.exe'
     $shim = "import runpy,sys; sys.path.extend((sys.argv.pop(1),sys.argv.pop(1))); runpy.run_path(sys.argv.pop(1),run_name='__main__')"
-    & $python -B -I -S -c $shim (Join-Path $install 'app') (Join-Path $install 'site-packages') (Join-Path $study 'profile.py') $Phase
-    exit $LASTEXITCODE
+    $scope = if ($UserInstall) { 'individual' } else { 'global' }
+    $ErrorActionPreference = 'Continue'
+    $messages = @(& $python -B -I -S -c $shim (Join-Path $install 'app') (Join-Path $install 'site-packages') (Join-Path $study 'profile.py') $Phase $scope 2>&1)
+    $exitCode = $LASTEXITCODE
+    if ($messages.Count) {
+        $messages | Out-File -LiteralPath (Join-Path $results "$env:USERNAME-$Phase-$scope-python.log") -Encoding UTF8
+    }
+    exit $exitCode
+}
+
+function Invoke-UserPackage {
+    $who = $env:USERNAME
+    Confirm-Result ($who -in @('DBRELabStandard','DBRELabOther') -and -not (Test-Admin)) 'Token de perfil inadequado.'
+    $msi = Join-Path $msiLocal 'current.msi'
+    $code = Read-InstallerString $msi "SELECT Value FROM Property WHERE Property = 'ProductCode'"
+    $operation = if ($RemoveUserPackage) { 'remove' } else { 'install' }
+    $state = [ordered]@{ ok=$false; operacao=$operation }
+    try {
+        if ($RemoveUserPackage) {
+            Invoke-ProbeMsi "$who-individual-remove" @('/x',$code)
+            Confirm-Result (-not (Test-Product $code $false)) 'O registro individual permaneceu.'
+        } else {
+            Invoke-ProbeMsi "$who-individual-install" @('/i',$msi,'ALLUSERS=2','MSIINSTALLPERUSER=1')
+            Confirm-Result ((Test-Product $code $false) -and -not (Test-Product $code $true)) 'Escopo individual incorreto.'
+            $local = [Environment]::GetFolderPath('LocalApplicationData')
+            $exe = Join-Path $local "Programs\AssistenteEngenhariaReversa-MSI\payload\$appName"
+            [void](Boot-Disposable $exe (Join-Path $local 'AssistenteEngenhariaReversa'))
+        }
+        $state.ok = $true
+    } finally {
+        $state | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $results "$who-individual-$operation.json") -Encoding UTF8
+    }
+}
+
+function Test-IndividualProfiles {
+    $users = @('DBRELabStandard','DBRELabOther')
+    $installed = @()
+    $row = [ordered]@{ resultado='FALHOU' }
+    try {
+        foreach ($user in $users) {
+            Start-LabUser $user @('-Mode','UserPackage')
+            $file = Join-Path $results "$user-individual-install.json"
+            Confirm-Result ((Test-Path -LiteralPath $file) -and (Get-Content -LiteralPath $file -Raw | ConvertFrom-Json).ok) 'Instalacao individual de perfil sem evidencia.'
+            $installed += $user
+        }
+        Test-IsolationStage 'after-remove' -Individual
+        Start-LabUser 'DBRELabStandard' @('-Mode','UserPackage','-RemoveUserPackage')
+        $removed = Join-Path $results 'DBRELabStandard-individual-remove.json'
+        Confirm-Result ((Test-Path -LiteralPath $removed) -and (Get-Content -LiteralPath $removed -Raw | ConvertFrom-Json).ok) 'Remocao individual sem evidencia.'
+        $installed = @('DBRELabOther')
+        Test-IsolationStage 'after-remove' @('DBRELabOther') -Individual
+        $row.resultado = 'APROVADO'
+    } catch {
+        $row.erro = $_.Exception.Message
+    } finally {
+        foreach ($user in $installed) {
+            try {
+                Start-LabUser $user @('-Mode','UserPackage','-RemoveUserPackage')
+                $file = Join-Path $results "$user-individual-remove.json"
+                Confirm-Result ((Test-Path -LiteralPath $file) -and (Get-Content -LiteralPath $file -Raw | ConvertFrom-Json).ok) 'Remocao individual sem evidencia.'
+            }
+            catch { $row.erro_remocao = $_.Exception.Message; $row.resultado = 'FALHOU' }
+        }
+        $row | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $results 'perfis-individuais.json') -Encoding UTF8
+    }
 }
 
 function Invoke-Scope([string]$Name) {
@@ -176,6 +251,7 @@ function Invoke-Scope([string]$Name) {
             } catch {
                 $row.etapas.perfis_isolados = $false
                 $row.erro_perfis = $_.Exception.Message
+                if ($IsolationOnly) { throw }
             }
         }
         Invoke-ProbeMsi "$Name-remove" @('/x',$newId)
@@ -244,7 +320,16 @@ if ($Mode -eq 'User') {
     return
 }
 if ($Mode -eq 'Profile') {
-    Invoke-Profile $Stage
+    try {
+        Invoke-Profile $Stage
+    } catch {
+        $_.Exception.Message | Set-Content -LiteralPath (Join-Path $results "$env:USERNAME-$Stage-error.txt") -Encoding UTF8
+        exit 1
+    }
+    return
+}
+if ($Mode -eq 'UserPackage') {
+    Invoke-UserPackage
     return
 }
 Confirm-Result ($env:USERNAME -eq 'WDAGUtilityAccount' -and (Test-Admin)) 'Contexto administrativo do Windows Sandbox indisponivel.'
@@ -265,7 +350,14 @@ try {
         $profileCredentials[$user] = [pscredential]::new(".\$user", $password)
     }
     Invoke-Scope 'machine'
-    Start-LabUser 'DBRELabStandard' @('-Mode','User') 4800000
+    if (-not $IsolationOnly) {
+        Start-LabUser 'DBRELabStandard' @('-Mode','User') 4800000
+        Confirm-Result (Test-Path -LiteralPath (Join-Path $results 'user.json') -PathType Leaf) 'Resultado do escopo individual ausente.'
+        $machineEvidence = Get-Content -LiteralPath (Join-Path $results 'machine.json') -Raw | ConvertFrom-Json
+        if ($machineEvidence.resultado -eq 'APROVADO' -and $machineEvidence.etapas.perfis_preservados_no_upgrade) {
+            Test-IndividualProfiles
+        }
+    }
 } catch {
     $_.Exception.Message | Set-Content -LiteralPath (Join-Path $results 'sandbox-error.txt') -Encoding UTF8
 } finally {

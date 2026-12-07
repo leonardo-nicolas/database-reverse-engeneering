@@ -5,7 +5,8 @@ param(
     [Parameter(Mandatory)][string]$Current,
     [Parameter(Mandatory)][string]$Licensed,
     [Parameter(Mandatory)][string]$WorkDirectory,
-    [string]$ProfileKit
+    [string]$ProfileKit,
+    [switch]$IsolationOnly
 )
 $ErrorActionPreference = 'Stop'
 $study = 'C:\DBRE-Probe'
@@ -17,6 +18,7 @@ foreach ($file in @($Previous,$Current,$Licensed)) {
     Confirm-Result ($file -and (Test-Path -LiteralPath $file -PathType Leaf)) 'Indique as tres variantes MSI.'
 }
 Confirm-Result ($WorkDirectory -and -not (Test-Path -LiteralPath $WorkDirectory)) 'Indique um diretorio exclusivo.'
+Confirm-Result (-not $IsolationOnly -or $ProfileKit) 'O ensaio de isolamento exige o kit de perfis.'
 $work = [IO.Path]::GetFullPath($WorkDirectory)
 $inputs = (New-Item -ItemType Directory -Path (Join-Path $work 'entrada')).FullName
 $outputs = (New-Item -ItemType Directory -Path (Join-Path $work 'resultados')).FullName
@@ -32,6 +34,7 @@ if ($ProfileKit) {
 $sourceXml = [Security.SecurityElement]::Escape($inputs)
 $resultXml = [Security.SecurityElement]::Escape($outputs)
 $config = Join-Path $work 'laboratorio.wsb'
+$guestOptions = if ($IsolationOnly) { '-Mode Sandbox -IsolationOnly' } else { '-Mode Sandbox' }
 @"
 <Configuration>
   <Networking>Disable</Networking>
@@ -40,7 +43,7 @@ $config = Join-Path $work 'laboratorio.wsb'
 <MappedFolder><HostFolder>$sourceXml</HostFolder><SandboxFolder>$study</SandboxFolder><ReadOnly>true</ReadOnly></MappedFolder>
 <MappedFolder><HostFolder>$resultXml</HostFolder><SandboxFolder>$results</SandboxFolder><ReadOnly>false</ReadOnly></MappedFolder>
   </MappedFolders>
-  <LogonCommand><Command>powershell.exe -NoProfile -ExecutionPolicy Bypass -File $study\probe.ps1 -Mode Sandbox</Command></LogonCommand>
+  <LogonCommand><Command>powershell.exe -NoProfile -ExecutionPolicy Bypass -File $study\probe.ps1 $guestOptions</Command></LogonCommand>
 </Configuration>
 "@ | Set-Content -LiteralPath $config -Encoding UTF8
 Start-Process -FilePath "$env:SystemRoot\System32\WindowsSandbox.exe" -ArgumentList ('"{0}"' -f $config) -WindowStyle Hidden

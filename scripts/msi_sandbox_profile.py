@@ -46,11 +46,12 @@ def main():
     if od.digest(pip) != od.PIP_SHA256:
         raise RuntimeError('Hash do pip de laboratório divergente.')
     stage = sys.argv[1]
+    scope = sys.argv[2]
     manager = od.DriverManager()
     own = MATRIX[user]
     other_user = next(name for name in MATRIX if name != user)
     other = MATRIX[other_user]
-    local = results / (user + '-' + stage + '.json')
+    local = results / (user + '-' + stage + ('-individual' if scope == 'individual' else '') + '.json')
     result = {}
     if stage == 'seed':
         check_vault(manager, user, stage)
