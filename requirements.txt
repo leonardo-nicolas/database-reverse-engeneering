@@ -6,7 +6,8 @@ odfpy>=1.4,<2
 # Mandatory security and encrypted storage. Never fall back to plaintext.
 platformdirs>=4,<5
 keyring>=25,<27
-cryptography>=43
+# PyMySQL RSA requires >=46.0.7. MSAL 1.39.0 (SQL Server) requires <51.
+cryptography>=46.0.7,<51
 sqlcipher3>=0.6.2,<1
 secretstorage>=3.3,<4; sys_platform == "linux"
 

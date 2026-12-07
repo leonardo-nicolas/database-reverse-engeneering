@@ -4,7 +4,7 @@
 # python -m pip install -r requirements.txt
 # python -m pip install -r requirements-drivers.txt
 mssql-python==1.19.0
-PyMySQL==1.2.4
+PyMySQL[rsa,ed25519]==1.2.4
 psycopg2-binary==2.9.13
 fdb==2.0.4
 firebird-driver==2.1.2

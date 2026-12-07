@@ -64,6 +64,8 @@ class OptionalDriverTests(unittest.TestCase):
         self.addCleanup(self.cleanup)
 
     def cleanup(self):
+        for lease in self.manager.leases.values():
+            lease.close()
         sys.path[:] = self.original_path
         sys.dont_write_bytecode = self.original_bytecode
         sys.modules.pop(MODULE, None)
@@ -99,6 +101,42 @@ class OptionalDriverTests(unittest.TestCase):
             with self.assertRaises(od.DriverSetupError):
                 od.inspect_wheel(path)
 
+    def test_wheel_rejects_startup_files_and_ambiguous_names(self):
+        for name in ('fixture.pth', 'AUX.txt', 'foo /fixture.txt', 'root/FILE.txt'):
+            with self.subTest(name=name):
+                path = fixture_wheel(self.root)
+                with ZipFile(path, 'a') as archive:
+                    archive.writestr('root/file.txt', 'text fixture only')
+                    archive.writestr(name, 'text fixture only')
+                with self.assertRaises(od.DriverSetupError):
+                    self.inspect(path)
+
+    def test_resolver_rejects_new_distribution_before_requesting_it(self):
+        requested = self.inspect(fixture_wheel(self.root))
+        from dataclasses import replace
+        wheel = replace(requested, requirements=('unreviewed-fixture==1.0',))
+        with patch.object(od, '_select_wheel', return_value=wheel) as request:
+            with self.assertRaisesRegex(od.DriverSetupError, 'catálogo'):
+                od._resolve_wheels(self.driver.requirement, self.root, {}, None)
+        self.assertEqual(request.call_count, 1)
+
+    def test_resolver_keeps_core_instead_of_installing_incompatible_version(self):
+        requested = self.inspect(fixture_wheel(self.root))
+        from dataclasses import replace
+        wheel = replace(requested, requirements=('cryptography<1',))
+        with patch.object(od, '_select_wheel', return_value=wheel) as request:
+            with self.assertRaisesRegex(od.DriverSetupError, 'cryptography'):
+                od._resolve_wheels(self.driver.requirement, self.root, {'cryptography': '50.0.2'}, None)
+        self.assertEqual(request.call_count, 1)
+
+    def test_kernel_lock_is_reusable_without_removing_lock_file(self):
+        root = self.manager._root()
+        with od._install_lock(root):
+            with self.assertRaises(od.DriverSetupError), od._install_lock(root):
+                self.fail('Concurrent lock unexpectedly acquired.')
+        with od._install_lock(root):
+            self.assertTrue((root / '.install-lock-v2').is_file())
+
     def test_local_offline_pip_hot_activation_and_integrity(self):
         if not importlib.util.find_spec('pip'):
             self.skipTest('pip not present in laboratory interpreter')
@@ -124,7 +162,11 @@ class OptionalDriverTests(unittest.TestCase):
         sys.path.remove(str(site))
         sys.modules.pop(MODULE, None)
         other = od.DriverManager(root)
-        self.assertEqual(other.require(MODULE).VALUE, 314)
+        try:
+            self.assertEqual(other.require(MODULE).VALUE, 314)
+        finally:
+            for lease in other.leases.values():
+                lease.close()
         sys.path.remove(str(site))
         sys.modules.pop(MODULE, None)
         (site / (MODULE + '.py')).write_text('VALUE = 999', encoding='utf-8')
@@ -142,6 +184,9 @@ class OptionalDriverTests(unittest.TestCase):
             self.assertTrue(optional_driver_payload(name), name)
         self.assertFalse(optional_driver_payload('site-packages/sqlcipher3/_sqlite3.pyd'))
         self.assertFalse(optional_driver_payload('assets/AJUDA.md'))
+        self.assertFalse(optional_driver_payload('app/sql/Firebird_2_0_Contagem_Exata.sql'))
+        self.assertFalse(optional_driver_payload('site-packages/urllib3/contrib/socks.py'))
+        self.assertFalse(optional_driver_payload('site-packages/httpcore/_async/socks_proxy.py'))
         data = io.BytesIO()
         with ZipFile(data, 'w') as z:
             z.writestr('site-packages/ibm_db.pyd', b'fixture')
@@ -149,6 +194,25 @@ class OptionalDriverTests(unittest.TestCase):
         audit = Audit()
         audit.archive('app.zip', data, 'zip', payload=True, vendor=False)
         self.assertIn('driver_opcional_no_payload', {item.category for item in audit.findings})
+
+    def test_publication_scan_rejects_nested_objects_and_private_data(self):
+        wheel = io.BytesIO()
+        with ZipFile(wheel, 'w') as archive:
+            archive.writestr('package/ibm_db.pyd', b'synthetic binary fixture')
+        data = io.BytesIO()
+        with ZipFile(data, 'w') as archive:
+            archive.writestr('subfolder/component.whl', wheel.getvalue())
+            archive.writestr('asset.txt', wheel.getvalue())
+            archive.writestr('app/config.db.fake', b'database fixture')
+            archive.writestr('app/example.toml', 'password = "' + 'synthetic' + '-fixture"')
+            archive.writestr('app/notes.txt', 'C:/Users/' + 'SyntheticProfile/fixture')
+        audit = Audit()
+        data.seek(0)
+        audit.archive('app.zip', data, 'zip', payload=True, vendor=False)
+        self.assertTrue({
+            'driver_opcional_no_payload', 'arquivo_compactado_com_tipo_divergente', 'arquivo_privado',
+            'credencial_ou_material_de_autenticacao', 'caminho_pessoal_ou_host_interno'
+        } <= {item.category for item in audit.findings})
 
 if __name__ == '__main__':
     unittest.main()

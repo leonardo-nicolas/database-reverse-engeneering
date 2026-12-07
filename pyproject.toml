@@ -18,7 +18,7 @@ dependencies = [
     "packaging>=24,<27",
     "pefile>=2023.2.7; sys_platform == \"win32\"",
     "keyring>=25,<27",
-    "cryptography>=43",
+    "cryptography>=46.0.7,<51",
     "sqlcipher3>=0.6.2,<1",
     "secretstorage>=3.3,<4; sys_platform == \"linux\"",
 ]
@@ -27,7 +27,7 @@ dependencies = [
 [project.optional-dependencies]
 drivers = [
     "mssql-python==1.19.0",
-    "PyMySQL==1.2.4",
+    "PyMySQL[rsa,ed25519]==1.2.4",
     "psycopg2-binary==2.9.13",
     "fdb==2.0.4",
     "firebird-driver==2.1.2",
