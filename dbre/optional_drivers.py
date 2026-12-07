@@ -100,6 +100,8 @@ def linked(path):
 def legal_name(name):
     p = PurePosixPath(name.replace('\\', '/'))
     leaf = p.name.lower()
+    if p.suffix.lower() in ('.py', '.pyc', '.pyd', '.dll', '.so', '.dylib', '.exe', '.zip', '.whl', '.png', '.ico'):
+        return False
     return (any(word in leaf for word in ('license', 'licence', 'copying', 'copyright', 'notice', 'disclaimer', 'eula', 'redist', 'authors', 'license.terms'))
             or (any(x.lower() in ('license', 'licenses', 'licence', 'licences') for x in p.parts[:-1])
                 and (p.suffix.lower() in ('', '.txt', '.md', '.html', '.htm', '.xml', '.rtf', '.pdf') or leaf.startswith(('li_', 'la_')))))
@@ -172,6 +174,11 @@ def _download(url, destination, sha, hosts):
 
 def _environment():
     env = {k: v for k, v in os.environ.items() if not k.upper().startswith(('PIP_', 'PYTHON_'))}
+    for name in ('HTTP_PROXY', 'HTTPS_PROXY', 'ALL_PROXY', 'NO_PROXY',
+                 'REQUESTS_CA_BUNDLE', 'CURL_CA_BUNDLE', 'SSL_CERT_FILE', 'SSL_CERT_DIR', 'NETRC'):
+        for key in tuple(env):
+            if key.upper() == name:
+                env.pop(key)
     env['PIP_CONFIG_FILE'] = os.devnull
     return env
 
@@ -184,9 +191,9 @@ def _run(command, cwd, timeout=900):
 
 def _pip_command(python, bootstrap=None):
     if bootstrap is None:
-        return [str(python), '-I', '-m', 'pip']
+        return [str(python), '-B', '-I', '-m', 'pip']
     code = 'import sys,runpy;sys.path.insert(0,sys.argv.pop(1));runpy.run_module("pip",run_name="__main__")'
-    return [str(python), '-I', '-c', code, str(bootstrap)]
+    return [str(python), '-B', '-I', '-c', code, str(bootstrap)]
 
 def _python_signature():
     return [sys.version_info.major, sys.version_info.minor, sysconfig.get_platform(), sysconfig.get_config_var('Py_GIL_DISABLED') or 0, sys.implementation.name]
@@ -223,6 +230,13 @@ def _get_helper(root):
             raise DriverSetupError('Diretório do auxiliar redirecionado.')
         python = helper / 'python.exe'
         bootstrap = helper / 'pip-bootstrap'
+        record = helper / 'integrity.json'
+        if not record.is_file() or linked(record):
+            raise DriverSetupError('Manifesto de integridade do auxiliar ausente.')
+        actual = _inventory(helper)
+        actual.pop('integrity.json', None)
+        if json.loads(record.read_text(encoding='utf-8')) != actual:
+            raise DriverSetupError('Integridade do auxiliar Python divergente.')
         if _matches_python(python, root) and bootstrap.is_dir() and not linked(bootstrap):
             return _pip_command(python, bootstrap)
         raise DriverSetupError('Auxiliar Python inválido; remova apenas a pasta installer-helper com o aplicativo fechado.')
@@ -257,6 +271,7 @@ def _get_helper(root):
         cmd = _pip_command(tree / 'python.exe', bootstrap)
         if _run(cmd + ['--version'], root, timeout=30).returncode != 0:
             raise DriverSetupError('O auxiliar não conseguiu iniciar pip.')
+        (tree / 'integrity.json').write_text(json.dumps(_inventory(tree), sort_keys=True), encoding='utf-8')
         tree.rename(helper)
     return _pip_command(helper / 'python.exe', helper / 'pip-bootstrap')
 
@@ -268,9 +283,18 @@ def _inventory(tree):
     for path in tree.rglob('*'):
         if linked(path):
             raise DriverSetupError('Componente local contém link não autorizado.')
-        if path.is_file():
-            result[path.relative_to(tree).as_posix()] = digest(path)
+        relative = path.relative_to(tree).as_posix()
+        # The IBM client can generate this exact diagnostic log while running.
+        # It is never imported or treated as an executable or configuration file.
+        if path.is_file() and relative.casefold() != 'clidriver/db2/db2diag.log':
+            result[relative] = digest(path)
     return result
+
+def _check_user_context():
+    if os.name == 'nt':
+        import ctypes
+        if ctypes.windll.shell32.IsUserAnAdmin():
+            raise DriverSetupError('Execute o DBRE sem elevação para obter ou carregar drivers do perfil atual.')
 
 @dataclass(frozen=True)
 class Wheel:
@@ -335,9 +359,11 @@ class DriverManager:
         self.handles = []
         self.pending = {}
         self._failed = set()
+        self.activation_errors = {}
 
     def _root(self):
-        self.root.mkdir(parents=True, exist_ok=True)
+        _check_user_context()
+        self.root.mkdir(parents=True, exist_ok=True, mode=0o700)
         if linked(self.root):
             raise DriverSetupError('Diretório de drivers redirecionado.')
         return self.root
@@ -359,35 +385,51 @@ class DriverManager:
 
     def activate(self):
         with self.lock:
-            for key, folder in self._groups():
+            groups = self._groups()
+            if groups:
+                _check_user_context()
+            for key, folder in groups:
                 if key in self.active:
                     continue
-                site = folder / 'site-packages'
-                record = folder / 'manifest.json'
-                if not site.is_dir() or linked(site) or not record.is_file() or linked(record):
-                    raise DriverSetupError('Instalação de componente incompleta.')
-                info = json.loads(record.read_text(encoding='utf-8'))
-                if info.get('key') != key or info.get('abi') != _python_signature() or _inventory(site) != info.get('files'):
-                    raise DriverSetupError('Integridade de componente local divergente. Reinstale com o aplicativo fechado.')
-                versions = _installed_versions()
-                for dist in metadata.distributions(path=[str(site)]):
-                    name = canonicalize_name(dist.metadata['Name'])
-                    if name in versions:
-                        # Never override a module already present, even same version.
-                        raise DriverSetupError('Conflito de dependências entre o aplicativo e os drivers locais.')
-                # Do not execute .pth files or replace existing application modules.
-                sys.path.append(str(site))
-                if os.name == 'nt':
-                    # IBM CLI does not always locate its dependency DLLs in embedded Python.
-                    cli = site / 'clidriver' / 'bin'
-                    if cli.is_dir() and not linked(cli):
-                        self.handles.append(os.add_dll_directory(str(cli)))
-                self.active.add(key)
-                invalidate_caches()
+                try:
+                    self._activate_one(key, folder)
+                    self.activation_errors.pop(key, None)
+                except (OSError, ValueError, KeyError, TypeError, DriverSetupError):
+                    self.activation_errors[key] = 'Integridade, ABI ou dependências do componente local precisam de revisão.'
+
+    def _activate_one(self, key, folder):
+        site = folder / 'site-packages'
+        record = folder / 'manifest.json'
+        legal = folder / 'legal'
+        if not site.is_dir() or linked(site) or not record.is_file() or linked(record):
+            raise DriverSetupError('Instalação de componente incompleta.')
+        info = json.loads(record.read_text(encoding='utf-8'))
+        if (info.get('key') != key or info.get('abi') != _python_signature()
+                or _inventory(site) != info.get('files')
+                or (legal.exists() and linked(legal))
+                or _inventory(legal) != info.get('legal_files')):
+            raise DriverSetupError('Integridade de componente local divergente.')
+        versions = _installed_versions()
+        for dist in metadata.distributions(path=[str(site)]):
+            name = canonicalize_name(dist.metadata['Name'])
+            if name in versions:
+                raise DriverSetupError('Conflito de dependências entre o aplicativo e os drivers locais.')
+        # No .pth execution, no replacement of already-imported core packages.
+        # Prevent runtime-generated bytecode from invalidating the verified tree.
+        sys.dont_write_bytecode = True
+        if os.name == 'nt':
+            cli = site / 'clidriver' / 'bin'
+            if cli.is_dir() and not linked(cli):
+                self.handles.append(os.add_dll_directory(str(cli)))
+        sys.path.append(str(site))
+        self.active.add(key)
+        invalidate_caches()
 
     def status(self, key):
         try:
             self.activate()
+            if key in self.activation_errors:
+                return 'Diagnóstico necessário'
             try:
                 metadata.version(Requirement(DRIVERS[key].requirement).name)
                 spec = util.find_spec(DRIVERS[key].module)
@@ -499,11 +541,14 @@ class DriverManager:
                                 dest.write_bytes(z.read(item))
                 (tree / 'manifest.json').write_text(json.dumps({
                     'key': prepared.key, 'abi': _python_signature(), 'files': _inventory(site),
+                    'legal_files': _inventory(legal),
                     'wheels': [{'name': w.name, 'version': w.version, 'sha256': w.sha256, 'license': w.license}
                                for w in prepared.wheels], 'user_confirmed': True,
                 }, ensure_ascii=False, indent=2), encoding='utf-8')
                 tree.rename(root / prepared.key)
                 self.activate()
+                if prepared.key not in self.active:
+                    raise DriverSetupError('Instalação armazenada, mas ativação não aprovada. Confira a integridade e a ABI.')
                 try:
                     import_module(DRIVERS[prepared.key].module)
                 except Exception as exc:
@@ -517,6 +562,8 @@ class DriverManager:
         key = BY_MODULE.get(module)
         try:
             self.activate()
+            if key in self.activation_errors or key in self._failed:
+                raise DriverSetupError('Componente precisa de diagnóstico antes de carregar.')
             return import_module(module)
         except (ImportError, OSError, DriverSetupError) as exc:
             if key:

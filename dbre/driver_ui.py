@@ -75,6 +75,14 @@ class DriverPanel:
                     ft.IconButton(icon=ft.Icons.OPEN_IN_NEW, tooltip='Fornecedor', on_click=site),
                 ]))
             ]))
+        import sqlite3
+        rows.append(ft.DataRow(cells=[
+            ft.DataCell(ft.Text('SQLite / SQLCipher', weight=ft.FontWeight.BOLD)),
+            ft.DataCell(ft.Text(sqlite3.sqlite_version)),
+            ft.DataCell(ft.Text('SQLite public domain / SQLCipher Community', width=190, size=12)),
+            ft.DataCell(ft.Text('Núcleo embarcado')),
+            ft.DataCell(ft.Text('Não requer download')),
+        ]))
         self.table.rows = rows
 
     def request(self, key):

@@ -149,7 +149,12 @@ def inventory(native_root=None):
     corpus = _corpus()
     components = []
     managed = {}
-    for key, folder in MANAGER._groups():
+    try:
+        groups = MANAGER._groups()
+    except Exception:
+        groups = []
+        warning = 'O diretório de componentes opcionais precisa de revisão.'
+    for key, folder in groups:
         if key not in MANAGER.active:
             continue
         try:
@@ -237,6 +242,14 @@ def inventory(native_root=None):
                 components.append(Component('Oracle Instant Client' if kind == 'oracle' else 'Firebird fbclient',
                     version.name, 'Cliente nativo obtido neste perfil', 'Termos do fornecedor', docs,
                     SYSTEM_CLIENTS['Oracle Instant Client' if kind == 'oracle' else 'Firebird fbclient']))
+    helper = MANAGER.root / 'installer-helper'
+    if helper.is_dir() and not linked(helper):
+        for title, folder, version, license_text in (
+                ('CPython auxiliar', helper, '3.14.10', 'PSF e avisos'),
+                ('pip auxiliar', helper / 'pip-bootstrap', '26.3', 'MIT e avisos das dependências')):
+            docs = _docs(folder)
+            components.append(Component(title, version, 'Auxiliar obtido no perfil atual', license_text,
+                                        docs, 'https://www.python.org/' if title.startswith('CPython') else 'https://pypi.org/project/pip/'))
     for label, url in SYSTEM_CLIENTS.items():
         components.append(Component(label, 'Externo / verificar instalação', 'Pré-requisito opcional do fornecedor',
                                     'Termos oficiais; não inferidos', [], url))

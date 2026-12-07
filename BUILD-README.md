@@ -44,8 +44,8 @@ Use WiX Toolset **7.0.1** e as extensões **UI e Util 7.0.1**. As fontes ficam e
 Cada pasta de saída contém o MSI tecnicamente validado e o arquivo SHA-256. A aprovação técnica não significa autorização de redistribuição. As fontes geradas, as notas intermediárias e os símbolos WiX ficam junto aos logs locais de compilação.
 
 ```powershell
-.\gerar-instalador-msi.ps1 -BuildDir '<pasta-do-build>' -Version '1.2.1' -NoPause
-.\gerar-instalador-msi.ps1 -BuildDir '<pasta-do-build>' -Version '1.2.1' -LicenseFile '<texto-autorizado.txt>' -NoPause
+.\gerar-instalador-msi.ps1 -BuildDir '<pasta-do-build>' -Version '1.3.0' -NoPause
+.\gerar-instalador-msi.ps1 -BuildDir '<pasta-do-build>' -Version '1.3.0' -LicenseFile '<texto-autorizado.txt>' -NoPause
 & $pythonBuild -B validar_fontes_msi.py
 wix msi validate '<arquivo.msi>'
 ```

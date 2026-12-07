@@ -148,7 +148,7 @@ try {
     if ($Version -notmatch '^(0|[1-9][0-9]{0,2})\.(0|[1-9][0-9]{0,2})\.(0|[1-9][0-9]{0,4})$') { throw 'Versão MSI inválida. Informe três componentes numéricos, ex.: 1.2.0.' }
     $parts = $Version.Split('.')
     if ([int]$parts[0] -gt 255 -or [int]$parts[1] -gt 255 -or [int]$parts[2] -gt 65535) { throw 'Versão MSI fora do limite 255.255.65535.' }
-    if ([version]$Version -lt [version]'1.2.1') { throw 'A família neutralizada exige versão MSI 1.2.1 ou superior para atualizar instalações anteriores.' }
+    if ([version]$Version -lt [version]'1.3.0') { throw 'O perfil de drivers sob demanda exige versão MSI 1.3.0 ou superior; não reutilize o ProductCode anterior.' }
     if (-not $BuildDir) { throw 'Pasta de build não informada.' }
     $sourceItem = Get-Item -LiteralPath $BuildDir -Force
     if (-not $sourceItem.PSIsContainer -or ($sourceItem.Attributes -band [IO.FileAttributes]::ReparsePoint)) { throw 'A origem deve ser um diretório real, sem junction/symlink.' }

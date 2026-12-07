@@ -88,13 +88,13 @@ async def open_help(page, native_root=None):
     ], scroll=ft.ScrollMode.AUTO, expand=True)
     license_label, license_text = project_license()
     about = ft.Column([
-        ft.Image(src=str(ASSETS_DIR / 'icon.png'), width=100, height=100),
+        ft.Image(src='icon.png', width=100, height=100),
         ft.Text(APP_TITLE, size=24, weight=ft.FontWeight.BOLD),
         ft.Text(APP_TITLE_EN, size=16),
         ft.Text('DBRE · Versão ' + app_version()),
         ft.Text('Desenvolvimento: Leonardo Nicolas'),
         ft.Divider(),
-        ft.Text('Projeto de código aberto', size=18, weight=ft.FontWeight.BOLD),
+        ft.Text('Código-fonte e licenciamento', size=18, weight=ft.FontWeight.BOLD),
         ft.Text(license_label),
         ft.Text('O código original e as dependências possuem licenças distintas. O perfil de distribuição com drivers opcionais está em homologação.'),
         ft.Row([

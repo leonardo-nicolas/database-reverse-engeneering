@@ -147,6 +147,10 @@ class RouteSession:
         try:
             hops = self.profile.ssh_hops
             proxy = self.profile.proxy or {}
+            if proxy.get('kind', 'none') != 'none':
+                # Diagnose a missing optional proxy module before starting a listener.
+                from .optional_drivers import MANAGER
+                MANAGER.require('socks')
             if hops:
                 from .optional_drivers import MANAGER
                 paramiko = MANAGER.require('paramiko')

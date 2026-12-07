@@ -943,6 +943,8 @@ def main(page: ft.Page, startup: MainStartupData | None = None):
                     proxy_host.suggestions=suggestions(p.get('host') for p in proxy_saved)+saved_aliases('proxy',proxy_saved)
             except Exception as exc:
                 proxy_test_status.value='❌ Proxy: '+public_error(exc)
+                if isinstance(exc, MissingDriver):
+                    open_driver_dialog(page)
             page.update()
 
         hop_syncers=[]
@@ -1099,6 +1101,8 @@ def main(page: ft.Page, startup: MainStartupData | None = None):
                             hop_host.suggestions=suggestions(p.get('host') for p in ssh_saved)+saved_aliases('ssh',ssh_saved)
                     except Exception as exc:
                         status.value=f'❌ Salto {upto}: {public_error(exc)}'
+                        if isinstance(exc, MissingDriver):
+                            open_driver_dialog(page)
                     page.update()
 
                 def remove_hop(_,i=index):
@@ -1881,7 +1885,7 @@ def main(page: ft.Page, startup: MainStartupData | None = None):
                 editor.controls.append(ft.Text('Nenhum prompt personalizado. Adicione uma etapa para começar.'))
         def add(_): draft.append({'title':'Nova etapa','body':''}); render_editor(); page.update()
         def save(_):
-            if backup_panel.busy:
+            if backup_panel.busy or driver_panel.busy:
                 return
             new={'engine':default_engine.value,'host':default_host.value,'output':default_output.value,
                  'cache':bool(cache.value),'theme':theme_choice.value or 'dark',
