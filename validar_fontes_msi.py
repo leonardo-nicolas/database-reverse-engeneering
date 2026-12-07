@@ -53,7 +53,7 @@ def verify(license_enabled: bool) -> None:
     assert not package.findall('.//w:RemoveFolder', NS)
     assert not package.findall('.//w:InstallExecuteSequence', NS)
     custom_actions = {a.get('Id'): a for a in package.findall('.//w:CustomAction', NS)}
-    assert set(custom_actions) == {'DBRELaunchApp', 'DBREOpenNotes'}
+    assert set(custom_actions) == {'DBRELaunchApp'}
     assert all(a.get('DllEntry') == 'WixUnelevatedShellExec' and a.get('Execute') == 'immediate' for a in custom_actions.values())
     dialogs = {d.get('Id'): d for d in ui.findall('.//w:Dialog', NS)}
     external = {d.get('Id') for d in ui.findall('.//w:DialogRef', NS)}
@@ -102,7 +102,13 @@ def verify(license_enabled: bool) -> None:
         assert seq['DBRELicenseDlg'].get('Before') == 'LaunchConditions'
         assert package.find('.//w:Property[@Id="DBRE_ACCEPT_LICENSE"]', NS).get('Secure') == 'yes'
     assert dialogs['DBRERemoveDlg'].find('w:Control[@Id="Cancel"]', NS).get('Default') == 'yes'
-    assert len(dialogs['DBREExitDialog'].findall('w:Control[@Type="CheckBox"]', NS)) == 2
+    exit_dialog = dialogs['DBREExitDialog']
+    assert exit_dialog.find('w:Control[@Id="LaunchApp"]', NS).get('Type') == 'CheckBox'
+    open_notes = exit_dialog.find('w:Control[@Id="OpenNotes"]', NS)
+    assert open_notes.get('Type') == 'PushButton'
+    assert open_notes.find('w:Publish[@Event="SpawnDialog"]', NS).get('Value') == 'DBREReleaseNotesDlg'
+    notes = dialogs['DBREReleaseNotesDlg'].find('w:Control[@Type="ScrollableText"]/w:Text', NS)
+    assert notes.get('SourceFile') == '$(var.NotesRtf)'
     for event in ('SetProgress', 'ActionText'):
         assert dialogs['DBREProgressDlg'].find(f'.//w:Subscribe[@Event="{event}"]', NS) is not None
     print(f'PASS: estrutura de pacote e UI, licença={license_enabled}; {len(dialogs)} diálogos próprios')
@@ -119,7 +125,7 @@ def verify_assets() -> None:
         reserved, kind, count = struct.unpack_from('<HHH', data, 0)
         assert reserved == 0 and kind == 1 and count >= 3
     script = (ROOT / 'gerar-instalador-msi.ps1').read_text(encoding='utf-8-sig')
-    for term in ('-ext WixToolset.Util.wixext/7.0.1', '-d "HasLicense=$hasLicense"', '-d "NotesFile=$notesFile"', '-d "BrandingDir=$branding"', '-d "LicenseRtf=$licenseRtf"', 'ConvertTo-LicenseRtf', 'Get-FileHash', 'Start-Transcript'):
+    for term in ('-ext WixToolset.Util.wixext/7.0.1', '-d "HasLicense=$hasLicense"', '-d "NotesFile=$notesFile"', '-d "NotesRtf=$notesRtf"', '-d "BrandingDir=$branding"', '-d "LicenseRtf=$licenseRtf"', 'ConvertTo-InstallerRtf', 'Get-FileHash', 'Start-Transcript'):
         assert term in script, term
     assert '-sval' not in script and '-sice' not in script
     assert 'msi validate -intermediateFolder $cabAudit $artifact' in script

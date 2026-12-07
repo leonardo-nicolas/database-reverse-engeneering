@@ -44,7 +44,7 @@ function Read-InstallerText([string]$Path) {
     if ($text -match '[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]') { throw 'Arquivo TXT contém caracteres de controle inválidos.' }
     return $text
 }
-function ConvertTo-LicenseRtf([string]$Text) {
+function ConvertTo-InstallerRtf([string]$Text) {
     $buffer = New-Object System.Text.StringBuilder
     [void]$buffer.Append('{\rtf1\ansi\ansicpg1252\uc1\deff0{\fonttbl{\f0\fnil Segoe UI;}}\f0\fs18 ')
     $normalized = $Text.Replace("`r`n", "`n").Replace("`r", "`n")
@@ -231,7 +231,7 @@ try {
         & $python -I -X utf8 $audit --root $source --mode payload --extra-text $LicenseFile
         if ($LASTEXITCODE -ne 0) { throw 'A auditoria bloqueou o texto de licença ou o payload.' }
         $licenseText = Read-InstallerText $LicenseFile
-        [IO.File]::WriteAllText($licenseRtf, (ConvertTo-LicenseRtf $licenseText), [Text.Encoding]::ASCII)
+        [IO.File]::WriteAllText($licenseRtf, (ConvertTo-InstallerRtf $licenseText), [Text.Encoding]::ASCII)
         $hasLicense = 1
         Write-Host '📄 Licença TXT incluída; a aceitação será solicitada antes da instalação.'
     } else {
@@ -262,7 +262,9 @@ Estas notas descrevem o instalador, não um changelog completo da aplicação Fl
     }
     # A BOM is intentional for compatibility with older Windows text editors.
     [IO.File]::WriteAllText($notesFile, $notes, (New-Object System.Text.UTF8Encoding($true)))
-    foreach ($path in @($branding, $licenseRtf, $notesFile)) {
+    $notesRtf = Join-Path $buildWork 'release-notes.rtf'
+    [IO.File]::WriteAllText($notesRtf, (ConvertTo-InstallerRtf $notes), [Text.Encoding]::ASCII)
+    foreach ($path in @($branding, $licenseRtf, $notesFile, $notesRtf)) {
         if ($path.Contains('$(') -or $path.Contains('!(')) { throw 'Caminho contém sintaxe reservada ao WiX.' }
     }
     # WXS gerado, com identidade estável por caminho relativo e arquivos individuais.
@@ -316,7 +318,7 @@ Estas notas descrevem o instalador, não um changelog completo da aplicação Fl
     $oldPreference = $ErrorActionPreference
     try {
         $ErrorActionPreference = 'Continue'
-        & $compiler build -arch x64 -culture pt-BR -loc $localization -ext WixToolset.UI.wixext/7.0.1 -ext WixToolset.Util.wixext/7.0.1 -d "BrandingDir=$branding" -d "HasLicense=$hasLicense" -d "LicenseRtf=$licenseRtf" -d "NotesFile=$notesFile" -d "ReleaseVersion=$Version" -d "ReleaseProductCode=$productCode" -out $artifact $package $ui $generated 2>&1 | ForEach-Object {
+        & $compiler build -arch x64 -culture pt-BR -loc $localization -ext WixToolset.UI.wixext/7.0.1 -ext WixToolset.Util.wixext/7.0.1 -d "BrandingDir=$branding" -d "HasLicense=$hasLicense" -d "LicenseRtf=$licenseRtf" -d "NotesFile=$notesFile" -d "NotesRtf=$notesRtf" -d "ReleaseVersion=$Version" -d "ReleaseProductCode=$productCode" -out $artifact $package $ui $generated 2>&1 | ForEach-Object {
             $line = $_.ToString()
             $compilerWriter.WriteLine($line)
             $compilerWriter.Flush()

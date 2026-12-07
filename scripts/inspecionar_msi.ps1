@@ -68,8 +68,12 @@ if ($properties.Manufacturer -ne 'DBRE' -or ($launcher.File -split '\|')[-1] -ne
 }
 if (-not $cab -or @($cab | Where-Object Cabinet -NotLike '#*').Count) { throw 'CAB incorporado ausente.' }
 if (($dialogs.Id -contains 'DBRELicenseDlg') -ne [bool]$ExpectLicense) { throw 'Variante de licença divergente.' }
-foreach ($dialog in @('DBREProgressDlg','DBREExitDialog','DBRERemoveDlg')) {
+foreach ($dialog in @('DBREProgressDlg','DBREExitDialog','DBRERemoveDlg','DBREReleaseNotesDlg')) {
     if ($dialogs.Id -cnotcontains $dialog) { throw "Diálogo obrigatório ausente: $dialog" }
+}
+$notes = @(Get-MsiRows $db 'SELECT `Type`, `Text` FROM `Control` WHERE `Dialog_` = ''DBREReleaseNotesDlg'' AND `Control` = ''NotesText''' @('Type','Text'))
+if ($notes.Count -ne 1 -or $notes[0].Type -ne 'ScrollableText' -or -not $notes[0].Text.StartsWith('{\rtf1')) {
+    throw 'As notas de versão precisam ser exibidas pelo próprio MSI.'
 }
 $expectedTarget = '[PAYLOAD]' + ($launcher.File -split '\|')[-1]
 if (@($shortcuts | Where-Object Target -EQ $expectedTarget).Count -ne 4) { throw 'O destino dos atalhos diverge do arquivo principal.' }
