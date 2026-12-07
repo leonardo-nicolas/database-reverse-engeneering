@@ -97,6 +97,27 @@ class FormatTests(unittest.TestCase):
             fmt.encode_backup(fmt.BackupData(prompts=(blocked,)), approved_reviews=(blocked,))
         self.assertEqual(failure.exception.code, 'SENSIVEL')
 
+    def test_sql_gallery_slash_in_comments_is_reviewable(self):
+        body = (
+            '```sql\n'
+            '/* Consumidor: Importador.Modelo.cs.\n'
+            '   [O] Uma linha por produto: use DISTINCT/GROUP BY. */\n'
+            "SELECT DISTINCT '' CodigoFornecedor, '' CPF, '' CNPJ,\n"
+            '    1 QuantidadeNaEmbalagem /* fator da embalagem */\n'
+            'FROM MODELO\n'
+            'WHERE IDFilial = {{IDFILIAL}};\n'
+            '```\n'
+        )
+        prompt = fmt.PublicPrompt('Consulta modelo de fornecedor', body)
+        data = fmt.BackupData(prompts=(prompt,))
+        for example in (prompt, fmt.PublicPrompt('Referência relativa', 'arquivo/relativo')):
+            with self.assertRaises(fmt.BackupError) as failure:
+                fmt.validate_prompt(example.title, example.body)
+            self.assertEqual(failure.exception.code, 'REVISAO')
+            self.assertEqual(fmt.validate_prompt(example.title, example.body, allow_review=True), example)
+        raw, _ = fmt.encode_backup(data, approved_reviews=(prompt,))
+        self.assertEqual(fmt.decode_backup(raw), data)
+
     def test_sensitive_markers_block_fields_even_with_valid_checksum(self):
         dangerous = (
             '-----BEGIN PUBLIC KEY-----\nCHAVE FICTÍCIA\n-----END PUBLIC KEY-----',
@@ -105,7 +126,7 @@ class FormatTests(unittest.TestCase):
             'enc:token-fixture', 'encjson:objeto-fixture', 'password: ', 'senha=***',
             'https://user:synthetic@private.invalid/data', '192.0.2.75',
             'fd12' + ':02bc::1', 'usuario@host-interno', r'C:\Users\Exemplo\key.pem',
-            '/fixture/exemplo/.ssh/key', 'arquivo/relativo',
+            '/fixture/exemplo/.ssh/key', '.ssh/id_rsa',
             'SHA256:fakefingerprintabcdefghi', '![foto](relativa.png)', '<img src=x>',
             '[destino]: arquivo', 'Usuário fictício privado: host=interno',
             'access_token: fixture', 'api_key=token', 'cookie: fixture',
@@ -431,7 +452,7 @@ class BackupTabTests(BackupVaultFixture, unittest.IsolatedAsyncioTestCase):
         self.assertIn('alterações não salvas', panel.status.value)
 
     async def test_authorize_sql_prompt_and_restore_without_modifying_original(self):
-        model = fmt.PublicPrompt('Galeria SQL', 'SELECT p.codigo FROM produtos p;')
+        model = fmt.PublicPrompt('Galeria SQL', '/* use DISTINCT/GROUP BY */\nSELECT p.codigo FROM produtos p;')
         self.source.put('stages', [{'title': model.title, 'body': model.body}])
         _, panel = self.open_panel(self.source)
         await find(panel, text='Gerar backup').on_click(None)
