@@ -415,6 +415,16 @@ class BackupPanel:
     def _show_restore(self, plan):
         rows = []
         choices = {}
+        selected_indices = set()
+        restore_summary = ft.Text(size=13, weight=ft.FontWeight.W_600)
+
+        def summarize_restore():
+            counts = {section: sum(plan.items[i].section == section for i in selected_indices)
+                      for section in ('preferences', 'odbc_drivers', 'prompts')}
+            restore_summary.value = (f"Selecionados para restaurar: {counts['preferences']} preferências · "
+                                     f"{counts['odbc_drivers']} sugestões ODBC · {counts['prompts']} prompts")
+            self.page.update()
+
         pending_drivers = sum(item.section == 'odbc_drivers' and item.status == 'new' for item in plan.items)
         capacity = ([ft.Text(f'Vagas no histórico de sugestões ODBC · {plan.driver_slots}')]
                     if pending_drivers > plan.driver_slots else [])
@@ -436,6 +446,17 @@ class BackupPanel:
                     action = 'Substituir valor local' if item.status == 'conflict' else 'Restaurar'
                 choice = ft.Checkbox(label=action, value=prompt is None and item.status == 'new')
                 choices[index] = choice
+                if choice.value:
+                    selected_indices.add(index)
+
+                def choose(_event, index=index, choice=choice):
+                    if choice.value:
+                        selected_indices.add(index)
+                    else:
+                        selected_indices.discard(index)
+                    summarize_restore()
+
+                choice.on_change = choose
             else:
                 reason = {'duplicate': 'O destino já tem este item.',
                           'rejected': 'O histórico de sugestões ODBC está no limite.',
@@ -455,7 +476,7 @@ class BackupPanel:
         def confirm(_):
             if self.busy:
                 return
-            selected = {index for index, choice in choices.items() if choice.value}
+            selected = set(selected_indices)
             if not selected:
                 self._message('Selecione os itens públicos que deseja restaurar.')
                 return
@@ -463,6 +484,8 @@ class BackupPanel:
                 self._message('Salve o rascunho em Prompt IA ou retire os prompts da seleção.')
                 return
             replacements = {index for index in selected if plan.items[index].status == 'conflict'}
+            counts = {section: sum(plan.items[i].section == section for i in selected)
+                      for section in ('preferences', 'odbc_drivers', 'prompts')}
 
             async def apply(_):
                 if self.busy:
@@ -485,7 +508,8 @@ class BackupPanel:
             self.page.show_dialog(ft.AlertDialog(
                 modal=True, title=ft.Text('Confirmar restauração'),
                 content=ft.Text('A seleção será mesclada com o cofre atual.\n'
-                                f'Itens selecionados · {len(selected)}\nSubstituições · {len(replacements)}'),
+                                f"Preferências · {counts['preferences']}\nSugestões ODBC · {counts['odbc_drivers']}\n"
+                                f"Prompts · {counts['prompts']}\nSubstituições · {len(replacements)}"),
                 actions=[ft.TextButton('Cancelar', on_click=lambda _: self.page.pop_dialog()),
                          ft.Button('Confirmar restauração', on_click=apply)],
             ))
@@ -496,7 +520,9 @@ class BackupPanel:
             ft.Text(f"Novos · {plan.count('new')} | Duplicados · {plan.count('duplicate')} | "
                     f"Conflitos · {plan.count('conflict')} | Rejeitados · {plan.count('rejected')}"),
             *capacity,
+            restore_summary,
             *rows,
             ft.Button('Restaurar backup', icon=ft.Icons.RESTORE, disabled=not choices, on_click=confirm),
         ]
+        summarize_restore()
         self._message('Confira o conteúdo público e selecione quais mudanças deseja aplicar.')
